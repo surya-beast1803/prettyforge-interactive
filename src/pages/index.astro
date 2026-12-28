@@ -1298,37 +1298,139 @@ const softwareTools = [
   }
 
   @media (max-width: 680px) {
+    /* Compact hero so content peeks immediately */
+    .hero {
+      min-height: 460px;
+      max-height: 540px;
+    }
+    .hero-bg img { object-position: 62% center; }
+    .hero-content { padding-top: 4.5rem; padding-bottom: 5rem; }
+    .hero-title { font-size: 2rem; margin-bottom: 0.65rem; }
+    .hero-sub { font-size: 0.94rem; line-height: 1.45; }
+    .hero-tabs { padding-block: 0.75rem 1rem; }
+    .hero-tabs-inner { gap: 0.5rem 1.1rem; }
+    .hero-tab { font-size: 0.78rem; }
+
+    /* Compact 2-column Bento grid (3x shorter scroll!) */
     .bento-showcase,
     .bento-row-two {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
     }
+    .bento-row-two { margin-top: 0.65rem; }
     .bento-tile,
     .bento-row-two .bento-tile {
-      height: 245px;
+      height: 162px;
+      border-radius: 16px;
     }
-    .marquee-track {
-      gap: 2.2rem;
-      animation-duration: 28s;
+    .bento-content {
+      left: 0.85rem;
+      right: 0.85rem;
+      bottom: 0.8rem;
+    }
+    .bento-kicker { font-size: 0.56rem; margin-bottom: 0.15rem; }
+    .bento-content h3 { font-size: 0.98rem; line-height: 1.15; }
+    .bento-reveal { display: none; }
+    .bento-tile:focus-visible .bento-reveal,
+    .bento-tile:active .bento-reveal {
+      display: block;
+      max-height: 90px;
+      opacity: 1;
+      font-size: 0.72rem;
+      margin-top: 0.25rem;
+    }
+    .bento-cta { margin-top: 1.15rem; }
+
+    /* Tighter software marquee */
+    .tools-section { padding-block: 1.65rem; }
+    .tools-heading { margin-bottom: 1.1rem; font-size: 1.05rem; }
+    .marquee-track { gap: 1.8rem; animation-duration: 24s; }
+    .tool-name { font-size: 0.84rem; }
+
+    /* Compact 2-column grids instead of long vertical stacks */
+    .three-col-grid,
+    .two-col-grid,
+    .process-grid {
+      margin-top: 1.25rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .card,
+    .process-card {
+      padding: 1rem;
+      border-radius: 14px;
+    }
+    .card h3,
+    .process-card h3 { font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .service-desc,
+    .process-card p { font-size: 0.8rem; line-height: 1.4; }
+    .process-card:last-child { grid-column: span 2; }
+
+    /* Horizontal swipe carousels for Work & Pilots (cuts scroll massively!) */
+    .work-grid,
+    #pilots .three-col-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 0.8rem;
+      margin-inline: -16px;
+      padding-inline: 16px;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .work-grid::-webkit-scrollbar,
+    #pilots .three-col-grid::-webkit-scrollbar { display: none; }
+
+    .work-card {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      border-radius: 16px;
+    }
+    .work-body { padding: 1rem; }
+    .work-body h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .work-foot { padding-top: 0.65rem; }
+
+    #pilots .pilot-card {
+      flex: 0 0 84%;
+      scroll-snap-align: start;
+      padding: 1.25rem;
     }
 
-    .module-grid, .three-col-grid, .two-col-grid, .work-grid, .process-grid { grid-template-columns: 1fr; }
-    .hero { min-height: 82svh; }
-    .hero-bg img { object-position: 62% center; }
-    .hero-content { padding-top: 5.5rem; padding-bottom: 7.5rem; }
-    .hero-title { font-size: 2.25rem; }
-    .hero-tabs { padding-block: 1rem 1.25rem; }
-    .hero-tabs-inner { gap: 0.65rem 1.2rem; }
-    .hero-tab { font-size: 0.8rem; }
+    /* Compact demo strip & reel */
+    .demo-strip { margin-top: 1.35rem; padding: 1rem; border-radius: 16px; }
+    .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .demo-tile { padding: 0.7rem; }
+    .demo-tile strong { font-size: 0.86rem; }
+    .reel-wrap { margin-top: 1.35rem; }
 
+    /* Compact dashboard & splits */
+    .editorial-split,
+    .dash-split { gap: 1.15rem; }
+    .editorial-actions { margin-top: 1rem; }
+    .dash-panel { padding: 1.15rem; border-radius: 16px; }
+    .dash-kpis { gap: 0.45rem; margin-bottom: 0.75rem; }
+    .kpi { padding: 0.55rem 0.35rem; }
+    .kpi strong { font-size: 1.12rem; }
+    .dash-rows li { padding: 0.55rem 0.7rem; font-size: 0.8rem; }
+    .lang-strip { padding-top: 0.75rem; }
+
+    /* Compact Archviz tabs */
     .seg-tabs { width: 100%; justify-content: space-between; }
-    .seg-tab { flex: 1; text-align: center; padding: 0.46rem 0.5rem; font-size: 0.78rem; }
-    .dash-rows li { flex-direction: column; align-items: flex-start; }
-    .contact-box { padding: 1.75rem 1.25rem; }
+    .seg-tab { flex: 1; text-align: center; padding: 0.42rem 0.4rem; font-size: 0.76rem; }
+    .frame-caption { padding: 0.75rem 1rem; font-size: 0.82rem; }
+
+    /* Compact FAQ & Contact */
+    .faq-grid { gap: 1.1rem; }
+    .faq-item { padding: 0 1rem; border-radius: 12px; }
+    .faq-item summary { padding-block: 0.75rem; font-size: 0.88rem; }
+    .faq-item p { margin-bottom: 0.85rem; font-size: 0.84rem; }
+
+    .contact-box { padding: 1.35rem 1.1rem; gap: 1.25rem; border-radius: 18px; }
     .contact-box .btn { width: 100%; white-space: normal; word-break: break-word; text-align: center; }
+    .brief-card pre { padding: 0.85rem; font-size: 0.72rem; line-height: 1.5; }
   }
 
   @media (max-width: 420px) {
-    .demo-grid { grid-template-columns: 1fr; }
     .editorial-actions .btn { width: 100%; }
   }
 </style>
