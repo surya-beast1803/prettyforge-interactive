@@ -15,25 +15,6 @@ const {
 const canonicalBase = Astro.site?.toString().replace(/\/$/, '') || siteConfig.canonicalUrl;
 const canonicalUrl = `${canonicalBase}${Astro.url.pathname === '/' ? '/' : Astro.url.pathname}`;
 const ogImageUrl = `${canonicalBase}${siteConfig.ogImage}`;
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${canonicalBase}/#organization`,
-  name: siteConfig.studioName,
-  url: canonicalBase,
-  email: siteConfig.email,
-  image: ogImageUrl,
-  slogan: siteConfig.tagline,
-  areaServed: 'Worldwide',
-  address: {
-    '@type': 'PostalAddress',
-    addressRegion: 'Tamil Nadu',
-    addressCountry: 'IN',
-  },
-  description:
-    'Real-time 3D, standalone Quest EHS training, digital twin and archviz walkthrough partner powered by PrettyForge Spatial.',
-};
 ---
 
 <!doctype html>
@@ -41,14 +22,20 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#7c8ca8" />
     <meta name="color-scheme" content="light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Open Graph -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteConfig.studioName} />
     <meta property="og:title" content={title} />
@@ -56,17 +43,9 @@ const structuredData = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
-
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -77,21 +56,12 @@ const structuredData = {
       const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
       const show = (el: HTMLElement) => el.classList.add('is-visible');
 
-      const revealVisibleAndAbove = () => {
-        const cutoff = window.innerHeight * 0.98;
+      const revealVisible = () => {
+        const cutoff = window.innerHeight * 0.96;
         for (const el of items) {
           if (el.classList.contains('is-visible')) continue;
           if (el.getBoundingClientRect().top <= cutoff) show(el);
         }
-      };
-
-      const revealTargetSection = (hash: string) => {
-        if (!hash || !hash.startsWith('#')) return;
-        const target = document.querySelector<HTMLElement>(hash);
-        if (!target) return;
-        target.querySelectorAll<HTMLElement>('[data-reveal]').forEach(show);
-        if (target.hasAttribute('data-reveal')) show(target);
-        requestAnimationFrame(revealVisibleAndAbove);
       };
 
       if (reduced || !('IntersectionObserver' in window)) {
@@ -109,18 +79,8 @@ const structuredData = {
           { threshold: 0, rootMargin: '0px 0px -2% 0px' }
         );
         items.forEach((el) => obs.observe(el));
-
-        revealVisibleAndAbove();
-        revealTargetSection(window.location.hash);
-        window.addEventListener('hashchange', () => revealTargetSection(window.location.hash));
-        window.addEventListener('scroll', revealVisibleAndAbove, { passive: true });
-        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
-          link.addEventListener('click', () => {
-            const href = link.getAttribute('href') || '';
-            setTimeout(() => revealTargetSection(href), 60);
-            setTimeout(revealVisibleAndAbove, 420);
-          });
-        });
+        revealVisible();
+        window.addEventListener('scroll', revealVisible, { passive: true });
       }
     </script>
   </body>
