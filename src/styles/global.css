@@ -9,7 +9,7 @@
   --surface-2: #ecece8;
   --ink: #0f1115;
   --ink-secondary: #4e545f;
-  --ink-muted: #767d89;
+  --ink-muted: #68707c;
   --accent: #0f4c81;
   --accent-hover: #0a3860;
   --border: #e5e5e0;
@@ -22,7 +22,7 @@
   --nav-h: 68px;
   --radius: 10px;
   --radius-sm: 6px;
-  --section-py: clamp(4rem, 8vw, 7rem);
+  --section-py: clamp(4rem, 8vw, 6.5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -42,6 +42,7 @@ html {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -52,7 +53,9 @@ body {
 }
 
 img,
-svg {
+svg,
+video,
+iframe {
   display: block;
   max-width: 100%;
 }
@@ -66,6 +69,11 @@ button,
 summary {
   font: inherit;
   color: inherit;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 :focus-visible {
@@ -125,30 +133,30 @@ summary {
 
 .section-title {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.95rem, 4vw, 3rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.06;
+  line-height: 1.07;
   color: var(--ink);
 }
 
 .section-meta {
   margin: 0;
-  font-size: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
   color: var(--ink-secondary);
 }
 
-/* Buttons — clean black/white/single accent, no gradients */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.8rem 1.35rem;
+  padding: 0.82rem 1.35rem;
   border-radius: var(--radius-sm);
   font-size: 0.94rem;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.1;
   cursor: pointer;
   border: 1px solid transparent;
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
@@ -178,11 +186,10 @@ summary {
 }
 
 .btn-sm {
-  padding: 0.62rem 1rem;
+  padding: 0.65rem 1rem;
   font-size: 0.88rem;
 }
 
-/* Quiet restrained tags */
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -200,7 +207,11 @@ summary {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 0.22rem 0.5rem;
+  padding: 0.22rem 0.52rem;
+}
+
+.surface-band .tags li {
+  background: #ffffff;
 }
 
 /* Subtle reveal animation */
@@ -212,7 +223,7 @@ summary {
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 550ms var(--ease), transform 550ms var(--ease);
+  transition: opacity 480ms var(--ease), transform 480ms var(--ease);
 }
 
 .js [data-reveal].is-visible {
@@ -238,17 +249,49 @@ summary {
   }
 }
 
-/* Mobile optimisation — Saul review 2026-12-26 */
-html{-webkit-text-size-adjust:100%}
-img,video,iframe{max-width:100%}
-a,button{-webkit-tap-highlight-color:transparent}
-@media (max-width:640px){
-  body{font-size:15.5px;line-height:1.55}
-  .container{padding-left:18px!important;padding-right:18px!important}
-  .section{padding:52px 0!important}
-  .section-head{display:block!important;margin-bottom:22px!important}
-  .section-title{font-size:1.85rem!important;line-height:1.12!important;letter-spacing:-.02em}
-  .section-meta{margin-top:10px!important}
-  .btn{min-height:48px;padding:13px 18px!important;font-size:.95rem!important}
+/* Mobile optimisation */
+@media (max-width: 640px) {
+  body {
+    font-size: 15.5px;
+    line-height: 1.55;
+  }
+
+  .container {
+    padding-inline: 18px;
+  }
+
+  .section {
+    padding-block: 48px;
+  }
+
+  .section-head {
+    display: block;
+    margin-bottom: 22px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    line-height: 1.12;
+  }
+
+  .section-meta,
+  .section-head .section-link {
+    margin-top: 10px;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 12px 18px;
+    font-size: 0.94rem;
+  }
 }
-@media (max-width:380px){.container{padding-left:15px!important;padding-right:15px!important}.section-title{font-size:1.65rem!important}}
+
+@media (max-width: 380px) {
+  .container {
+    padding-inline: 15px;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+  }
+}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prettyforge.shop/sitemap-index.xml
+Sitemap: https://prettyforgeinteractive.com/sitemap-index.xml

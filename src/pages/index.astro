@@ -10,7 +10,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
   <Header />
 
   <main id="main">
-    <!-- 1. HERO — Outcome + Unique Hero Visual + Proof Strip + Brief CTA -->
+    <!-- 1. HERO — TN EHS / Archviz Outcome + PrettyForge Spatial Core -->
     <section class="hero">
       <div class="container">
         <div class="hero-copy">
@@ -20,7 +20,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 
           <div class="hero-actions">
             <a class="btn btn-primary" href={siteConfig.cta.href}>{siteConfig.cta.label} →</a>
-            <a class="btn btn-outline" href="#showreel">Watch showreel</a>
+            <a class="btn btn-outline" href="#spatial">Explore PrettyForge Spatial</a>
           </div>
 
           <p class="hero-proof">
@@ -52,8 +52,136 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
       </div>
     </section>
 
-    <!-- SHOWREEL -->
-    <section class="section reel-section" aria-label="Showreel">
+    <!-- 2. CORE PLATFORM — PrettyForge Spatial -->
+    <section class="section section-rule surface-band" id="spatial" aria-labelledby="spatial-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-label">{siteConfig.spatial.label}</p>
+            <h2 class="section-title" id="spatial-heading">{siteConfig.spatial.title}</h2>
+          </div>
+          <p class="section-meta">{siteConfig.spatial.meta}</p>
+        </div>
+
+        <div class="spatial-feature" data-reveal>
+          <figure class="spatial-media">
+            <img
+              src={siteConfig.spatial.image}
+              alt={siteConfig.spatial.imageAlt}
+              width={siteConfig.spatial.imageWidth}
+              height={siteConfig.spatial.imageHeight}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>{siteConfig.spatial.caption}</figcaption>
+          </figure>
+
+          <div class="spatial-copy">
+            <h3>{siteConfig.spatial.headline}</h3>
+            <p>{siteConfig.spatial.description}</p>
+            <ul class="tags">
+              {siteConfig.spatial.tags.map((tag) => <li>{tag}</li>)}
+            </ul>
+            <div class="spatial-cta-row">
+              <a class="btn btn-primary" href={siteConfig.spatial.ctaHref}>Request a Spatial pilot →</a>
+              <a class="section-link" href="#proof">See production proof ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spatial-grid">
+          {siteConfig.spatial.pillars.map((pillar) => (
+            <article class="spatial-card" data-reveal>
+              <span class="spatial-card-label">{pillar.label}</span>
+              <h4>{pillar.title}</h4>
+              <p>{pillar.detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROOF — Outcome → Proof → Detail (Unique asset & link per case) -->
+    <section class="section section-rule" id="proof" aria-labelledby="proof-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-label">Proof</p>
+            <h2 class="section-title" id="proof-heading">Production outcomes, not promises.</h2>
+          </div>
+          <p class="section-meta">Outcome → Proof → Detail</p>
+        </div>
+
+        <div class="cases-list">
+          {siteConfig.caseStudies.map((cs) => (
+            <article class="case-row" data-reveal>
+              <a
+                class="case-media"
+                href={cs.url}
+                target={cs.youtubeId ? '_blank' : undefined}
+                rel={cs.youtubeId ? 'noopener noreferrer' : undefined}
+                aria-label={cs.youtubeId ? `Watch ${cs.title} video` : `Inquire about ${cs.title}`}
+              >
+                <img
+                  src={cs.image}
+                  alt={cs.alt}
+                  width={cs.imageWidth}
+                  height={cs.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {cs.youtubeId && <span class="video-pill" aria-hidden="true">Video ↗</span>}
+              </a>
+
+              <div class="case-body">
+                <span class="case-sector">{cs.sector}</span>
+                <h3 class="case-title">
+                  <a
+                    href={cs.url}
+                    target={cs.youtubeId ? '_blank' : undefined}
+                    rel={cs.youtubeId ? 'noopener noreferrer' : undefined}
+                  >
+                    {cs.title}
+                  </a>
+                </h3>
+
+                <dl class="case-dl">
+                  <div>
+                    <dt>Outcome</dt>
+                    <dd class="outcome-dd">{cs.outcome}</dd>
+                  </div>
+                  <div>
+                    <dt>Proof</dt>
+                    <dd>{cs.proof}</dd>
+                  </div>
+                  <div>
+                    <dt>Detail</dt>
+                    <dd>{cs.detail}</dd>
+                  </div>
+                </dl>
+
+                <div class="case-foot">
+                  <ul class="tags">
+                    {cs.tags.map((tag) => <li>{tag}</li>)}
+                  </ul>
+                  <a
+                    class="case-link"
+                    href={cs.url}
+                    target={cs.youtubeId ? '_blank' : undefined}
+                    rel={cs.youtubeId ? 'noopener noreferrer' : undefined}
+                  >
+                    {cs.linkLabel}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SHOWREEL -->
+    <section class="section section-rule surface-band" aria-label="Showreel">
       <div class="container" data-reveal>
         <div class="section-head">
           <div>
@@ -68,8 +196,49 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
       </div>
     </section>
 
-    <!-- 2. WHO WE HELP -->
-    <section class="section section-rule" id="audiences" aria-labelledby="audiences-heading">
+    <!-- 5. CAPABILITIES — Outcome → Proof → Detail (Editorial, zero repeated images) -->
+    <section class="section section-rule" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="section-label">Capabilities</p>
+            <h2 class="section-title" id="services-heading">What we deliver end to end.</h2>
+          </div>
+          <a class="section-link" href={siteConfig.cta.href}>Send a brief →</a>
+        </div>
+
+        <div class="services-grid">
+          {siteConfig.services.map((service) => (
+            <article class="service-card" data-reveal>
+              <div>
+                <span class="service-index">{service.index}</span>
+                <h3 class="service-title">{service.title}</h3>
+                <dl class="service-dl">
+                  <div>
+                    <dt>Outcome</dt>
+                    <dd><strong>{service.outcome}</strong></dd>
+                  </div>
+                  <div>
+                    <dt>Proof</dt>
+                    <dd>{service.proof}</dd>
+                  </div>
+                  <div>
+                    <dt>Detail</dt>
+                    <dd>{service.detail}</dd>
+                  </div>
+                </dl>
+              </div>
+              <ul class="tags">
+                {service.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHO WE HELP -->
+    <section class="section section-rule surface-band" id="audiences" aria-labelledby="audiences-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
@@ -90,131 +259,8 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
       </div>
     </section>
 
-    <!-- 3. WHAT WE TAKE OFF YOUR PLATE — 4 Packaged Services -->
-    <section class="section section-rule surface-band" id="services" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-label">Packaged Services</p>
-            <h2 class="section-title" id="services-heading">What we take off your plate.</h2>
-          </div>
-          <a class="section-link" href={siteConfig.cta.href}>Send a brief →</a>
-        </div>
-
-        <div class="services-grid">
-          {siteConfig.services.map((service) => (
-            <article class="service-card" data-reveal>
-              <div class="service-media">
-                <img
-                  src={service.image}
-                  alt={service.alt}
-                  width="900"
-                  height="520"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <h3 class="service-title">{service.title}</h3>
-              <p class="service-summary">{service.summary}</p>
-              <p class="service-deliverable"><strong>Deliverable:</strong> {service.deliverable}</p>
-              <ul class="tags">
-                {service.tags.map((tag) => <li>{tag}</li>)}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. PROOF — Case Studies (Challenge → Contribution → Result) -->
-    <section class="section section-rule" id="proof" aria-labelledby="proof-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-label">Proof</p>
-            <h2 class="section-title" id="proof-heading">Production outcomes, not promises.</h2>
-          </div>
-          <p class="section-meta">Challenge → Contribution → Result</p>
-        </div>
-
-        <div class="cases-list">
-          {siteConfig.caseStudies.map((cs) => (
-            <article class="case-row" data-reveal>
-              <a
-                class="case-media"
-                href={cs.youtubeId ? `https://youtu.be/${cs.youtubeId}` : cs.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${cs.title}`}
-              >
-                <img
-                  src={cs.image}
-                  alt={cs.alt}
-                  width="1100"
-                  height="680"
-                  loading="lazy"
-                  decoding="async"
-                />
-                {cs.youtubeId && <span class="video-pill" aria-hidden="true">Video ↗</span>}
-              </a>
-
-              <div class="case-body">
-                <span class="case-sector">{cs.sector}</span>
-                <h3 class="case-title">
-                  <a href={cs.url} target="_blank" rel="noopener noreferrer">{cs.title}</a>
-                </h3>
-
-                <dl class="case-dl">
-                  <div>
-                    <dt>Challenge</dt>
-                    <dd>{cs.challenge}</dd>
-                  </div>
-                  <div>
-                    <dt>Contribution</dt>
-                    <dd>{cs.contribution}</dd>
-                  </div>
-                  <div>
-                    <dt>Result</dt>
-                    <dd class="result-dd">{cs.result}</dd>
-                  </div>
-                </dl>
-
-                <div class="case-foot">
-                  <ul class="tags">
-                    {cs.tags.map((tag) => <li>{tag}</li>)}
-                  </ul>
-                  <a class="case-link" href={cs.url} target="_blank" rel="noopener noreferrer">
-                    View proof ↗
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- PRODUCT — PrettyForge Spatial (Microsoft for Startups readiness) -->
-    <section class="section section-rule" id="product" aria-labelledby="product-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="section-label">Product · In development</p>
-            <h2 class="section-title" id="product-heading">PrettyForge Spatial</h2>
-          </div>
-          <p class="section-meta">AI-assisted XR training & inspection platform · Pilot stage</p>
-        </div>
-        <div class="why-grid">
-          <article class="why-card" data-reveal><h3>The problem</h3><p>Teams train and inspect in risky, expensive, or hard-to-repeat environments — and results are hard to measure.</p></article>
-          <article class="why-card" data-reveal><h3>The product</h3><p>Standalone Quest XR modules with instructor dashboard, session telemetry and analytics for training and inspection teams.</p></article>
-          <article class="why-card" data-reveal><h3>AI + cloud</h3><p>Designed for Azure OpenAI scenario assistance and summaries, Azure AI speech/vision where relevant, and Azure hosting/data for dashboards.</p></article>
-          <article class="why-card" data-reveal><h3>Join the pilot</h3><p>We are preparing pilot deployments with training, safety, facility and simulation teams.</p><p><a class="section-link" href={buildMailto('PrettyForge Spatial — Pilot Interest')}>Request pilot access →</a></p></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. PILOT OFFERS — 3 Fixed-Scope Entry Points -->
-    <section class="section section-rule surface-band" id="pilots" aria-labelledby="pilots-heading">
+    <!-- 7. PILOT OFFERS -->
+    <section class="section section-rule" id="pilots" aria-labelledby="pilots-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
@@ -235,7 +281,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
                   {pilot.bullets.map((b) => <li>{b}</li>)}
                 </ul>
               </div>
-              <a class="btn btn-outline btn-sm" href={buildMailto(pilot.subject)}>
+              <a class="btn btn-outline btn-sm" href={buildMailto(pilot.subject, pilot.body)}>
                 Discuss a pilot →
               </a>
             </article>
@@ -244,8 +290,8 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
       </div>
     </section>
 
-    <!-- 6. HOW ENGAGEMENT WORKS -->
-    <section class="section section-rule" id="process" aria-labelledby="process-heading">
+    <!-- 8. HOW ENGAGEMENT WORKS -->
+    <section class="section section-rule surface-band" id="process" aria-labelledby="process-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
@@ -266,8 +312,8 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
       </div>
     </section>
 
-    <!-- 7. WHY PRETTYFORGE -->
-    <section class="section section-rule surface-band" id="why" aria-labelledby="why-heading">
+    <!-- 9. WHY PRETTYFORGE -->
+    <section class="section section-rule" id="why" aria-labelledby="why-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
@@ -287,8 +333,8 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
       </div>
     </section>
 
-    <!-- 8. FAQ (Max 6) -->
-    <section class="section section-rule" id="faq" aria-labelledby="faq-heading">
+    <!-- 10. FAQ -->
+    <section class="section section-rule surface-band" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-grid" data-reveal>
         <div>
           <p class="section-label">FAQ</p>
@@ -309,13 +355,13 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
       </div>
     </section>
 
-    <!-- 9. CONTACT -->
-    <section class="section section-rule surface-band contact-section" id="contact" aria-labelledby="contact-heading">
+    <!-- 11. CONTACT -->
+    <section class="section section-rule contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-grid" data-reveal>
         <div>
           <p class="section-label">Contact</p>
           <h2 class="contact-title" id="contact-heading">Send a brief.</h2>
-          <p class="contact-sub">Share the project, bottleneck and deadline. PrettyForge replies with the smallest sensible pilot and required inputs.</p>
+          <p class="contact-sub">Share the outcome you need, current bottleneck and target date. PrettyForge replies with the smallest sensible pilot and required inputs.</p>
           <a class="btn btn-primary contact-btn" href={siteConfig.cta.href}>
             {siteConfig.email} →
           </a>
@@ -336,21 +382,41 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 </BaseLayout>
 
 <style>
+  .surface-band {
+    background: var(--surface);
+  }
+
+  .section-link {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .section-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
   /* HERO */
   .hero {
-    padding-top: clamp(2.75rem, 6vw, 5rem);
-    padding-bottom: clamp(1rem, 2vw, 2rem);
+    padding-top: clamp(2.5rem, 6vw, 4.75rem);
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
   .hero-copy {
-    max-width: 880px;
+    max-width: 900px;
     margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
   .hero-eyebrow {
-    margin: 0 0 1rem;
+    margin: 0 0 0.9rem;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -359,19 +425,19 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 
   .hero-title {
     margin: 0 0 1.15rem;
-    font-size: clamp(2.55rem, 6vw, 4.75rem);
+    font-size: clamp(2.25rem, 5.4vw, 4.35rem);
     font-weight: 700;
     letter-spacing: -0.04em;
-    line-height: 1.02;
+    line-height: 1.03;
     color: var(--ink);
   }
 
   .hero-sub {
     margin: 0 0 1.75rem;
-    font-size: clamp(1.06rem, 1.7vw, 1.26rem);
-    line-height: 1.5;
+    font-size: clamp(1.02rem, 1.65vw, 1.24rem);
+    line-height: 1.52;
     color: var(--ink-secondary);
-    max-width: 60ch;
+    max-width: 62ch;
   }
 
   .hero-actions {
@@ -386,7 +452,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem 0.65rem;
     font-family: var(--font-mono);
     font-size: 0.78rem;
     color: var(--ink-muted);
@@ -413,8 +479,8 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.75rem;
-    font-size: 0.85rem;
+    gap: 0.5rem 1rem;
+    font-size: 0.86rem;
     color: var(--ink-muted);
   }
 
@@ -429,103 +495,101 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     border-color: var(--accent);
   }
 
-  /* SHARED */
-  .surface-band {
-    background: var(--surface);
-  }
-
-  .reel-section {
-    padding-top: clamp(3rem, 5.5vw, 5rem);
-  }
-
-  .section-link {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--ink-secondary);
-    border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 2px;
-  }
-
-  .section-link:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-
-  /* WHO WE HELP */
-  .audience-grid {
+  /* CORE PLATFORM: PRETTYFORGE SPATIAL */
+  .spatial-feature {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 3vw, 2.5rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.75rem, 3.5vw, 3rem);
+    align-items: center;
+    margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
   }
 
-  .audience-item {
-    border-top: 2px solid var(--ink);
-    padding-top: 1.1rem;
-  }
-
-  .aud-num {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    color: var(--ink-muted);
-    margin-bottom: 0.65rem;
-  }
-
-  .audience-item h3 {
-    margin: 0 0 0.45rem;
-    font-size: 1.2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-  }
-
-  .audience-item p {
+  .spatial-media {
     margin: 0;
-    font-size: 0.95rem;
-    color: var(--ink-secondary);
-    line-height: 1.55;
-  }
-
-  /* SERVICES */
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 3.5vw, 2.75rem) clamp(1.5rem, 2.5vw, 2.25rem);
-  }
-
-  .service-media {
-    aspect-ratio: 16 / 9.5;
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--surface-2);
-    margin-bottom: 1rem;
+    border: 1px solid var(--border);
   }
 
-  .service-media img {
+  .spatial-media img {
     width: 100%;
-    height: 100%;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
   }
 
-  .service-title {
-    margin: 0 0 0.35rem;
-    font-size: 1.25rem;
+  .spatial-media figcaption {
+    padding: 0.7rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+  }
+
+  .spatial-copy h3 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
   }
 
-  .service-summary {
-    margin: 0 0 0.45rem;
-    font-size: 0.95rem;
+  .spatial-copy p {
+    margin: 0 0 1.15rem;
+    font-size: 0.98rem;
     color: var(--ink-secondary);
+    line-height: 1.58;
   }
 
-  .service-deliverable {
-    margin: 0 0 0.85rem;
-    font-size: 0.93rem;
-    color: var(--ink);
+  .spatial-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    margin-top: 1.35rem;
   }
 
-  /* CASE STUDIES */
+  .spatial-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .spatial-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.35rem 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .spatial-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .spatial-card h4 {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .spatial-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.52;
+  }
+
+  /* CASE STUDIES / PROOF */
   .cases-list {
     display: grid;
     gap: clamp(2.5rem, 5vw, 4rem);
@@ -533,7 +597,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 
   .case-row {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     gap: clamp(1.5rem, 3.5vw, 3rem);
     align-items: center;
     padding-bottom: clamp(2.5rem, 5vw, 4rem);
@@ -552,6 +616,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--surface);
+    border: 1px solid var(--border);
   }
 
   .case-media img {
@@ -573,8 +638,8 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     font-size: 0.7rem;
     font-weight: 600;
     color: #fff;
-    background: rgba(15, 17, 21, 0.78);
-    padding: 0.28rem 0.58rem;
+    background: rgba(15, 17, 21, 0.82);
+    padding: 0.3rem 0.6rem;
     border-radius: 4px;
   }
 
@@ -590,9 +655,10 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 
   .case-title {
     margin: 0 0 1rem;
-    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    font-size: clamp(1.4rem, 2.3vw, 1.85rem);
     font-weight: 700;
     letter-spacing: -0.025em;
+    line-height: 1.15;
   }
 
   .case-title a:hover {
@@ -602,16 +668,17 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
   .case-dl {
     margin: 0 0 1.25rem;
     display: grid;
-    gap: 0.7rem;
+    gap: 0.78rem;
   }
 
   .case-dl dt {
     font-family: var(--font-mono);
     font-size: 0.68rem;
+    font-weight: 600;
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--ink-muted);
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.16rem;
   }
 
   .case-dl dd {
@@ -621,9 +688,9 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     line-height: 1.5;
   }
 
-  .case-dl .result-dd {
+  .case-dl .outcome-dd {
     color: var(--ink);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .case-foot {
@@ -639,11 +706,109 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     font-weight: 600;
     color: var(--ink);
     border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 1px;
   }
 
   .case-link:hover {
     color: var(--accent);
     border-color: var(--accent);
+  }
+
+  /* CAPABILITIES (text-led, zero repeated visual assets) */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 1.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .service-index {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .service-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .service-dl {
+    margin: 0 0 0.25rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .service-dl dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.1rem;
+  }
+
+  .service-dl dd {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-secondary);
+    line-height: 1.5;
+  }
+
+  .service-dl dd strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* WHO WE HELP */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .audience-item {
+    border-top: 2px solid var(--ink);
+    padding-top: 1.1rem;
+  }
+
+  .aud-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .audience-item h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .audience-item p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
   }
 
   /* PILOTS */
@@ -657,11 +822,11 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     background: #ffffff;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 1.85rem;
+    padding: 1.75rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 1.85rem;
+    gap: 1.75rem;
   }
 
   .pilot-index {
@@ -669,19 +834,19 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     font-family: var(--font-mono);
     font-size: 0.74rem;
     color: var(--ink-muted);
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.65rem;
   }
 
   .pilot-title {
     margin: 0 0 0.4rem;
-    font-size: 1.28rem;
+    font-size: 1.24rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
   .pilot-audience {
-    margin: 0 0 1.15rem;
-    font-size: 0.94rem;
+    margin: 0 0 1rem;
+    font-size: 0.93rem;
     color: var(--ink-secondary);
   }
 
@@ -690,7 +855,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     padding-left: 1.1rem;
     display: grid;
     gap: 0.45rem;
-    font-size: 0.92rem;
+    font-size: 0.91rem;
     color: var(--ink);
   }
 
@@ -719,7 +884,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 
   .process-step h3 {
     margin: 0 0 0.35rem;
-    font-size: 1.08rem;
+    font-size: 1.06rem;
     font-weight: 700;
   }
 
@@ -789,6 +954,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     font-family: var(--font-mono);
     font-size: 1.15rem;
     color: var(--ink-muted);
+    flex-shrink: 0;
     transition: transform 180ms var(--ease);
   }
 
@@ -814,23 +980,27 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 
   .contact-title {
     margin: 0 0 0.75rem;
-    font-size: clamp(2.2rem, 4.8vw, 3.4rem);
+    font-size: clamp(2.1rem, 4.8vw, 3.4rem);
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.06;
   }
 
   .contact-sub {
-    margin: 0 0 1.85rem;
-    font-size: 1.08rem;
+    margin: 0 0 1.75rem;
+    font-size: 1.05rem;
     color: var(--ink-secondary);
     max-width: 48ch;
   }
 
   .contact-btn {
     font-family: var(--font-mono);
-    font-size: 0.95rem;
-    padding: 0.92rem 1.65rem;
+    font-size: clamp(0.76rem, 2.2vw, 0.92rem);
+    padding: 0.95rem 1.4rem;
+    max-width: 100%;
+    white-space: normal;
+    word-break: break-word;
+    text-align: center;
   }
 
   .brief-box {
@@ -844,6 +1014,7 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.75rem;
     margin-bottom: 0.7rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -853,9 +1024,10 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
   }
 
   .copy-btn {
-    padding: 0.25rem 0.6rem;
+    min-height: 36px;
+    padding: 0.3rem 0.75rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: 4px;
@@ -877,18 +1049,20 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
 
   /* RESPONSIVE */
   @media (max-width: 1024px) {
-    .process-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .why-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
+    .spatial-feature,
     .case-row,
     .faq-grid,
     .contact-grid {
       grid-template-columns: 1fr;
+    }
+
+    .spatial-grid,
+    .why-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -904,36 +1078,54 @@ import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
     }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 640px) {
+    .hero {
+      padding-top: 32px;
+      padding-bottom: 36px;
+    }
+
+    .hero-title {
+      font-size: 2.15rem;
+      line-height: 1.05;
+    }
+
+    .hero-actions,
+    .spatial-cta-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .hero-actions .btn,
+    .spatial-cta-row .btn {
+      width: 100%;
+    }
+
+    .spatial-grid,
     .process-grid,
     .why-grid {
       grid-template-columns: 1fr;
+      gap: 14px;
     }
 
-    .hero-actions .btn {
+    .spatial-card,
+    .service-card,
+    .pilot-card,
+    .brief-box {
+      padding: 18px;
+    }
+
+    .contact-btn {
       width: 100%;
+      padding: 14px 12px;
+      font-size: clamp(0.72rem, 3.2vw, 0.86rem);
     }
   }
 
-  /* Mobile optimisation overrides */
-  @media (max-width: 640px) {
-    .hero { padding: 34px 0 42px !important; }
-    .hero-title { font-size: 2.35rem !important; line-height: 1.04 !important; letter-spacing: -0.03em !important; }
-    .hero-sub { font-size: 1rem !important; line-height: 1.55 !important; }
-    .hero-actions { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
-    .hero-actions .btn { width: 100% !important; justify-content: center !important; }
-    .proof-strip { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
-    .hero-media, .case-media, .service-media { border-radius: 16px !important; }
-    .hero-media img, .case-media img, .service-media img { aspect-ratio: 4 / 3 !important; object-fit: cover !important; }
-    .audiences-grid, .services-grid, .cases-grid, .pilots-grid, .process-grid, .why-grid, .faq-grid, .contact-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
-    .audience-card, .service-card, .case-card, .pilot-card, .process-step, .why-card { padding: 18px !important; border-radius: 16px !important; }
-    .case-body, .service-body { padding: 16px !important; }
-    .tags { gap: 6px !important; }
-    .contact-title { font-size: 2rem !important; line-height: 1.1 !important; }
-  }
   @media (max-width: 380px) {
-    .hero-title { font-size: 2.05rem !important; }
-    .proof-strip { grid-template-columns: 1fr !important; }
+    .hero-title {
+      font-size: 1.92rem;
+    }
   }
 </style>
 

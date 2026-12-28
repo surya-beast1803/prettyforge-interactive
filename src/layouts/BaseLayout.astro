@@ -18,28 +18,21 @@ const ogImageUrl = `${canonicalBase}${siteConfig.ogImage}`;
 
 const structuredData = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${canonicalBase}/#organization`,
-      name: siteConfig.studioName,
-      url: canonicalBase,
-      email: siteConfig.email,
-      image: ogImageUrl,
-      slogan: siteConfig.tagline,
-      areaServed: 'Worldwide',
-      founder: { '@id': `${canonicalBase}/#founder` },
-    },
-    {
-      '@type': 'Person',
-      '@id': `${canonicalBase}/#founder`,
-      name: 'Harish Kumar S',
-      jobTitle: 'Founder · Unity / XR & Real-Time 3D',
-      email: siteConfig.email,
-      worksFor: { '@id': `${canonicalBase}/#organization` },
-      homeLocation: { '@type': 'Country', name: 'India' },
-    },
-  ],
+  '@type': 'ProfessionalService',
+  '@id': `${canonicalBase}/#organization`,
+  name: siteConfig.studioName,
+  url: canonicalBase,
+  email: siteConfig.email,
+  image: ogImageUrl,
+  slogan: siteConfig.tagline,
+  areaServed: 'Worldwide',
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
+  },
+  description:
+    'Real-time 3D, standalone Quest EHS training, digital twin and archviz walkthrough partner powered by PrettyForge Spatial.',
 };
 ---
 
@@ -81,22 +74,53 @@ const structuredData = {
 
     <script>
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      const show = (el: HTMLElement) => el.classList.add('is-visible');
+
+      const revealVisibleAndAbove = () => {
+        const cutoff = window.innerHeight * 0.98;
+        for (const el of items) {
+          if (el.classList.contains('is-visible')) continue;
+          if (el.getBoundingClientRect().top <= cutoff) show(el);
+        }
+      };
+
+      const revealTargetSection = (hash: string) => {
+        if (!hash || !hash.startsWith('#')) return;
+        const target = document.querySelector<HTMLElement>(hash);
+        if (!target) return;
+        target.querySelectorAll<HTMLElement>('[data-reveal]').forEach(show);
+        if (target.hasAttribute('data-reveal')) show(target);
+        requestAnimationFrame(revealVisibleAndAbove);
+      };
+
       if (reduced || !('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('is-visible'));
+        items.forEach(show);
       } else {
         const obs = new IntersectionObserver(
           (entries, observer) => {
             for (const entry of entries) {
               if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
+                show(entry.target as HTMLElement);
                 observer.unobserve(entry.target);
               }
             }
           },
-          { threshold: 0.06, rootMargin: '0px 0px -6% 0px' }
+          { threshold: 0, rootMargin: '0px 0px -2% 0px' }
         );
         items.forEach((el) => obs.observe(el));
+
+        revealVisibleAndAbove();
+        revealTargetSection(window.location.hash);
+        window.addEventListener('hashchange', () => revealTargetSection(window.location.hash));
+        window.addEventListener('scroll', revealVisibleAndAbove, { passive: true });
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+          link.addEventListener('click', () => {
+            const href = link.getAttribute('href') || '';
+            setTimeout(() => revealTargetSection(href), 60);
+            setTimeout(revealVisibleAndAbove, 420);
+          });
+        });
       }
     </script>
   </body>
