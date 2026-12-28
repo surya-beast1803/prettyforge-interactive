@@ -91,6 +91,23 @@ const balancedServices = [
     alt: 'Silver laptop showing a 3D sphere next to a white 3D-printed architectural model',
   },
 ];
+const softwareTools = [
+  { name: 'Unity 6', icon: '◆' },
+  { name: 'Unreal Engine 5.6', icon: '▲' },
+  { name: 'Blender', icon: '◉' },
+  { name: 'Substance 3D', icon: '⬡' },
+  { name: 'Meta Quest', icon: '∞' },
+  { name: 'OpenXR', icon: '◈' },
+  { name: 'Three.js', icon: '△' },
+  { name: 'WebGL / WebXR', icon: '◎' },
+  { name: 'Python & AI', icon: '⌘' },
+  { name: 'OpenCV', icon: '◌' },
+  { name: 'MQTT / IoT', icon: '⟡' },
+  { name: 'Figma', icon: '◧' },
+  { name: 'AutoCAD / glTF', icon: '⊞' },
+  { name: 'C# / C++', icon: '⟨/⟩' },
+  { name: '3D Printing CAD', icon: '⬣' },
+];
 ---
 
 <BaseLayout>
@@ -133,30 +150,102 @@ const balancedServices = [
       </nav>
     </section>
 
-    <!-- 2. BALANCED "WHAT WE BUILD" GRID (All services equal!) -->
+    <!-- 2. PICO-STYLE BENTO SHOWCASE (Hover Text Pop-up) -->
     <section class="section" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-head centered" data-reveal>
           <p class="eyebrow">What We Build</p>
           <h2 class="section-title" id="services-heading">One studio. Every kind of interactive work.</h2>
-          <p class="section-sub">From buildings and factories to games, smart cameras and 3D products — explained simply and built to work.</p>
+          <p class="section-sub">Hover over any card to see how we help — from VR and live factories to games, smart cameras and 3D products.</p>
         </div>
 
-        <div class="module-grid balanced-grid">
-          {balancedServices.map((item) => (
-            <a class="card service-card" href={item.href} data-reveal>
-              <div class="service-media">
-                <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
-              </div>
-              <div class="service-body">
-                <div class="service-top">
-                  <span class="card-code">{item.code}</span>
-                  <span class="service-tag">{item.tag}</span>
-                </div>
-                <h3>{item.title}</h3>
-                <p class="service-desc">{item.desc}</p>
-              </div>
-            </a>
+        <div class="bento-showcase" data-reveal>
+          <!-- Tall left card (spans 2 rows) -->
+          <a class="bento-tile bento-tall" href="#services">
+            <img src={balancedServices[0].image} alt={balancedServices[0].alt} loading="lazy" decoding="async" />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-kicker">{balancedServices[0].tag}</span>
+              <h3>{balancedServices[0].title}</h3>
+              <p class="bento-reveal">{balancedServices[0].desc}</p>
+            </div>
+          </a>
+
+          <!-- Top-right wide card -->
+          <a class="bento-tile bento-wide" href={balancedServices[2].href}>
+            <img src={balancedServices[2].image} alt={balancedServices[2].alt} loading="lazy" decoding="async" />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-kicker">{balancedServices[2].tag}</span>
+              <h3>{balancedServices[2].title}</h3>
+              <p class="bento-reveal">{balancedServices[2].desc}</p>
+            </div>
+          </a>
+
+          <!-- Bottom-right card 1 -->
+          <a class="bento-tile" href={balancedServices[3].href}>
+            <img src={balancedServices[3].image} alt={balancedServices[3].alt} loading="lazy" decoding="async" />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-kicker">{balancedServices[3].tag}</span>
+              <h3>{balancedServices[3].title}</h3>
+              <p class="bento-reveal">{balancedServices[3].desc}</p>
+            </div>
+          </a>
+
+          <!-- Bottom-right card 2 -->
+          <a class="bento-tile" href={balancedServices[4].href}>
+            <img src={balancedServices[4].image} alt={balancedServices[4].alt} loading="lazy" decoding="async" />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-kicker">{balancedServices[4].tag}</span>
+              <h3>{balancedServices[4].title}</h3>
+              <p class="bento-reveal">{balancedServices[4].desc}</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Balanced 2-card bottom bento row -->
+        <div class="bento-row-two" data-reveal>
+          <a class="bento-tile" href={balancedServices[1].href}>
+            <img src={balancedServices[1].image} alt={balancedServices[1].alt} loading="lazy" decoding="async" />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-kicker">{balancedServices[1].tag}</span>
+              <h3>{balancedServices[1].title}</h3>
+              <p class="bento-reveal">{balancedServices[1].desc}</p>
+            </div>
+          </a>
+
+          <a class="bento-tile" href={balancedServices[5].href}>
+            <img src={balancedServices[5].image} alt={balancedServices[5].alt} loading="lazy" decoding="async" />
+            <div class="bento-scrim" aria-hidden="true"></div>
+            <div class="bento-content">
+              <span class="bento-kicker">{balancedServices[5].tag}</span>
+              <h3>{balancedServices[5].title}</h3>
+              <p class="bento-reveal">{balancedServices[5].desc}</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="bento-cta" data-reveal>
+          <a class="btn btn-outline" href="#contact">Start a project →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. SOFTWARE & TOOLS MARQUEE (PICO "Supported Agents" style) -->
+    <section class="tools-section" id="tools" aria-labelledby="tools-heading">
+      <div class="container">
+        <h2 class="tools-heading" id="tools-heading">Tools &amp; Software We Use</h2>
+      </div>
+      <div class="marquee" aria-label="Software and tools list">
+        <div class="marquee-track">
+          {[...softwareTools, ...softwareTools].map((tool, i) => (
+            <div class="tool-item" aria-hidden={i >= softwareTools.length ? 'true' : undefined}>
+              <span class="tool-icon" aria-hidden="true">{tool.icon}</span>
+              <span class="tool-name">{tool.name}</span>
+            </div>
           ))}
         </div>
       </div>
@@ -451,6 +540,21 @@ const balancedServices = [
           ))}
         </div>
 
+        <!-- Local Demo Only Strip -->
+        <div class="demo-strip" data-reveal>
+          <div class="demo-head">
+            <span class="demo-badge">LOCAL DEMO ONLY</span>
+            <p>Freelance production experience — remove before live publish unless client permission is confirmed.</p>
+          </div>
+          <div class="demo-grid">
+            {siteConfig.demoClients.map((client) => (
+              <div class="demo-tile">
+                <strong>{client.name}</strong>
+                <span>{client.tag}</span>
+              </div>
+            ))}
+          </div>
+        </div>
 
         <div class="reel-wrap" data-reveal>
           <ShowreelFacade />
@@ -650,6 +754,223 @@ const balancedServices = [
     height: 2px;
     background: #ffffff;
     border-radius: 2px;
+  }
+
+  /* ================= PICO-STYLE BENTO SHOWCASE (Hover Text Pop-up) ================= */
+  .bento-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 265px 250px;
+    gap: 1.1rem;
+  }
+
+  .bento-tall {
+    grid-row: 1 / span 2;
+    grid-column: 1 / 2;
+  }
+
+  .bento-wide {
+    grid-column: 2 / span 2;
+    grid-row: 1 / 2;
+  }
+
+  .bento-row-two {
+    margin-top: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .bento-row-two .bento-tile {
+    height: 270px;
+  }
+
+  .bento-tile {
+    position: relative;
+    display: block;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #dbe3f0;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
+    isolation: isolate;
+  }
+
+  .bento-tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 650ms var(--ease);
+  }
+
+  .bento-tile:hover img,
+  .bento-tile:focus-visible img {
+    transform: scale(1.05);
+  }
+
+  .bento-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 14, 22, 0.02) 32%,
+      rgba(10, 14, 22, 0.42) 72%,
+      rgba(10, 14, 22, 0.78) 100%
+    );
+    transition: background-color 320ms var(--ease), opacity 320ms var(--ease);
+  }
+
+  .bento-tile:hover .bento-scrim,
+  .bento-tile:focus-visible .bento-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 14, 22, 0.14) 0%,
+      rgba(10, 14, 22, 0.56) 52%,
+      rgba(10, 14, 22, 0.88) 100%
+    );
+  }
+
+  .bento-content {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1.4rem;
+    z-index: 2;
+    color: #ffffff;
+    transform: translateY(0);
+    transition: transform 340ms var(--ease);
+  }
+
+  .bento-kicker {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 0.35rem;
+  }
+
+  .bento-content h3 {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.9vw, 1.62rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: #ffffff;
+  }
+
+  .bento-reveal {
+    margin: 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(10px);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+    transition:
+      max-height 380ms var(--ease),
+      opacity 320ms var(--ease),
+      transform 340ms var(--ease),
+      margin-top 340ms var(--ease);
+  }
+
+  .bento-tile:hover .bento-reveal,
+  .bento-tile:focus-visible .bento-reveal {
+    max-height: 140px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 0.55rem;
+  }
+
+  @media (hover: none) {
+    .bento-reveal {
+      max-height: 120px;
+      opacity: 0.92;
+      transform: none;
+      margin-top: 0.45rem;
+    }
+  }
+
+  .bento-cta {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ================= INFINITE SOFTWARE / TOOLS MARQUEE ================= */
+  .tools-section {
+    padding-block: clamp(3rem, 5vw, 4.25rem);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .tools-heading {
+    margin: 0 0 2rem;
+    text-align: center;
+    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 3.25rem;
+    width: max-content;
+    animation: marqueeScroll 34s linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .tool-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    white-space: nowrap;
+    color: var(--ink-secondary);
+    opacity: 0.78;
+    transition: opacity 180ms var(--ease), color 180ms var(--ease);
+  }
+
+  .tool-item:hover {
+    opacity: 1;
+    color: var(--ink);
+  }
+
+  .tool-icon {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .tool-name {
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   /* ================= GRIDS & CARDS ================= */
@@ -950,6 +1271,20 @@ const balancedServices = [
 
   /* ================= RESPONSIVE ================= */
   @media (max-width: 1024px) {
+    .bento-showcase {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+    }
+    .bento-tall,
+    .bento-wide {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .bento-tile,
+    .bento-row-two .bento-tile {
+      height: 260px;
+    }
+
     .editorial-split,
     .editorial-split.reverse,
     .dash-split,
@@ -963,6 +1298,19 @@ const balancedServices = [
   }
 
   @media (max-width: 680px) {
+    .bento-showcase,
+    .bento-row-two {
+      grid-template-columns: 1fr;
+    }
+    .bento-tile,
+    .bento-row-two .bento-tile {
+      height: 245px;
+    }
+    .marquee-track {
+      gap: 2.2rem;
+      animation-duration: 28s;
+    }
+
     .module-grid, .three-col-grid, .two-col-grid, .work-grid, .process-grid { grid-template-columns: 1fr; }
     .hero { min-height: 82svh; }
     .hero-bg img { object-position: 62% center; }
