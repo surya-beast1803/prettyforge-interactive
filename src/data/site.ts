@@ -296,13 +296,7 @@ export const siteConfig = {
       youtubeId: '7clGrV4JmJ8',
     },
   ] as ProofItem[],
-  // Local demo only — explicitly marked freelance production experience
-  demoClients: [
-    { name: 'NSK', role: 'Freelance production experience', tag: 'Industrial / Engineering' },
-    { name: 'Building Documentation', role: 'Freelance production experience', tag: 'Spatial / CAD Capture' },
-    { name: 'AK Builders', role: 'Freelance production experience', tag: 'Archviz / Construction' },
-    { name: 'Wonders FC', role: 'Freelance production experience', tag: 'Interactive / Sports' },
-  ] as DemoClientItem[],
+  demoClients: [] as DemoClientItem[],
   showreel: {
     youtubeId: 'l_hPLftcF4k',
     url: 'https://youtu.be/l_hPLftcF4k',
