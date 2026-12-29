@@ -5,7 +5,7 @@ import { siteConfig } from '../data/site';
 
 <header class="header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label={siteConfig.studioName}>
+    <a class="brand" href="/#top" aria-label={siteConfig.studioName}>
       <Logo size={26} />
       <span class="brand-main">PrettyForge</span>
       <span class="brand-light">interactive</span>
@@ -19,16 +19,20 @@ import { siteConfig } from '../data/site';
       </ul>
     </nav>
 
-    <button
-      type="button"
-      class="menu-btn"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-      aria-label="Toggle menu"
-    >
-      <span></span>
-      <span></span>
-    </button>
+    <div class="header-actions">
+      <a class="header-cta" href={siteConfig.cta.href}>Start pilot</a>
+
+      <button
+        type="button"
+        class="menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </div>
 
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -37,9 +41,11 @@ import { siteConfig } from '../data/site';
         {siteConfig.nav.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
+        <li><a href="/sectors">Sectors</a></li>
+        <li><a href="/faq">FAQ</a></li>
       </ul>
       <a class="btn btn-primary" href={siteConfig.cta.href} style="width:100%">
-        {siteConfig.cta.label}
+        {siteConfig.email}
       </a>
     </nav>
   </div>
@@ -60,7 +66,7 @@ import { siteConfig } from '../data/site';
 
   .header.is-scrolled {
     color: var(--ink);
-    background: rgba(255, 255, 255, 0.86);
+    background: rgba(255, 255, 255, 0.88);
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     border-bottom-color: var(--border);
@@ -70,7 +76,8 @@ import { siteConfig } from '../data/site';
     height: var(--nav-h);
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.5vw, 2.5rem);
+    justify-content: space-between;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
   }
 
   .brand {
@@ -83,14 +90,8 @@ import { siteConfig } from '../data/site';
     white-space: nowrap;
   }
 
-  .brand-main {
-    font-weight: 800;
-  }
-
-  .brand-light {
-    font-weight: 400;
-    opacity: 0.9;
-  }
+  .brand-main { font-weight: 800; }
+  .brand-light { font-weight: 400; opacity: 0.9; }
 
   .nav ul {
     list-style: none;
@@ -98,24 +99,54 @@ import { siteConfig } from '../data/site';
     padding: 0;
     display: flex;
     align-items: center;
-    gap: clamp(0.9rem, 1.8vw, 1.75rem);
+    gap: clamp(0.9rem, 1.8vw, 1.65rem);
   }
 
   .nav a {
     font-size: 0.87rem;
     font-weight: 500;
-    opacity: 0.85;
+    opacity: 0.86;
     white-space: nowrap;
     transition: opacity 160ms var(--ease);
   }
 
-  .nav a:hover {
-    opacity: 1;
+  .nav a:hover { opacity: 1; }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
   }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0.45rem 1.05rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #0a0c10;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .header-cta:hover { transform: translateY(-1px); background: #ffffff; }
+
+  .header.is-scrolled .header-cta {
+    color: #ffffff;
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+
+  .header.is-scrolled .header-cta:hover { background: var(--accent); border-color: var(--accent); }
 
   .menu-btn {
     display: none;
-    margin-left: auto;
     width: 44px;
     height: 44px;
     padding: 0;
@@ -135,20 +166,9 @@ import { siteConfig } from '../data/site';
     border-color: var(--border-strong);
   }
 
-  .menu-btn span {
-    width: 16px;
-    height: 1.5px;
-    background: currentColor;
-    transition: transform 180ms var(--ease);
-  }
-
-  .menu-btn[aria-expanded='true'] span:first-child {
-    transform: translateY(3.25px) rotate(45deg);
-  }
-
-  .menu-btn[aria-expanded='true'] span:last-child {
-    transform: translateY(-3.25px) rotate(-45deg);
-  }
+  .menu-btn span { width: 16px; height: 1.5px; background: currentColor; transition: transform 180ms var(--ease); }
+  .menu-btn[aria-expanded='true'] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .menu-btn[aria-expanded='true'] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 
   .mobile-menu {
     background: rgba(255, 255, 255, 0.97);
@@ -158,28 +178,12 @@ import { siteConfig } from '../data/site';
     padding-block: 0.5rem 1.5rem;
   }
 
-  .mobile-menu ul {
-    list-style: none;
-    margin: 0 0 1.25rem;
-    padding: 0;
-  }
-
-  .mobile-menu li a {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    font-size: 1rem;
-    font-weight: 500;
-    border-bottom: 1px solid var(--border);
-  }
+  .mobile-menu ul { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+  .mobile-menu li a { display: flex; align-items: center; min-height: 48px; font-size: 1rem; font-weight: 500; border-bottom: 1px solid var(--border); }
 
   @media (max-width: 960px) {
-    .nav {
-      display: none;
-    }
-    .menu-btn {
-      display: inline-flex;
-    }
+    .nav, .header-cta { display: none; }
+    .menu-btn { display: inline-flex; }
   }
 </style>
 
@@ -207,10 +211,7 @@ import { siteConfig } from '../data/site';
     });
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.hidden) {
-        close();
-        btn.focus();
-      }
+      if (e.key === 'Escape' && !menu.hidden) { close(); btn.focus(); }
     });
   }
 </script>

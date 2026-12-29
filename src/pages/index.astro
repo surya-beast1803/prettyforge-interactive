@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ShowreelFacade from '../components/ShowreelFacade.astro';
-import { siteConfig, buildMailto, BRIEF_TEMPLATE } from '../data/site';
+import { siteConfig, buildMailto } from '../data/site';
 
 const heroSlides = [
   {
@@ -20,87 +20,41 @@ const heroSlides = [
     tab: 'IoT & Live Views',
     line1: 'Live operations.',
     line2: 'All in one place.',
-    sub: 'Connect sensors, machines and alerts to a simple live 3D view — your data stays on your site.',
+    sub: 'Sensors, machine alerts and live 3D views — your data stays on site.',
     image: '/assets/iot-twin-bright.webp',
-    alt: 'Bright modern smart manufacturing floor with subtle translucent sensor rings and digital twin overlay',
+    alt: 'Bright modern smart manufacturing floor with subtle translucent sensor rings',
   },
   {
     id: 'ai',
     tab: 'AI, Web & 3D Print',
     line1: 'From screen',
     line2: 'to real world.',
-    sub: 'Smart AI tools, camera tracking, 3D websites, games and real 3D-printed models.',
+    sub: 'Smart cameras, custom AI, 3D websites, games and real printed models.',
     image: '/assets/ai-camera-web3d-bright.webp',
     alt: 'Minimal pearl-white studio desk with AI camera module and resin 3D-printed prototypes',
   },
 ];
 
-const bentoCards = [
-  {
-    title: 'VR, AR & MR',
-    tag: 'Headsets & Mobile',
-    desc: 'Hands-on training, guided demos and interactive experiences for headsets, tablets and phones.',
-    image: '/assets/svc-vr-ar-mr.webp',
-    alt: 'Minimal white mixed-reality headset beside a floating translucent glass AR tablet',
-    href: '/vr-safety-training',
-  },
-  {
-    title: 'Spaces & Archviz',
-    tag: 'Walkthroughs & Tours',
-    desc: 'Walk through buildings, swap finishes live, and run sales galleries before construction starts.',
-    image: '/assets/svc-archviz.webp',
-    alt: 'Bright sunlit minimalist white-and-glass villa living room',
-    href: '/archviz',
-  },
-  {
-    title: 'IoT & Digital Twins',
-    tag: 'Live Data & Alerts',
-    desc: 'See live sensor readings, machine health and instant alerts inside a simple 3D view of your site.',
-    image: '/assets/svc-iot-twin.webp',
-    alt: 'Minimal white miniature factory layout with delicate blue sensor rings',
-    href: '/iot-digital-twin',
-  },
-  {
-    title: 'Games, AI & Cameras',
-    tag: 'Interactive & Smart',
-    desc: 'Custom games, interactive brand worlds, smart AI tools and camera tracking built for real use.',
-    image: '/assets/svc-games-ai-camera.webp',
-    alt: 'Matte white game controller beside a compact smart AI vision camera',
-    href: '/camera-ai',
-  },
-  {
-    title: 'Safety Training (EHS)',
-    tag: 'Custom to Your SOP',
-    desc: 'Practice LOTO, fire, height, confined space & PPE safely — in Tamil, English & Hindi.',
-    image: '/assets/svc-safety-ehs.webp',
-    alt: 'Industrial safety helmet beside a white standalone VR headset in bright daylight',
-    href: '/#ehs',
-  },
-  {
-    title: '3D Web & 3D Printing',
-    tag: 'Digital & Physical',
-    desc: 'Product views anyone can open in a browser, plus real 3D-printed physical models for demos.',
-    image: '/assets/svc-3d-web-print.webp',
-    alt: 'Silver laptop showing a 3D sphere next to a white 3D-printed architectural model',
-    href: '/3d-websites',
-  },
+// Money order: 1. VR Safety (tall left), 2. Archviz (wide top-right),
+// 3. IoT / Digital Twin, 4. AI Camera, 5. Games / 3D Web, 6. 3D Printing
+const bento = [
+  { title: 'VR Safety', tag: 'Custom to SOP', desc: 'LOTO, fire, height, confined space & PPE in Tamil, English & Hindi.', image: '/assets/svc-safety-ehs.webp', alt: 'Industrial safety helmet beside a white standalone VR headset', href: '/vr-safety-training' },
+  { title: 'Archviz', tag: 'Walkthroughs & Galleries', desc: 'Interactive tours, finish swaps and VR sales galleries from your drawings.', image: '/assets/svc-archviz.webp', alt: 'Bright sunlit minimalist white-and-glass villa living room', href: '/archviz' },
+  { title: 'IoT / Digital Twin', tag: 'Live Sensors', desc: 'See machines, sensors and instant alerts in one clean 3D view.', image: '/assets/svc-iot-twin.webp', alt: 'Minimal white miniature factory layout with delicate blue sensor rings', href: '/iot-digital-twin' },
+  { title: 'AI Camera', tag: 'On-Site Vision', desc: 'Smart tracking and safety checks processed locally on your site.', image: '/assets/svc-games-ai-camera.webp', alt: 'Compact smart AI vision camera beside a matte white controller', href: '/camera-ai' },
+  { title: 'Games / 3D Web', tag: 'Interactive Links', desc: 'Playable experiences and browser 3D views — no app install needed.', image: '/assets/svc-vr-ar-mr.webp', alt: 'White mixed-reality headset beside a translucent AR tablet', href: '/3d-websites' },
+  { title: '3D Printing', tag: 'Physical Models', desc: 'Scale prototypes, enclosures and demo props bridged from digital CAD.', image: '/assets/svc-3d-web-print.webp', alt: 'Silver laptop showing a 3D sphere next to a white 3D-printed model', href: '/3d-websites' },
 ];
 
-const softwareTools = [
+// Curated 8 core tools — spaced cleanly so only 4–5 show at once
+const tools = [
   { name: 'Unity 6', icon: '◆' },
   { name: 'Unreal Engine 5.6', icon: '▲' },
-  { name: 'Blender', icon: '◉' },
-  { name: 'Substance 3D', icon: '⬡' },
   { name: 'Meta Quest', icon: '∞' },
-  { name: 'OpenXR', icon: '◈' },
-  { name: 'Three.js', icon: '△' },
-  { name: 'WebGL / WebXR', icon: '◎' },
+  { name: 'Blender', icon: '◉' },
+  { name: 'Three.js / WebXR', icon: '△' },
   { name: 'Python & AI', icon: '⌘' },
-  { name: 'OpenCV', icon: '◌' },
   { name: 'MQTT / IoT', icon: '⟡' },
-  { name: 'Figma', icon: '◧' },
-  { name: 'AutoCAD / glTF', icon: '⊞' },
-  { name: 'C# / C++', icon: '⟨/⟩' },
   { name: '3D Printing CAD', icon: '⬣' },
 ];
 ---
@@ -109,7 +63,7 @@ const softwareTools = [
   <Header />
 
   <main id="main">
-    <!-- 1. THREE-PANEL AUTO-LOOPING HERO (Left-aligned to navbar logo) -->
+    <!-- 1. THREE-PANEL AUTO-LOOPING HERO -->
     <section class="hero" aria-label="Featured showcase">
       {heroSlides.map((slide, i) => (
         <div class={`hero-bg${i === 0 ? ' is-active' : ''}`} data-hero-bg={slide.id}>
@@ -134,10 +88,6 @@ const softwareTools = [
               {slide.line2}
             </h1>
             <p class="hero-sub">{slide.sub}</p>
-            <div class="hero-cta-row">
-              <a class="btn btn-primary btn-sm" href={siteConfig.cta.href}>Book pilot scope call →</a>
-              <a class="btn btn-outline btn-sm" href="/#demo">See 2-min demo</a>
-            </div>
           </div>
         ))}
       </div>
@@ -145,11 +95,7 @@ const softwareTools = [
       <nav class="hero-tabs" aria-label="Showcase selector">
         <div class="container hero-tabs-inner">
           {heroSlides.map((slide, i) => (
-            <button
-              type="button"
-              class={`hero-tab${i === 0 ? ' is-active' : ''}`}
-              data-hero-tab={slide.id}
-            >
+            <button type="button" class={`hero-tab${i === 0 ? ' is-active' : ''}`} data-hero-tab={slide.id}>
               {slide.tab}
             </button>
           ))}
@@ -157,105 +103,103 @@ const softwareTools = [
       </nav>
     </section>
 
-    <!-- 2. P0: HONEST PROOF STRIP UNDER HERO -->
-    <section class="proof-strip-sec" aria-label="Honest production proof">
-      <div class="container proof-strip">
-        {siteConfig.proofStrip.map((item) => (
-          <div class="proof-pill">
-            <strong>{item.stat}</strong>
-            <span>{item.label}</span>
-          </div>
-        ))}
+    <!-- 2. FINAL 5-BOX PROOF STRIP -->
+    <section class="proof-strip-sec" aria-label="Key proof">
+      <div class="container">
+        <p class="proof-intro">{siteConfig.proofIntro}</p>
+        <div class="proof-strip">
+          {siteConfig.proofStrip.map((item) => (
+            <div class="proof-pill">
+              <strong>{item.stat}</strong>
+              <span>{item.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
-    <!-- 3. WHAT WE BUILD — PICO Hover-Reveal Bento Showcase -->
+    <!-- 3. WHAT WE BUILD (Money Order Bento + Hover Reveal) -->
     <section class="section" id="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">What We Build</p>
-            <h2 class="section-title" id="services-heading">One studio. Every interactive layer.</h2>
-            <p class="section-sub">Hover any tile to see how it helps — or open its dedicated page.</p>
+            <h2 class="section-title" id="services-heading">Interactive work that moves sites forward.</h2>
           </div>
-          <a class="btn btn-outline btn-sm" href={buildMailto('Send SOP or Drawing')}>Send SOP / drawing →</a>
         </div>
 
         <div class="bento-showcase" data-reveal>
-          <a class="bento-tile bento-tall" href={bentoCards[0].href}>
-            <img src={bentoCards[0].image} alt={bentoCards[0].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile bento-tall" href={bento[0].href}>
+            <img src={bento[0].image} alt={bento[0].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{bentoCards[0].tag}</span>
-              <h3>{bentoCards[0].title}</h3>
-              <p class="bento-reveal">{bentoCards[0].desc}</p>
+              <span class="bento-kicker">{bento[0].tag}</span>
+              <h3>{bento[0].title}</h3>
+              <p class="bento-reveal">{bento[0].desc}</p>
             </div>
           </a>
 
-          <a class="bento-tile bento-wide" href={bentoCards[1].href}>
-            <img src={bentoCards[1].image} alt={bentoCards[1].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile bento-wide" href={bento[1].href}>
+            <img src={bento[1].image} alt={bento[1].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{bentoCards[1].tag}</span>
-              <h3>{bentoCards[1].title}</h3>
-              <p class="bento-reveal">{bentoCards[1].desc}</p>
+              <span class="bento-kicker">{bento[1].tag}</span>
+              <h3>{bento[1].title}</h3>
+              <p class="bento-reveal">{bento[1].desc}</p>
             </div>
           </a>
 
-          <a class="bento-tile" href={bentoCards[2].href}>
-            <img src={bentoCards[2].image} alt={bentoCards[2].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bento[2].href}>
+            <img src={bento[2].image} alt={bento[2].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{bentoCards[2].tag}</span>
-              <h3>{bentoCards[2].title}</h3>
-              <p class="bento-reveal">{bentoCards[2].desc}</p>
+              <span class="bento-kicker">{bento[2].tag}</span>
+              <h3>{bento[2].title}</h3>
+              <p class="bento-reveal">{bento[2].desc}</p>
             </div>
           </a>
 
-          <a class="bento-tile" href={bentoCards[3].href}>
-            <img src={bentoCards[3].image} alt={bentoCards[3].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bento[3].href}>
+            <img src={bento[3].image} alt={bento[3].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{bentoCards[3].tag}</span>
-              <h3>{bentoCards[3].title}</h3>
-              <p class="bento-reveal">{bentoCards[3].desc}</p>
+              <span class="bento-kicker">{bento[3].tag}</span>
+              <h3>{bento[3].title}</h3>
+              <p class="bento-reveal">{bento[3].desc}</p>
             </div>
           </a>
         </div>
 
         <div class="bento-row-two" data-reveal>
-          <a class="bento-tile" href={bentoCards[4].href}>
-            <img src={bentoCards[4].image} alt={bentoCards[4].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bento[4].href}>
+            <img src={bento[4].image} alt={bento[4].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{bentoCards[4].tag}</span>
-              <h3>{bentoCards[4].title}</h3>
-              <p class="bento-reveal">{bentoCards[4].desc}</p>
+              <span class="bento-kicker">{bento[4].tag}</span>
+              <h3>{bento[4].title}</h3>
+              <p class="bento-reveal">{bento[4].desc}</p>
             </div>
           </a>
 
-          <a class="bento-tile" href={bentoCards[5].href}>
-            <img src={bentoCards[5].image} alt={bentoCards[5].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bento[5].href}>
+            <img src={bento[5].image} alt={bento[5].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{bentoCards[5].tag}</span>
-              <h3>{bentoCards[5].title}</h3>
-              <p class="bento-reveal">{bentoCards[5].desc}</p>
+              <span class="bento-kicker">{bento[5].tag}</span>
+              <h3>{bento[5].title}</h3>
+              <p class="bento-reveal">{bento[5].desc}</p>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 4. SOFTWARE & TOOLS MARQUEE -->
-    <section class="tools-section" aria-labelledby="tools-heading">
-      <div class="container">
-        <h2 class="tools-heading" id="tools-heading">Tools &amp; Software We Use</h2>
-      </div>
-      <div class="marquee" aria-label="Software and tools">
+    <!-- 4. TOOLS MARQUEE (Larger text, wider fade, 4–5 visible at once) -->
+    <section class="tools-section" aria-label="Software we use">
+      <div class="marquee">
         <div class="marquee-track">
-          {[...softwareTools, ...softwareTools].map((tool, i) => (
-            <div class="tool-item" aria-hidden={i >= softwareTools.length ? 'true' : undefined}>
+          {[...tools, ...tools].map((tool, i) => (
+            <div class="tool-item" aria-hidden={i >= tools.length ? 'true' : undefined}>
               <span class="tool-icon" aria-hidden="true">{tool.icon}</span>
               <span class="tool-name">{tool.name}</span>
             </div>
@@ -264,299 +208,171 @@ const softwareTools = [
       </div>
     </section>
 
-    <!-- 5. P0: REAL-WORK DEMO BLOCK (quest-live-demo.webp UNIQUE) -->
+    <!-- 5. REAL DEMO CONCEPT (Title + 3 Bullets + CTA + Video Slot) -->
     <section class="section section-mist" id="demo" aria-labelledby="demo-heading">
       <div class="container">
         <div class="editorial-split" data-reveal>
           <div class="editorial-copy">
-            <p class="eyebrow">Real-Work Demo Concept · 2 Minutes</p>
-            <h2 class="section-title" id="demo-heading">See how a focused LOTO &amp; hazard drill works.</h2>
-            <p class="section-sub">A short, standalone Meta Quest walkthrough tailored to your real equipment steps — with Tamil &amp; English prompts, sequence scoring and missed-step tracking.</p>
-            <ul class="clean-list">
-              <li><strong>Outcome:</strong> Operators practice isolation &amp; hazard checks without stopping machines.</li>
-              <li><strong>Proof:</strong> Step-order scoring flags skipped locks, tags or checks automatically.</li>
-              <li><strong>Detail:</strong> Runs untethered on Quest; exports clean trainee reports to your local PC.</li>
+            <p class="eyebrow">Demo Concept</p>
+            <h2 class="section-title" id="demo-heading">2-minute VR safety &amp; hazard demo.</h2>
+            <ul class="demo-bullets">
+              <li>Standalone Meta Quest — no PC or cables</li>
+              <li>Tamil, English &amp; Hindi voice prompts</li>
+              <li>Instant score &amp; missed-step check</li>
             </ul>
             <div class="editorial-actions">
-              <a class="btn btn-primary" href={buildMailto('Send SOP — Get Pilot Scope')}>Send your SOP, get pilot scope →</a>
-              <a class="btn btn-outline" href="/#dashboard">Preview sample dashboard</a>
+              <a class="btn btn-primary" href={buildMailto('Demo Concept — Send SOP')}>Send your SOP →</a>
+              <a class="btn btn-outline" href="/vr-safety-training">Safety details</a>
             </div>
           </div>
 
-          <figure class="editorial-media">
+          <div class="demo-video-slot">
             <img
               src="/assets/quest-live-demo.webp"
-              alt="Stakeholders reviewing a live standalone Meta Quest training demonstration"
+              alt="Standalone Meta Quest demo session review"
               width="901"
               height="593"
               loading="lazy"
               decoding="async"
             />
-          </figure>
+            <span class="video-tag">DEMO VIDEO SLOT · YOUTUBE</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. P0: LOCAL DASHBOARD MOCK UI (HTML/CSS — NO fake screenshot claim, NO image reuse) -->
+    <!-- 6. INTERACTIVE VISUAL CONCEPT (Lightweight SVG/CSS Mini-Site Map) -->
     <section class="section" id="dashboard" aria-labelledby="dashboard-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">Sample Dashboard View · On-Prem / Offline Option</p>
-            <h2 class="section-title" id="dashboard-heading">Your operational data stays on your site.</h2>
-            <p class="section-sub">Clean local dashboard running inside your office or factory LAN — zero cloud dependency required.</p>
+            <p class="eyebrow">Interactive Concept · Not a Live Client Dataset</p>
+            <h2 class="section-title" id="dashboard-heading">Tap a zone to inspect your site.</h2>
           </div>
-          <div class="seg-tabs" role="group" aria-label="Sample dashboard language toggle">
-            <button type="button" class="seg-tab is-active" data-set-lang="en">EN</button>
-            <button type="button" class="seg-tab" data-set-lang="ta">தமிழ்</button>
-            <button type="button" class="seg-tab" data-set-lang="hi">हिंदी</button>
-          </div>
-        </div>
-
-        <div class="mock-dash" data-reveal aria-label="Sample dashboard view built in HTML and CSS">
-          <div class="mock-topbar">
-            <div class="mock-title-row">
-              <span class="mock-label" data-en="SAMPLE DASHBOARD VIEW" data-ta="மாதிரி டாஷ்போர்டு காட்சி" data-hi="नमूना डैशबोर्ड दृश्य">
-                SAMPLE DASHBOARD VIEW
-              </span>
-              <span class="mock-offline">● Offline / Local LAN</span>
-            </div>
-            <button type="button" class="mock-export" data-export-toast>
-              ↓ Excel / CSV Export
-            </button>
-          </div>
-
-          <div class="mock-kpis">
-            <div class="mock-kpi">
-              <span data-en="Trainee Score" data-ta="பயிற்சி மதிப்பெண்" data-hi="प्रशिक्षण स्कोर">Trainee Score</span>
-              <strong>92%</strong>
-              <small data-en="Avg across batch" data-ta="தொகுதி சராசரி" data-hi="बैच औसत">Avg across batch</small>
-            </div>
-            <div class="mock-kpi">
-              <span data-en="Missed Steps" data-ta="தவறிய படிகள்" data-hi="छूटे चरण">Missed Steps</span>
-              <strong class="amber">2</strong>
-              <small data-en="Flagged for retry" data-ta="மறுபயிற்சிக்கு" data-hi="पुनः अभ्यास हेतु">Flagged for retry</small>
-            </div>
-            <div class="mock-kpi">
-              <span data-en="IoT Sensor Alert" data-ta="சென்சார் எச்சரிக்கை" data-hi="सेंसर अलर्ट">IoT Sensor Alert</span>
-              <strong class="ok">1 Warn</strong>
-              <small data-en="Line 02 · Temp check" data-ta="பிரிவு 02 · வெப்பம்" data-hi="लाइन 02 · तापमान">Line 02 · Temp check</small>
-            </div>
-            <div class="mock-kpi">
-              <span data-en="Camera Event" data-ta="கேமரா நிகழ்வு" data-hi="कैमरा घटना">Camera Event</span>
-              <strong>Zone 04</strong>
-              <small data-en="PPE check logged" data-ta="PPE பதிவு" data-hi="PPE जांच दर्ज">PPE check logged</small>
-            </div>
-          </div>
-
-          <div class="mock-table-wrap">
-            <table class="mock-table">
-              <thead>
-                <tr>
-                  <th data-en="Session / Source" data-ta="பயிற்சி / மூலம்" data-hi="सत्र / स्रोत">Session / Source</th>
-                  <th data-en="Detail" data-ta="விவரம்" data-hi="विवरण">Detail</th>
-                  <th data-en="Status" data-ta="நிலை" data-hi="स्थिति">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-en="LOTO Drill · Batch A" data-ta="LOTO பயிற்சி · தொகுதி A" data-hi="LOTO अभ्यास · बैच A">LOTO Drill · Batch A</td>
-                  <td data-en="Isolation sequence completed (0 skipped)" data-ta="அனைத்து படிகளும் நிறைவு" data-hi="सभी चरण पूर्ण">Isolation sequence completed (0 skipped)</td>
-                  <td><span class="pill ok" data-en="Passed" data-ta="தேர்ச்சி" data-hi="उत्तीर्ण">Passed</span></td>
-                </tr>
-                <tr>
-                  <td data-en="Work at Height · Trainee 14" data-ta="உயரப் பாதுகாப்பு · 14" data-hi="ऊंचाई पर कार्य · 14">Work at Height · Trainee 14</td>
-                  <td data-en="Missed anchor inspection cue" data-ta="நங்கூர சோதனை தவறியது" data-hi="एंकर जांच छूटी">Missed anchor inspection cue</td>
-                  <td><span class="pill warn" data-en="Retry" data-ta="மறுபயிற்சி" data-hi="पुनः प्रयास">Retry</span></td>
-                </tr>
-                <tr>
-                  <td data-en="IoT Sensor · Line 02" data-ta="IoT சென்சார் · பிரிவு 02" data-hi="IoT सेंसर · लाइन 02">IoT Sensor · Line 02</td>
-                  <td data-en="Motor bearing temp above threshold" data-ta="வெப்பநிலை வரம்பை மீறியது" data-hi="तापमान सीमा से अधिक">Motor bearing temp above threshold</td>
-                  <td><span class="pill info" data-en="Alert" data-ta="எச்சரிக்கை" data-hi="अलर्ट">Alert</span></td>
-                </tr>
-                <tr>
-                  <td data-en="Camera Tracking · Gate 01" data-ta="கேமரா · நுழைவாயில் 01" data-hi="कैमरा · गेट 01">Camera Tracking · Gate 01</td>
-                  <td data-en="Helmet &amp; vest check logged locally" data-ta="பாதுகாப்பு உபகரண பதிவு" data-hi="सुरक्षा जांच दर्ज">Helmet &amp; vest check logged locally</td>
-                  <td><span class="pill ok" data-en="Logged" data-ta="பதிவானது" data-hi="दर्ज">Logged</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="mock-foot">
-            <span>Illustrative HTML/CSS sample view — not a live customer dataset.</span>
-            <a class="section-link" href={buildMailto('Local Dashboard Demo Enquiry')}>Ask about local dashboard →</a>
+          <div class="seg-tabs" role="group" aria-label="Concept language switcher">
+            <button type="button" class="seg-tab is-active" data-lang="en">EN</button>
+            <button type="button" class="seg-tab" data-lang="ta">தமிழ்</button>
+            <button type="button" class="seg-tab" data-lang="hi">हिंदी</button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 7. P0: SAFETY MODULE LIBRARY + LEARNING JOURNEY (ehs-spatial-bright.webp UNIQUE) -->
-    <section class="section section-mist" id="ehs" aria-labelledby="ehs-heading">
-      <div class="container">
-        <div class="editorial-split" data-reveal>
-          <div class="editorial-copy">
-            <p class="eyebrow">Safety Module Library · Custom-Built to Client SOP</p>
-            <h2 class="section-title" id="ehs-heading">One strong vertical — built to your real site rules.</h2>
-            <p class="section-sub">Not a pre-built off-the-shelf library. Every module below is custom-built around your drawings, equipment and SOPs in Tamil, English, Hindi or regional languages.</p>
-            <div class="editorial-actions">
-              <a class="btn btn-primary" href={buildMailto('EHS Safety VR — Send SOP')}>Send SOP for quote →</a>
-              <a class="btn btn-outline" href="/vr-safety-training">Full safety page</a>
-            </div>
+        <div class="concept-shell" data-reveal>
+          <!-- Lightweight Interactive SVG Floorplan -->
+          <div class="svg-stage">
+            <svg viewBox="0 0 640 340" class="floor-svg" role="img" aria-label="Interactive mini factory floorplan concept">
+              <rect x="0" y="0" width="640" height="340" rx="16" fill="#f3f5fa" />
+              <!-- Subtle grid lines -->
+              <g stroke="#dfe5f0" stroke-width="1">
+                <line x1="0" y1="85" x2="640" y2="85" />
+                <line x1="0" y1="170" x2="640" y2="170" />
+                <line x1="0" y1="255" x2="640" y2="255" />
+                <line x1="160" y1="0" x2="160" y2="340" />
+                <line x1="320" y1="0" x2="320" y2="340" />
+                <line x1="480" y1="0" x2="480" y2="340" />
+              </g>
+              <!-- Corridor path -->
+              <path d="M24 170 H616" stroke="#cfd8e8" stroke-width="14" stroke-linecap="round" />
+
+              <!-- Zone 1: Training Bay -->
+              <g class="zone-node is-active" data-zone="training" tabindex="0" role="button" aria-label="VR Training Bay">
+                <rect x="44" y="38" width="185" height="96" rx="14" fill="#ffffff" stroke="#35548a" stroke-width="2" />
+                <circle cx="72" cy="68" r="9" fill="#16a34a" />
+                <text x="90" y="73" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">Training Bay</text>
+                <text x="64" y="108" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">Score · 92%</text>
+              </g>
+
+              <!-- Zone 2: Line 02 Sensor -->
+              <g class="zone-node" data-zone="sensor" tabindex="0" role="button" aria-label="Line 02 IoT Sensor">
+                <rect x="300" y="38" width="290" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <circle cx="328" cy="68" r="9" fill="#d97706" />
+                <text x="346" y="73" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">Line 02 · Sensor</text>
+                <text x="320" y="108" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">Temp Alert · 74°C</text>
+              </g>
+
+              <!-- Zone 3: AI Camera Gate -->
+              <g class="zone-node" data-zone="camera" tabindex="0" role="button" aria-label="AI Camera Gate">
+                <rect x="44" y="206" width="260" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <circle cx="72" cy="236" r="9" fill="#2563eb" />
+                <text x="90" y="241" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">AI Camera Gate</text>
+                <text x="64" y="276" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">PPE Check · Clear</text>
+              </g>
+
+              <!-- Zone 4: Local Site Box -->
+              <g class="zone-node" data-zone="offline" tabindex="0" role="button" aria-label="Local Offline Box">
+                <rect x="356" y="206" width="234" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <circle cx="384" cy="236" r="9" fill="#0f766e" />
+                <text x="402" y="241" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">Local Site Server</text>
+                <text x="376" y="276" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">Offline · Excel Ready</text>
+              </g>
+            </svg>
           </div>
 
-          <figure class="editorial-media">
-            <img
-              src="/assets/ehs-spatial-bright.webp"
-              alt="Engineer wearing a standalone white VR headset inside a bright engineering lab"
-              width="1344"
-              height="756"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
-
-        <!-- Learning Journey Strip -->
-        <ol class="journey-strip" data-reveal aria-label="Training journey">
-          {siteConfig.safetyJourney.map((j) => (
-            <li class="journey-step">
-              <span class="j-num">{j.step}</span>
-              <strong>{j.label}</strong>
-              <small>{j.note}</small>
-            </li>
-          ))}
-        </ol>
-
-        <!-- 8 Custom Safety Modules -->
-        <div class="four-col-grid" data-reveal>
-          {siteConfig.safetyModules.map((m) => (
-            <article class="card compact-card">
-              <span class="card-code">{m.code}</span>
-              <h3>{m.name}</h3>
-              <p>{m.desc}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. P0: IOT & LIVE VIEWS (spatial-glass-bright.webp UNIQUE) -->
-    <section class="section" id="iot" aria-labelledby="iot-heading">
-      <div class="container">
-        <div class="editorial-split reverse" data-reveal>
-          <figure class="editorial-media">
-            <img
-              src="/assets/spatial-glass-bright.webp"
-              alt="Bright architectural atrium showing translucent live telemetry panels"
-              width="1344"
-              height="756"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-
-          <div class="editorial-copy">
-            <p class="eyebrow">Industry · IoT · Digital Twins</p>
-            <h2 class="section-title" id="iot-heading">Sensors, alerts &amp; live 3D views.</h2>
-            <p class="section-sub">Pair real floor machines with a clean 3D map so supervisors spot temperature spikes, stops or zone alerts immediately — on your local network.</p>
-            <div class="editorial-actions">
-              <a class="btn btn-primary" href={buildMailto('IoT & Digital Twin Enquiry')}>Book pilot scope call →</a>
-              <a class="btn btn-outline" href="/iot-digital-twin">Explore IoT &amp; Twins</a>
+          <!-- Compact Readout Panel -->
+          <div class="concept-readout" aria-live="polite">
+            <span class="offline-badge">● Offline · Sample Concept</span>
+            <h3 id="zone-title">VR Training Bay</h3>
+            <div class="zone-metric" id="zone-metric">92%</div>
+            <p id="zone-note">Batch A passed LOTO drill — 0 critical misses.</p>
+            <div class="zone-meta">
+              <span id="zone-chip">Tamil · English · Hindi</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 9. P0: CASE DEPTH CARDS (ALL 6 UNIQUE IMAGES — expandable tech detail) -->
+    <!-- 7. PRODUCTION EXPERIENCE (Minimal — Title + 1 Line + Tech Tag) -->
     <section class="section section-mist" id="cases" aria-labelledby="cases-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">Anonymised Production Experience</p>
-            <h2 class="section-title" id="cases-heading">Real builds, clear outcomes.</h2>
-            <p class="section-sub">Problem, what we built, outcome — tap <em>Tech detail</em> on any card to expand.</p>
+            <p class="eyebrow">Production Experience</p>
+            <h2 class="section-title" id="cases-heading">Selected work.</h2>
           </div>
-          <a class="btn btn-outline btn-sm" href={buildMailto('Request Similar Build')}>Request similar build →</a>
         </div>
 
-        <div class="case-grid" data-reveal>
-          {siteConfig.cases.map((c) => (
-            <article class="case-card">
-              <div class="case-media">
-                <img src={c.image} alt={c.alt} width={c.imageWidth} height={c.imageHeight} loading="lazy" decoding="async" />
-              </div>
-              <div class="case-body">
-                <span class="card-code">{c.category}</span>
-                <h3>{c.title}</h3>
-                <dl class="case-dl">
-                  <div><dt>Problem</dt><dd>{c.problem}</dd></div>
-                  <div><dt>What we built</dt><dd>{c.built}</dd></div>
-                  <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
-                </dl>
-                <details class="tech-expand">
-                  <summary>Tech detail <span>+</span></summary>
-                  <p>{c.techDetail}</p>
-                </details>
+        <div class="work-grid" data-reveal>
+          {siteConfig.workCases.map((w) => (
+            <article class="work-card">
+              {w.image ? (
+                <div class="work-media">
+                  <img src={w.image} alt={w.alt || w.title} width={w.imageWidth} height={w.imageHeight} loading="lazy" decoding="async" />
+                </div>
+              ) : (
+                <div class="work-media work-placeholder">
+                  <span>{w.placeholderLabel}</span>
+                </div>
+              )}
+              <div class="work-body">
+                <div class="work-top">
+                  <h3>{w.title}</h3>
+                  <span class="work-tag">{w.tag}</span>
+                </div>
+                <p>{w.line}</p>
               </div>
             </article>
           ))}
         </div>
-
-        <!-- Clean Showreel Slot (showreel-poster.webp UNIQUE) -->
-        <div class="reel-wrap" data-reveal>
-          <ShowreelFacade />
-        </div>
       </div>
     </section>
 
-    <!-- 10. P0: DELIVERY FORMATS & CLIENT INPUTS -->
-    <section class="section" id="delivery" aria-labelledby="delivery-heading">
+    <!-- 8. FULL-BLEED ISRO SHOWREEL LOOP SLOT -->
+    <ShowreelFacade />
+
+    <!-- 9. TRUST & PRIVACY (Moved near Contact / Decision area) -->
+    <section class="section" id="trust" aria-labelledby="trust-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">How You Receive &amp; What We Need</p>
-            <h2 class="section-title" id="delivery-heading">Delivery formats &amp; client inputs.</h2>
-          </div>
-          <a class="section-link" href={buildMailto('Share SOP or Drawings')}>Send SOP / drawing →</a>
-        </div>
-
-        <div class="two-panel-split" data-reveal>
-          <div class="info-box">
-            <h3>Delivery Formats</h3>
-            <ul class="clean-grid-list">
-              {siteConfig.deliveryFormats.map((d) => (
-                <li><strong>{d.title}</strong><span>{d.desc}</span></li>
-              ))}
-            </ul>
-          </div>
-          <div class="info-box soft">
-            <h3>Inputs Needed From You</h3>
-            <ul class="clean-grid-list">
-              {siteConfig.clientInputs.map((i) => (
-                <li><strong>{i.title}</strong><span>{i.desc}</span></li>
-              ))}
-            </ul>
+            <p class="eyebrow">Trust &amp; Privacy</p>
+            <h2 class="section-title" id="trust-heading">Pilot scope first. Full privacy always.</h2>
+            <p class="section-sub">Pilot scope and fixed quote shared after a short call.</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 11. P0: TRUST, NDA & DATA PRIVACY -->
-    <section class="section section-mist" id="trust" aria-labelledby="trust-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Trust &amp; Confidentiality</p>
-            <h2 class="section-title" id="trust-heading">Built for real industrial privacy.</h2>
-          </div>
-          <a class="btn btn-outline btn-sm" href={buildMailto('Request Mutual NDA')}>Request mutual NDA →</a>
-        </div>
-
-        <div class="five-col-grid" data-reveal>
+        <div class="four-col-grid" data-reveal>
           {siteConfig.trustPoints.map((t) => (
-            <article class="card compact-card">
+            <article class="card">
               <h3>{t.title}</h3>
               <p>{t.desc}</p>
             </article>
@@ -565,107 +381,14 @@ const softwareTools = [
       </div>
     </section>
 
-    <!-- 12. P1: SECTORS WE SERVE -->
-    <section class="section" id="sectors" aria-labelledby="sectors-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Sectors</p>
-            <h2 class="section-title" id="sectors-heading">Who we build for.</h2>
-          </div>
-        </div>
-        <div class="five-col-grid" data-reveal>
-          {siteConfig.sectors.map((s) => (
-            <article class="card compact-card soft-card">
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 13. P0: PRICING FACTORS & PILOT RANGES -->
-    <section class="section section-mist" id="pilots" aria-labelledby="pilots-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Pilot Ranges &amp; Pricing Factors</p>
-            <h2 class="section-title" id="pilots-heading">Start with one focused pilot.</h2>
-            <p class="section-sub">No unpaid pilots. Final fixed quote confirmed after a short call and review of your drawings or SOP.</p>
-          </div>
-          <a class="btn btn-primary btn-sm" href={siteConfig.cta.href}>Book pilot scope call →</a>
-        </div>
-
-        <div class="four-col-grid" data-reveal>
-          {siteConfig.pilots.map((p) => (
-            <article class={`card pilot-card${p.featured ? ' is-featured' : ''}`}>
-              <div>
-                <span class="card-code">{p.index}</span>
-                <h3>{p.title}</h3>
-                <div class="pilot-range">{p.range}</div>
-                <p class="pilot-sub">{p.sub}</p>
-                <p class="pilot-desc">{p.desc}</p>
-              </div>
-              <a class={p.featured ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'} href={buildMailto(p.subject)}>
-                Enquire →
-              </a>
-            </article>
-          ))}
-        </div>
-
-        <div class="factors-bar" data-reveal>
-          <span class="factors-label">What shapes the final quote:</span>
-          <ul>
-            {siteConfig.pricingFactors.map((f) => <li>{f}</li>)}
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 14. FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-heading">
-      <div class="container faq-grid" data-reveal>
-        <div>
-          <p class="eyebrow">FAQ</p>
-          <h2 class="section-title" id="faq-heading">Straight answers.</h2>
-          <p class="section-sub">GST, timelines, languages, offline data, headsets, revisions &amp; IP.</p>
-          <a class="section-link" href={siteConfig.cta.href} style="margin-top:1rem">{siteConfig.email} →</a>
-        </div>
-
-        <div class="faq-list">
-          {siteConfig.faq.map((item) => (
-            <details class="faq-item">
-              <summary>
-                <span>{item.question}</span>
-                <span class="plus" aria-hidden="true">+</span>
-              </summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 15. FINAL CONTACT CTA -->
-    <section class="section section-mist" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-box" data-reveal>
-        <div>
-          <p class="eyebrow">Start Here</p>
-          <h2 class="section-title" id="contact-heading">Send your SOP, drawing or idea.</h2>
-          <p class="section-sub">We reply with a clear pilot scope, timeline and fixed quote.</p>
-          <div class="editorial-actions">
-            <a class="btn btn-primary" href={siteConfig.cta.href}>{siteConfig.email} →</a>
-          </div>
-        </div>
-
-        <div class="brief-card">
-          <div class="brief-head">
-            <span>Copy &amp; email this</span>
-            <button type="button" class="copy-btn" data-copy-brief>Copy</button>
-          </div>
-          <pre id="brief-text">{BRIEF_TEMPLATE}</pre>
-        </div>
+    <!-- 10. SIMPLE CONTACT CTA (No copy-paste template) -->
+    <section class="section section-mist contact-sec" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-simple" data-reveal>
+        <h2 class="section-title" id="contact-heading">Ready to start a pilot?</h2>
+        <p class="section-sub">Email your idea, drawing or SOP — we reply with a simple plan.</p>
+        <a class="btn btn-primary contact-btn" href={siteConfig.cta.href}>
+          {siteConfig.email} →
+        </a>
       </div>
     </section>
   </main>
@@ -675,7 +398,7 @@ const softwareTools = [
 
 <style>
   .eyebrow {
-    margin: 0 0 0.55rem;
+    margin: 0 0 0.5rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 600;
@@ -684,10 +407,10 @@ const softwareTools = [
     color: var(--accent);
   }
 
-  /* ================= HERO (Left-aligned + Auto-loop) ================= */
+  /* ================= HERO (Tighter bottom gap) ================= */
   .hero {
     position: relative;
-    min-height: min(90vh, 820px);
+    min-height: min(82vh, 740px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -702,334 +425,142 @@ const softwareTools = [
   .hero-atmosphere {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(116, 132, 162, 0.56) 0%,
-      rgba(182, 194, 214, 0.24) 32%,
-      rgba(247, 250, 255, 0.62) 56%,
-      rgba(247, 250, 255, 0.54) 68%,
-      rgba(118, 133, 162, 0.66) 100%
-    );
+    background: linear-gradient(180deg, rgba(116, 132, 162, 0.56) 0%, rgba(182, 194, 214, 0.22) 32%, rgba(247, 250, 255, 0.62) 56%, rgba(247, 250, 255, 0.5) 70%, rgba(118, 133, 162, 0.62) 100%);
   }
 
-  .hero-content { position: relative; z-index: 2; padding-block: 6rem; }
+  .hero-content { position: relative; z-index: 2; padding-top: 5.5rem; padding-bottom: 4.25rem; }
   .hero-copy { display: none; max-width: 600px; margin: 0; text-align: left; }
   .hero-copy.is-active { display: block; animation: heroFade 650ms var(--ease); }
+  @keyframes heroFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-  @keyframes heroFade {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .hero-title { margin: 0 0 0.85rem; font-size: clamp(2.2rem, 5.2vw, 4.35rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; color: #0a0c10; text-wrap: balance; }
+  .hero-sub { margin: 0; font-size: clamp(1rem, 1.45vw, 1.18rem); line-height: 1.5; color: #2f3848; max-width: 48ch; }
 
-  .hero-title {
-    margin: 0 0 0.9rem;
-    font-size: clamp(2.15rem, 5.2vw, 4.35rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-    color: #0a0c10;
-    text-wrap: balance;
-  }
-
-  .hero-sub {
-    margin: 0 0 1.4rem;
-    font-size: clamp(0.98rem, 1.4vw, 1.15rem);
-    line-height: 1.5;
-    color: #2f3848;
-    max-width: 50ch;
-  }
-
-  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-
-  .hero-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding-block: 1.25rem; }
+  .hero-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding-block: 0.9rem 1.05rem; }
   .hero-tabs-inner { display: flex; justify-content: center; gap: clamp(1.25rem, 6vw, 6rem); flex-wrap: wrap; }
-  .hero-tab {
-    border: 0;
-    background: transparent;
-    padding: 0.45rem 0.25rem;
-    min-height: 44px;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.78);
-    cursor: pointer;
-    position: relative;
-  }
+  .hero-tab { border: 0; background: transparent; padding: 0.35rem 0.25rem; min-height: 44px; font-size: 0.88rem; font-weight: 500; color: rgba(255, 255, 255, 0.8); cursor: pointer; position: relative; }
   .hero-tab:hover, .hero-tab.is-active { color: #ffffff; font-weight: 700; }
-  .hero-tab.is-active::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 2px;
-    height: 2px;
-    background: #ffffff;
-    border-radius: 2px;
-    transform-origin: left center;
-    animation: tabProgress 5.5s linear forwards;
-  }
+  .hero-tab.is-active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: #ffffff; border-radius: 2px; transform-origin: left center; animation: tabProgress 5.5s linear forwards; }
   .hero.is-paused .hero-tab.is-active::after { animation-play-state: paused; }
   @keyframes tabProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-  /* ================= PROOF STRIP ================= */
-  .proof-strip-sec { background: var(--surface); border-bottom: 1px solid var(--border); padding-block: 1.25rem; }
-  .proof-strip {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .proof-pill {
-    padding: 0.7rem 0.9rem;
-    border-radius: var(--radius);
-    background: #ffffff;
-    border: 1px solid var(--border);
-  }
-  .proof-pill strong { display: block; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
-  .proof-pill span { display: block; font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.1rem; }
+  /* ================= PROOF 5 BOXES ================= */
+  .proof-strip-sec { background: var(--surface); border-bottom: 1px solid var(--border); padding-block: 1.35rem 1.5rem; }
+  .proof-intro { margin: 0 0 0.85rem; text-align: center; font-size: 0.84rem; color: var(--ink-muted); }
+  .proof-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
+  .proof-pill { padding: 0.85rem 0.95rem; border-radius: var(--radius); background: #ffffff; border: 1px solid var(--border); }
+  .proof-pill strong { display: block; font-size: 0.92rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .proof-pill span { display: block; font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.22rem; line-height: 1.35; }
 
   /* ================= BENTO SHOWCASE ================= */
-  .bento-showcase {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 260px 245px;
-    gap: 1.05rem;
-  }
+  .bento-showcase { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 260px 245px; gap: 1.05rem; }
   .bento-tall { grid-row: 1 / span 2; grid-column: 1 / 2; }
   .bento-wide { grid-column: 2 / span 2; grid-row: 1 / 2; }
   .bento-row-two { margin-top: 1.05rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; }
-  .bento-row-two .bento-tile { height: 260px; }
+  .bento-row-two .bento-tile { height: 255px; }
 
-  .bento-tile {
-    position: relative;
-    display: block;
-    border-radius: 22px;
-    overflow: hidden;
-    background: #dbe3f0;
-    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
-    isolation: isolate;
-  }
+  .bento-tile { position: relative; display: block; border-radius: 22px; overflow: hidden; background: #dbe3f0; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08); isolation: isolate; }
   .bento-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
   .bento-tile:hover img, .bento-tile:focus-visible img { transform: scale(1.05); }
-  .bento-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(10, 14, 22, 0.02) 32%, rgba(10, 14, 22, 0.45) 72%, rgba(10, 14, 22, 0.8) 100%);
-    transition: background-color 300ms var(--ease);
-  }
-  .bento-tile:hover .bento-scrim, .bento-tile:focus-visible .bento-scrim {
-    background: linear-gradient(180deg, rgba(10, 14, 22, 0.14) 0%, rgba(10, 14, 22, 0.56) 52%, rgba(10, 14, 22, 0.88) 100%);
-  }
+  .bento-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 14, 22, 0.02) 32%, rgba(10, 14, 22, 0.45) 72%, rgba(10, 14, 22, 0.8) 100%); }
+  .bento-tile:hover .bento-scrim, .bento-tile:focus-visible .bento-scrim { background: linear-gradient(180deg, rgba(10, 14, 22, 0.14) 0%, rgba(10, 14, 22, 0.56) 52%, rgba(10, 14, 22, 0.88) 100%); }
   .bento-content { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.3rem; z-index: 2; color: #ffffff; }
   .bento-kicker { display: block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); margin-bottom: 0.3rem; }
   .bento-content h3 { margin: 0; font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 700; line-height: 1.15; }
-  .bento-reveal {
-    margin: 0;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transform: translateY(10px);
-    font-size: 0.9rem;
-    line-height: 1.48;
-    color: rgba(255, 255, 255, 0.92);
-    transition: max-height 360ms var(--ease), opacity 300ms var(--ease), transform 320ms var(--ease), margin-top 320ms var(--ease);
-  }
-  .bento-tile:hover .bento-reveal, .bento-tile:focus-visible .bento-reveal { max-height: 140px; opacity: 1; transform: translateY(0); margin-top: 0.5rem; }
+  .bento-reveal { margin: 0; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(10px); font-size: 0.9rem; line-height: 1.45; color: rgba(255, 255, 255, 0.92); transition: max-height 360ms var(--ease), opacity 300ms var(--ease), transform 320ms var(--ease), margin-top 320ms var(--ease); }
+  .bento-tile:hover .bento-reveal, .bento-tile:focus-visible .bento-reveal { max-height: 120px; opacity: 1; transform: translateY(0); margin-top: 0.5rem; }
 
-  /* ================= TOOLS MARQUEE ================= */
-  .tools-section { padding-block: 2.75rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #ffffff; overflow: hidden; }
-  .tools-heading { margin: 0 0 1.75rem; text-align: center; font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-weight: 700; color: var(--ink); }
-  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-  .marquee-track { display: flex; align-items: center; gap: 3rem; width: max-content; animation: marqueeScroll 32s linear infinite; }
+  /* ================= TOOLS MARQUEE (4–5 visible, wider fade, bigger text) ================= */
+  .tools-section { padding-block: 2.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #ffffff; overflow: hidden; }
+  .marquee {
+    max-width: 1180px;
+    margin-inline: auto;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  }
+  .marquee-track { display: flex; align-items: center; gap: 5rem; width: max-content; animation: marqueeScroll 30s linear infinite; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
   @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-  .tool-item { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; color: var(--ink-secondary); }
-  .tool-icon { color: var(--accent); font-weight: 700; }
-  .tool-name { font-size: 0.92rem; font-weight: 600; }
+  .tool-item { display: inline-flex; align-items: center; gap: 0.65rem; white-space: nowrap; color: var(--ink-secondary); }
+  .tool-icon { font-size: 1.25rem; color: var(--accent); }
+  .tool-name { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; }
 
-  /* ================= EDITORIAL SPLITS & LISTS ================= */
-  .editorial-split { display: grid; grid-template-columns: 0.92fr 1.12fr; gap: clamp(1.75rem, 4.5vw, 3.5rem); align-items: center; }
-  .editorial-split.reverse { grid-template-columns: 1.12fr 0.92fr; }
-  .editorial-media { margin: 0; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-2); box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08); }
-  .editorial-media img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-  .editorial-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.4rem; }
+  /* ================= DEMO CONCEPT ================= */
+  .editorial-split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(1.75rem, 4.5vw, 3.5rem); align-items: center; }
+  .demo-bullets { margin: 1.1rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.98rem; color: var(--ink-secondary); }
+  .editorial-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.5rem; }
+  .demo-video-slot { position: relative; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-2); box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08); }
+  .demo-video-slot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .video-tag { position: absolute; left: 1rem; bottom: 1rem; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; color: #ffffff; background: rgba(10, 12, 16, 0.68); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 999px; }
 
-  .clean-list { margin: 1.15rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; font-size: 0.92rem; color: var(--ink-secondary); }
-  .clean-list strong { color: var(--ink); }
-
-  /* ================= SAMPLE LOCAL DASHBOARD MOCK UI ================= */
+  /* ================= INTERACTIVE SVG CONCEPT ================= */
   .seg-tabs { display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); }
   .seg-tab { border: 0; background: transparent; padding: 0.45rem 0.95rem; min-height: 44px; border-radius: var(--radius-pill); font-size: 0.84rem; font-weight: 600; color: var(--ink-secondary); cursor: pointer; }
   .seg-tab.is-active { background: var(--ink); color: #ffffff; }
 
-  .mock-dash {
+  .concept-shell { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.25rem; align-items: stretch; }
+  .svg-stage { border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); background: #f3f5fa; padding: 0.5rem; }
+  .floor-svg { width: 100%; height: auto; display: block; }
+  .zone-node { cursor: pointer; outline: none; }
+  .zone-node rect { transition: stroke 180ms var(--ease), stroke-width 180ms var(--ease), fill 180ms var(--ease); }
+  .zone-node:hover rect, .zone-node.is-active rect { stroke: #35548a; stroke-width: 2.5; fill: #eef3fb; }
+
+  .concept-readout {
+    padding: 1.65rem;
     border-radius: var(--radius-xl);
     background: #ffffff;
     border: 1px solid var(--border-strong);
-    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.08);
-    overflow: hidden;
-  }
-  .mock-topbar {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem 1.35rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.06);
   }
-  .mock-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
-  .mock-label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); background: var(--accent-soft); padding: 0.25rem 0.65rem; border-radius: var(--radius-pill); }
-  .mock-offline { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: #0f766e; }
-  .mock-export { border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink); border-radius: var(--radius-pill); padding: 0.45rem 0.95rem; min-height: 44px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-  .mock-export:hover { background: var(--ink); color: #fff; }
+  .offline-badge { display: inline-block; align-self: flex-start; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; color: #0f766e; background: #ccfbf1; padding: 0.25rem 0.68rem; border-radius: 999px; margin-bottom: 1rem; }
+  .concept-readout h3 { margin: 0 0 0.25rem; font-size: 1.2rem; color: var(--ink); }
+  .zone-metric { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.04em; color: var(--accent); line-height: 1.1; margin-bottom: 0.55rem; }
+  .concept-readout p { margin: 0 0 1rem; font-size: 0.94rem; color: var(--ink-secondary); }
+  .zone-meta span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); padding: 0.26rem 0.65rem; border-radius: 999px; background: var(--surface); }
 
-  .mock-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; padding: 1.25rem 1.35rem; }
-  .mock-kpi { padding: 1rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
-  .mock-kpi span { display: block; font-size: 0.76rem; color: var(--ink-muted); }
-  .mock-kpi strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--ink); margin: 0.15rem 0; }
-  .mock-kpi strong.amber { color: #b45309; }
-  .mock-kpi strong.ok { color: #1d4ed8; }
-  .mock-kpi small { font-size: 0.74rem; color: var(--ink-secondary); }
+  /* ================= PRODUCTION EXPERIENCE ================= */
+  .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+  .work-card { border-radius: var(--radius-xl); overflow: hidden; background: #ffffff; border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .work-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
+  .work-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 550ms var(--ease); }
+  .work-card:hover .work-media img { transform: scale(1.04); }
+  .work-placeholder { display: grid; place-items: center; background: linear-gradient(135deg, #e9eef6 0%, #f5f7fb 100%); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.74rem; text-align: center; padding: 1rem; }
+  .work-body { padding: 1.15rem 1.25rem; }
+  .work-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .work-body h3 { margin: 0; font-size: 1.04rem; font-weight: 700; color: var(--ink); }
+  .work-tag { flex-shrink: 0; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 0.2rem 0.55rem; border-radius: 999px; }
+  .work-body p { margin: 0; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.45; }
 
-  .mock-table-wrap { overflow-x: auto; padding-inline: 1.35rem; }
-  .mock-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.88rem; }
-  .mock-table th { text-align: left; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); }
-  .mock-table td { padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--border); color: var(--ink-secondary); }
-  .mock-table td:first-child { color: var(--ink); font-weight: 600; }
-
-  .pill { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); white-space: nowrap; }
-  .pill.ok { background: #dcfce7; color: #166534; }
-  .pill.warn { background: #fef3c7; color: #92400e; }
-  .pill.info { background: #dbeafe; color: #1e40af; }
-
-  .mock-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.9rem 1.35rem; font-size: 0.78rem; color: var(--ink-muted); background: var(--surface); }
-
-  /* ================= JOURNEY & GRIDS ================= */
-  .journey-strip {
-    list-style: none;
-    margin: 2.25rem 0 1.25rem;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .journey-step {
-    padding: 1rem 1.1rem;
-    border-radius: var(--radius);
-    background: #ffffff;
-    border: 1px solid var(--border);
-  }
-  .j-num { display: block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
-  .journey-step strong { display: block; font-size: 1rem; color: var(--ink); }
-  .journey-step small { display: block; font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.15rem; }
-
+  /* ================= TRUST & CONTACT ================= */
   .four-col-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-  .five-col-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
+  .card { padding: 1.4rem; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); }
+  .card h3 { margin: 0 0 0.35rem; font-size: 1.02rem; color: var(--ink); }
+  .card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.48; }
 
-  .card {
-    padding: 1.35rem;
-    border-radius: var(--radius-lg);
-    background: #ffffff;
-    border: 1px solid var(--border);
-  }
-  .soft-card { background: var(--surface); }
-  .card-code { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.45rem; }
-  .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
-  .card p { margin: 0; font-size: 0.86rem; line-height: 1.48; color: var(--ink-secondary); }
+  .contact-sec { padding-block: clamp(3rem, 6vw, 4.75rem); }
+  .contact-simple { text-align: center; max-width: 560px; margin-inline: auto; }
+  .contact-simple .section-sub { margin-inline: auto; }
+  .contact-btn { margin-top: 1.35rem; }
 
-  /* ================= CASE DEPTH CARDS ================= */
-  .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
-  .case-card { border-radius: var(--radius-xl); overflow: hidden; background: #ffffff; border: 1px solid var(--border); display: flex; flex-direction: column; }
-  .case-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
-  .case-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 550ms var(--ease); }
-  .case-card:hover .case-media img { transform: scale(1.03); }
-  .case-body { padding: 1.3rem; display: flex; flex-direction: column; flex: 1; }
-  .case-body h3 { margin: 0 0 0.7rem; font-size: 1.12rem; color: var(--ink); }
-  .case-dl { margin: 0 0 0.85rem; display: grid; gap: 0.45rem; }
-  .case-dl dt { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
-  .case-dl dd { margin: 0; font-size: 0.84rem; line-height: 1.45; color: var(--ink-secondary); }
-
-  .tech-expand { margin-top: auto; border-top: 1px solid var(--border); padding-top: 0.65rem; }
-  .tech-expand summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 0.84rem; font-weight: 600; color: var(--accent); cursor: pointer; list-style: none; }
-  .tech-expand summary::-webkit-details-marker { display: none; }
-  .tech-expand[open] summary span { transform: rotate(45deg); }
-  .tech-expand p { margin: 0.25rem 0 0.2rem; font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.48; }
-
-  .reel-wrap { margin-top: 2rem; }
-
-  /* ================= DELIVERY / INPUTS ================= */
-  .two-panel-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
-  .info-box { padding: 1.65rem; border-radius: var(--radius-xl); background: #ffffff; border: 1px solid var(--border); }
-  .info-box.soft { background: var(--surface); }
-  .info-box h3 { margin: 0 0 1rem; font-size: 1.15rem; color: var(--ink); }
-  .clean-grid-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
-  .clean-grid-list strong { display: block; font-size: 0.92rem; color: var(--ink); }
-  .clean-grid-list span { display: block; font-size: 0.82rem; color: var(--ink-secondary); margin-top: 0.15rem; }
-
-  /* ================= PILOTS & PRICING FACTORS ================= */
-  .pilot-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-  .pilot-card.is-featured { background: linear-gradient(165deg, #eef3fb 0%, #ffffff 55%); border-color: rgba(53, 84, 138, 0.35); }
-  .pilot-range { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); margin: 0.25rem 0 0.1rem; }
-  .pilot-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 0.65rem !important; }
-  .pilot-desc { margin: 0; font-size: 0.86rem; }
-
-  .factors-bar {
-    margin-top: 1.25rem;
-    padding: 1.15rem 1.35rem;
-    border-radius: var(--radius-lg);
-    background: #ffffff;
-    border: 1px solid var(--border);
-  }
-  .factors-label { display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.6rem; }
-  .factors-bar ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem 0.75rem; font-size: 0.84rem; color: var(--ink-secondary); }
-  .factors-bar li { padding: 0.28rem 0.75rem; border-radius: var(--radius-pill); background: var(--surface); }
-
-  /* ================= FAQ & CONTACT ================= */
-  .faq-grid { display: grid; grid-template-columns: 0.82fr 1.28fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
-  .faq-list { display: grid; gap: 0.6rem; }
-  .faq-item { border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); padding: 0 1.2rem; }
-  .faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 48px; padding-block: 0.8rem; font-size: 0.94rem; font-weight: 600; cursor: pointer; list-style: none; }
-  .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item .plus { font-family: var(--font-mono); font-size: 1.15rem; color: var(--accent); }
-  .faq-item[open] .plus { transform: rotate(45deg); }
-  .faq-item p { margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.55; }
-
-  .contact-box {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-radius: var(--radius-xl);
-    background: #ffffff;
-    border: 1px solid var(--border);
-  }
-  .brief-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
-  .brief-head { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); }
-  .copy-btn { border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink); font-size: 0.76rem; font-weight: 600; padding: 0.35rem 0.85rem; min-height: 44px; border-radius: var(--radius-pill); cursor: pointer; }
-  .brief-card pre { margin: 0; padding: 1rem; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--ink-secondary); white-space: pre-wrap; word-break: break-word; }
-
-  /* ================= TABLET & MOBILE (390px SAFE, ZERO OVERFLOW) ================= */
-  @media (max-width: 1080px) {
-    .proof-strip, .journey-strip, .five-col-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .four-col-grid, .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .editorial-split, .editorial-split.reverse, .two-panel-split, .faq-grid, .contact-box { grid-template-columns: 1fr; }
-    .editorial-split.reverse .editorial-media { order: 2; }
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 1024px) {
+    .proof-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .concept-shell, .editorial-split { grid-template-columns: 1fr; }
+    .work-grid, .four-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bento-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
     .bento-tall, .bento-wide { grid-column: auto; grid-row: auto; }
     .bento-tile, .bento-row-two .bento-tile { height: 240px; }
   }
 
   @media (max-width: 680px) {
-    .hero { min-height: 470px; max-height: 550px; }
+    .hero { min-height: 460px; max-height: 540px; }
     .hero-bg img { object-position: 62% center; }
-    .hero-content { padding-top: 4.75rem; padding-bottom: 5rem; }
-    .hero-title { font-size: 1.95rem; }
-    .hero-sub { font-size: 0.92rem; }
-    .hero-tabs { padding-block: 0.65rem 0.85rem; }
-    .hero-tabs-inner { gap: 0.4rem 1rem; }
-    .hero-tab { font-size: 0.78rem; min-height: 44px; }
-
+    .hero-content { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+    .hero-title { font-size: 1.98rem; }
     .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
     .proof-pill:last-child { grid-column: span 2; }
 
@@ -1040,105 +571,112 @@ const softwareTools = [
     .bento-content h3 { font-size: 0.96rem; }
     .bento-reveal { display: none; }
 
-    .mock-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; gap: 0.6rem; }
-    .mock-topbar, .mock-table-wrap, .mock-foot { padding-inline: 1rem; }
+    .marquee-track { gap: 3rem; }
+    .tool-name { font-size: 0.96rem; }
 
-    .journey-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .journey-step:last-child { grid-column: span 2; }
-
-    .four-col-grid, .five-col-grid, .clean-grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-    .card { padding: 0.95rem; }
-    .case-grid {
+    .work-grid {
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      gap: 0.8rem;
+      gap: 0.75rem;
       margin-inline: -16px;
       padding-inline: 16px;
       padding-bottom: 0.4rem;
       scrollbar-width: none;
     }
-    .case-grid::-webkit-scrollbar { display: none; }
-    .case-card { flex: 0 0 86%; scroll-snap-align: start; }
+    .work-grid::-webkit-scrollbar { display: none; }
+    .work-card { flex: 0 0 82%; scroll-snap-align: start; }
 
-    .contact-box .btn { width: 100%; white-space: normal; word-break: break-word; text-align: center; }
-    .hero-cta-row .btn { min-height: 44px; }
+    .four-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .card { padding: 1rem; }
+    .contact-btn { width: 100%; white-space: normal; word-break: break-word; }
   }
 </style>
 
 <script>
-  // Hero 3-panel auto-looping animation
+  // Auto-looping 3-panel Hero
   const heroEl = document.querySelector<HTMLElement>('.hero');
   const heroTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
   const heroBgs = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-bg]'));
   const heroCopies = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-copy]'));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SLIDE_MS = 5500;
-  let currentIdx = 0;
-  let slideTimer: number | undefined;
+  let idx = 0;
+  let timer: number | undefined;
 
-  const showHeroSlide = (index: number) => {
+  const setSlide = (n: number) => {
     if (!heroTabs.length) return;
-    currentIdx = ((index % heroTabs.length) + heroTabs.length) % heroTabs.length;
-    const id = heroTabs[currentIdx].dataset.heroTab;
+    idx = ((n % heroTabs.length) + heroTabs.length) % heroTabs.length;
+    const id = heroTabs[idx].dataset.heroTab;
     heroTabs.forEach((t, i) => {
       t.classList.remove('is-active');
-      if (i === currentIdx) {
-        void t.offsetWidth;
-        t.classList.add('is-active');
-      }
+      if (i === idx) { void t.offsetWidth; t.classList.add('is-active'); }
     });
-    heroBgs.forEach((bg) => bg.classList.toggle('is-active', bg.dataset.heroBg === id));
+    heroBgs.forEach((b) => b.classList.toggle('is-active', b.dataset.heroBg === id));
     heroCopies.forEach((c) => c.classList.toggle('is-active', c.dataset.heroCopy === id));
   };
-
-  const stopLoop = () => { if (slideTimer) { window.clearInterval(slideTimer); slideTimer = undefined; } };
-  const startLoop = () => { if (!reduceMotion && heroTabs.length > 1) { stopLoop(); slideTimer = window.setInterval(() => showHeroSlide(currentIdx + 1), SLIDE_MS); } };
-
-  heroTabs.forEach((tab, idx) => tab.addEventListener('click', () => { showHeroSlide(idx); startLoop(); }));
+  const stop = () => { if (timer) { window.clearInterval(timer); timer = undefined; } };
+  const start = () => { if (!reduceMotion && heroTabs.length > 1) { stop(); timer = window.setInterval(() => setSlide(idx + 1), 5500); } };
+  heroTabs.forEach((t, i) => t.addEventListener('click', () => { setSlide(i); start(); }));
   if (heroEl && !reduceMotion) {
-    heroEl.addEventListener('mouseenter', () => { heroEl.classList.add('is-paused'); stopLoop(); });
-    heroEl.addEventListener('mouseleave', () => { heroEl.classList.remove('is-paused'); startLoop(); });
-    startLoop();
+    heroEl.addEventListener('mouseenter', () => { heroEl.classList.add('is-paused'); stop(); });
+    heroEl.addEventListener('mouseleave', () => { heroEl.classList.remove('is-paused'); start(); });
+    start();
   }
 
-  // Local Dashboard Language Switcher (EN / தமிழ் / हिंदी)
-  const langBtns = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
-  const langNodes = document.querySelectorAll<HTMLElement>('[data-en][data-ta][data-hi]');
-  langBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const lang = btn.dataset.setLang as 'en' | 'ta' | 'hi';
-      langBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      langNodes.forEach((node) => {
-        const next = lang === 'ta' ? node.dataset.ta : lang === 'hi' ? node.dataset.hi : node.dataset.en;
-        if (next) node.textContent = next;
-      });
-    });
+  // Interactive SVG Factory Concept
+  const zoneData: Record<string, Record<'en' | 'ta' | 'hi', { title: string; metric: string; note: string; chip: string }>> = {
+    training: {
+      en: { title: 'VR Training Bay', metric: '92%', note: 'Batch A passed LOTO drill — 0 critical misses.', chip: 'Tamil · English · Hindi' },
+      ta: { title: 'VR பயிற்சி பகுதி', metric: '92%', note: 'தொகுதி A LOTO பயிற்சியில் தேர்ச்சி பெற்றது.', chip: 'தமிழ் · English · हिंदी' },
+      hi: { title: 'VR प्रशिक्षण क्षेत्र', metric: '92%', note: 'बैच A ने LOTO अभ्यास पूरा किया।', chip: 'हिंदी · தமிழ் · English' },
+    },
+    sensor: {
+      en: { title: 'Line 02 · Sensor', metric: '74°C', note: 'Temperature warning flagged on floor map.', chip: 'MQTT · Live Alert' },
+      ta: { title: 'பிரிவு 02 · சென்சார்', metric: '74°C', note: 'வெப்பநிலை எச்சரிக்கை உடனே காண்பிக்கப்பட்டது.', chip: 'நேரடி எச்சரிக்கை' },
+      hi: { title: 'लाइन 02 · सेंसर', metric: '74°C', note: 'तापमान चेतावनी नक्शे पर दिखी।', chip: 'लाइव अलर्ट' },
+    },
+    camera: {
+      en: { title: 'AI Camera Gate', metric: 'Clear', note: 'Helmet & vest check logged locally on site.', chip: 'On-Site Vision' },
+      ta: { title: 'AI கேமரா வாயில்', metric: 'பாதுகாப்பு', note: 'பாதுகாப்பு உபகரண சோதனை உள்ளூரில் பதிவானது.', chip: 'உள்ளூர் AI' },
+      hi: { title: 'AI कैमरा गेट', metric: 'सुरक्षित', note: 'सुरक्षा जांच लोकल स्तर पर दर्ज।', chip: 'ऑन-साइट AI' },
+    },
+    offline: {
+      en: { title: 'Local Site Server', metric: 'Offline', note: 'Zero cloud needed. Export clean Excel reports.', chip: 'CSV / XLSX Export' },
+      ta: { title: 'உள்ளூர் சேவையகம்', metric: 'ஆஃப்லைன்', note: 'இணையம் தேவையில்லை. Excel அறிக்கை ஏற்றுமதி.', chip: 'Excel ஏற்றுமதி' },
+      hi: { title: 'लोकल साइट सर्वर', metric: 'ऑफ़लाइन', note: 'क्लाउड की जरूरत नहीं। Excel रिपोर्ट तैयार।', chip: 'Excel एक्सपोर्ट' },
+    },
+  };
+
+  let activeZone = 'training';
+  let activeLang: 'en' | 'ta' | 'hi' = 'en';
+  const nodes = document.querySelectorAll<SVGGElement>('[data-zone]');
+  const langBtns = document.querySelectorAll<HTMLButtonElement>('[data-lang]');
+  const zTitle = document.querySelector('#zone-title');
+  const zMetric = document.querySelector('#zone-metric');
+  const zNote = document.querySelector('#zone-note');
+  const zChip = document.querySelector('#zone-chip');
+
+  const renderZone = () => {
+    const d = zoneData[activeZone]?.[activeLang];
+    if (!d) return;
+    if (zTitle) zTitle.textContent = d.title;
+    if (zMetric) zMetric.textContent = d.metric;
+    if (zNote) zNote.textContent = d.note;
+    if (zChip) zChip.textContent = d.chip;
+    nodes.forEach((n) => n.classList.toggle('is-active', n.dataset.zone === activeZone));
+  };
+
+  nodes.forEach((n) => {
+    const select = () => { activeZone = n.dataset.zone || 'training'; renderZone(); };
+    n.addEventListener('click', select);
+    n.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
   });
 
-  // Sample Excel export toast
-  const exportBtn = document.querySelector<HTMLButtonElement>('[data-export-toast]');
-  if (exportBtn) {
-    exportBtn.addEventListener('click', () => {
-      const prev = exportBtn.textContent;
-      exportBtn.textContent = 'Sample CSV/XLSX ready on live setup';
-      setTimeout(() => { exportBtn.textContent = prev || '↓ Excel / CSV Export'; }, 2200);
+  langBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      activeLang = (b.dataset.lang as 'en' | 'ta' | 'hi') || 'en';
+      langBtns.forEach((x) => x.classList.toggle('is-active', x === b));
+      renderZone();
     });
-  }
-
-  // Copy brief button
-  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-brief]');
-  const briefText = document.querySelector<HTMLElement>('#brief-text');
-  if (copyBtn && briefText) {
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(briefText.textContent || '');
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = 'Copied!';
-        setTimeout(() => { copyBtn.textContent = prev || 'Copy'; }, 1500);
-      } catch {
-        copyBtn.textContent = 'Select';
-      }
-    });
-  }
+  });
 </script>

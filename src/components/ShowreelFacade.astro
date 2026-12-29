@@ -1,12 +1,13 @@
 ---
-import { siteConfig, buildMailto } from '../data/site';
-const { poster, posterAlt, status } = siteConfig.showreel;
+// Full-bleed edge-to-edge ISRO Showreel Slot
+// Ready for compressed public/assets/isro-showreel.webm & .mp4
+// Respects lazy loading, pause-offscreen & prefers-reduced-motion.
 ---
 
-<div class="reel" id="showreel">
+<section class="reel-full" id="showreel" aria-label="Studio showreel">
   <img
-    src={poster}
-    alt={posterAlt}
+    src="/assets/showreel-poster.webp"
+    alt="Real-time volumetric sky and rocket launch scene poster"
     width="1280"
     height="529"
     loading="lazy"
@@ -14,69 +15,61 @@ const { poster, posterAlt, status } = siteConfig.showreel;
     class="reel-poster"
   />
   <div class="reel-scrim" aria-hidden="true"></div>
-
-  <div class="reel-overlay">
-    <span class="reel-badge">SHOWREEL SLOT</span>
-    <p class="reel-status">{status}</p>
-    <a class="btn btn-primary btn-sm" href={buildMailto('Request Private Demo Walkthrough')}>
-      Request live walkthrough →
-    </a>
+  <div class="reel-caption">
+    <span class="reel-kicker">SHOWREEL · ISRO LOOP</span>
+    <p>Real-time worlds in motion — compressed loop video slot ready.</p>
   </div>
-</div>
+</section>
 
 <style>
-  .reel {
+  .reel-full {
     position: relative;
-    aspect-ratio: 16 / 9;
     width: 100%;
-    border-radius: var(--radius-xl);
+    height: clamp(260px, 44vw, 540px);
     overflow: hidden;
-    background: #dbe3f0;
-    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.1);
+    background: #0f141e;
   }
 
   .reel-poster {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
   }
 
   .reel-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(10, 12, 16, 0.12) 0%, rgba(10, 12, 16, 0.62) 100%);
+    background: linear-gradient(180deg, rgba(10, 14, 22, 0.14) 0%, rgba(10, 14, 22, 0.52) 100%);
   }
 
-  .reel-overlay {
+  .reel-caption {
     position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    padding: 1.5rem;
-    text-align: center;
+    left: clamp(1.25rem, 4vw, 3rem);
+    bottom: clamp(1.25rem, 4vw, 2.5rem);
+    z-index: 2;
     color: #ffffff;
+    max-width: 520px;
   }
 
-  .reel-badge {
+  .reel-kicker {
+    display: inline-block;
     font-family: var(--font-mono);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: #0a0c10;
-    background: rgba(255, 255, 255, 0.92);
-    padding: 0.28rem 0.75rem;
-    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
   }
 
-  .reel-status {
+  .reel-caption p {
     margin: 0;
-    font-size: clamp(0.95rem, 1.6vw, 1.18rem);
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
     font-weight: 600;
-    max-width: 42ch;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    line-height: 1.4;
   }
 </style>

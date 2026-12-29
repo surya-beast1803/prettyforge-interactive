@@ -124,6 +124,10 @@ summary {
   padding-block: var(--section-py);
 }
 
+section[id] {
+  scroll-margin-top: calc(var(--nav-h) + 0.75rem);
+}
+
 .section-mist {
   background: var(--surface);
 }

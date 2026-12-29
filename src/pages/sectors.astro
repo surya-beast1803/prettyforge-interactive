@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/site';
+---
+
+<BaseLayout
+  title="Sectors We Serve — PrettyForge Interactive"
+  description="VR safety training, archviz walkthroughs, IoT digital twins, AI camera tracking, games and 3D websites for factories, builders, hospitals, logistics and agencies."
+>
+  <Header />
+  <main id="main">
+    <section class="pg-hero">
+      <div class="container">
+        <p class="eyebrow">Sectors</p>
+        <h1 class="pg-title">Built for real industries, spaces and studios.</h1>
+        <p class="pg-lead">From Tamil Nadu factories and builders to global agencies needing quiet NDA production support.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container sec-grid">
+        {siteConfig.sectors.map((s) => (
+          <article class="sec-card">
+            <h2>{s.title}</h2>
+            <p>{s.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-mist">
+      <div class="container pg-cta">
+        <h2>Have a sector-specific project?</h2>
+        <a class="btn btn-primary" href={siteConfig.cta.href}>{siteConfig.email} →</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .pg-hero { padding-top: calc(var(--nav-h) + 4rem); padding-bottom: 3rem; background: linear-gradient(180deg, #7c8ca8 0%, #dbe3f0 45%, #ffffff 100%); }
+  .eyebrow { margin: 0 0 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+  .pg-title { margin: 0 0 0.75rem; font-size: clamp(2rem, 4.4vw, 3.4rem); font-weight: 800; letter-spacing: -0.04em; color: var(--ink); max-width: 18ch; }
+  .pg-lead { margin: 0; font-size: 1.08rem; color: #2f3848; max-width: 54ch; }
+  .sec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .sec-card { padding: 1.65rem; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); }
+  .sec-card h2 { margin: 0 0 0.45rem; font-size: 1.18rem; color: var(--ink); }
+  .sec-card p { margin: 0; font-size: 0.92rem; color: var(--ink-secondary); }
+  .pg-cta { text-align: center; }
+  .pg-cta h2 { margin: 0 0 1rem; font-size: 1.75rem; color: var(--ink); }
+  @media (max-width: 860px) { .sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .sec-grid { grid-template-columns: 1fr; } }
+</style>
