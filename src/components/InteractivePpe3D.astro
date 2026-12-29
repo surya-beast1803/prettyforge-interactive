@@ -549,9 +549,21 @@
 
       if (loadingEl) loadingEl.classList.add('is-hidden');
 
+      let isVisible = true;
+      if ('IntersectionObserver' in window) {
+        const visObs = new IntersectionObserver(
+          (entries) => {
+            isVisible = entries[0]?.isIntersecting ?? true;
+          },
+          { rootMargin: '120px 0px' }
+        );
+        visObs.observe(wrap);
+      }
+
       const clock = new THREE.Clock();
       const renderLoop = () => {
         requestAnimationFrame(renderLoop);
+        if (!isVisible || document.hidden) return;
         const dt = Math.min(clock.getDelta(), 0.05);
         if (mixer) mixer.update(dt);
 
