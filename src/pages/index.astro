@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ShowreelFacade from '../components/ShowreelFacade.astro';
+import InteractivePpe3D from '../components/InteractivePpe3D.astro';
 import { siteConfig, buildMailto } from '../data/site';
 
 const heroSlides = [
@@ -216,85 +217,8 @@ const tools = [
       </div>
     </section>
 
-    <!-- 6. INTERACTIVE VISUAL CONCEPT (Lightweight SVG/CSS Mini-Site Map) -->
-    <section class="section" id="dashboard" aria-labelledby="dashboard-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Interactive Concept · Not a Live Client Dataset</p>
-            <h2 class="section-title" id="dashboard-heading">Tap a zone to inspect your site.</h2>
-          </div>
-          <div class="seg-tabs" role="group" aria-label="Concept language switcher">
-            <button type="button" class="seg-tab is-active" data-lang="en">EN</button>
-            <button type="button" class="seg-tab" data-lang="ta">தமிழ்</button>
-            <button type="button" class="seg-tab" data-lang="hi">हिंदी</button>
-          </div>
-        </div>
-
-        <div class="concept-shell" data-reveal>
-          <!-- Lightweight Interactive SVG Floorplan -->
-          <div class="svg-stage">
-            <svg viewBox="0 0 640 340" class="floor-svg" role="img" aria-label="Interactive mini factory floorplan concept">
-              <rect x="0" y="0" width="640" height="340" rx="16" fill="#f3f5fa" />
-              <!-- Subtle grid lines -->
-              <g stroke="#dfe5f0" stroke-width="1">
-                <line x1="0" y1="85" x2="640" y2="85" />
-                <line x1="0" y1="170" x2="640" y2="170" />
-                <line x1="0" y1="255" x2="640" y2="255" />
-                <line x1="160" y1="0" x2="160" y2="340" />
-                <line x1="320" y1="0" x2="320" y2="340" />
-                <line x1="480" y1="0" x2="480" y2="340" />
-              </g>
-              <!-- Corridor path -->
-              <path d="M24 170 H616" stroke="#cfd8e8" stroke-width="14" stroke-linecap="round" />
-
-              <!-- Zone 1: Training Bay -->
-              <g class="zone-node is-active" data-zone="training" tabindex="0" role="button" aria-label="VR Training Bay">
-                <rect x="44" y="38" width="185" height="96" rx="14" fill="#ffffff" stroke="#35548a" stroke-width="2" />
-                <circle cx="72" cy="68" r="9" fill="#16a34a" />
-                <text x="90" y="73" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">Training Bay</text>
-                <text x="64" y="108" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">Score · 92%</text>
-              </g>
-
-              <!-- Zone 2: Line 02 Sensor -->
-              <g class="zone-node" data-zone="sensor" tabindex="0" role="button" aria-label="Line 02 IoT Sensor">
-                <rect x="300" y="38" width="290" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-                <circle cx="328" cy="68" r="9" fill="#d97706" />
-                <text x="346" y="73" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">Line 02 · Sensor</text>
-                <text x="320" y="108" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">Temp Alert · 74°C</text>
-              </g>
-
-              <!-- Zone 3: AI Camera Gate -->
-              <g class="zone-node" data-zone="camera" tabindex="0" role="button" aria-label="AI Camera Gate">
-                <rect x="44" y="206" width="260" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-                <circle cx="72" cy="236" r="9" fill="#2563eb" />
-                <text x="90" y="241" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">AI Camera Gate</text>
-                <text x="64" y="276" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">PPE Check · Clear</text>
-              </g>
-
-              <!-- Zone 4: Local Site Box -->
-              <g class="zone-node" data-zone="offline" tabindex="0" role="button" aria-label="Local Offline Box">
-                <rect x="356" y="206" width="234" height="96" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-                <circle cx="384" cy="236" r="9" fill="#0f766e" />
-                <text x="402" y="241" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#0a0c10">Local Site Server</text>
-                <text x="376" y="276" font-family="JetBrains Mono, monospace" font-size="12" fill="#4e586a">Offline · Excel Ready</text>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Compact Readout Panel -->
-          <div class="concept-readout" aria-live="polite">
-            <span class="offline-badge">● Offline · Sample Concept</span>
-            <h3 id="zone-title">VR Training Bay</h3>
-            <div class="zone-metric" id="zone-metric">92%</div>
-            <p id="zone-note">Batch A passed LOTO drill — 0 critical misses.</p>
-            <div class="zone-meta">
-              <span id="zone-chip">Tamil · English · Hindi</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- 6. INTERACTIVE 3D PPE LEVEL 1 (CC4 Worker + Click-to-Wear PPE) -->
+    <InteractivePpe3D />
 
     <!-- 7. PRODUCTION EXPERIENCE (Minimal — Title + 1 Line + Tech Tag) -->
     <section class="section section-mist" id="cases" aria-labelledby="cases-heading">
