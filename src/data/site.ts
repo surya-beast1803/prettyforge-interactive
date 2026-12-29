@@ -63,7 +63,7 @@ export const siteConfig = {
     { stat: '5 Years XR Production', label: 'Enterprise XR, simulations, real-time 3D' },
     { stat: '72+ FPS Quest Smooth', label: 'Standalone, no PC needed' },
     { stat: 'Local AI Assistance', label: 'On site, private data' },
-    { stat: 'Tamil · English · Hindi', label: 'Workforce learns own language' },
+    { stat: 'English & Local Indian Languages', label: 'Workforce learns own language' },
     { stat: 'Local Dashboard', label: 'Scores, alerts & Excel export' },
   ],
   demoVideo: {
