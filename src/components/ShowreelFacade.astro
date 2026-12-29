@@ -42,7 +42,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     inset: 0;
     z-index: 1;
     opacity: 0;
-    transition: opacity 450ms ease;
+    transition: opacity 400ms ease;
     pointer-events: none;
   }
 
@@ -87,66 +87,41 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     const videoId = section.dataset.reelYt || '';
     let player: any = null;
     let pollId: number | undefined;
-    let rafId = 0;
-    let slowFrames = 0;
-    let lastTime = 0;
     let disabled = false;
     let inView = false;
-    let readyTimeout: number | undefined;
 
-    const killAll = () => {
+    const destroyPlayer = () => {
       disabled = true;
       target.classList.remove('is-ready');
       if (pollId) { window.clearInterval(pollId); pollId = undefined; }
-      if (readyTimeout) { window.clearTimeout(readyTimeout); readyTimeout = undefined; }
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       try { player?.destroy?.(); } catch {}
       player = null;
     };
 
-    const monitorLag = (now: number) => {
-      if (disabled || !inView || !player) return;
-      if (lastTime > 0) {
-        const dt = now - lastTime;
-        if (dt > 85) {
-          slowFrames += 1;
-          if (slowFrames >= 12) { killAll(); return; }
-        } else {
-          slowFrames = Math.max(0, slowFrames - 1);
-        }
-      }
-      lastTime = now;
-      rafId = requestAnimationFrame(monitorLag);
-    };
-
-    const startPolling = () => {
+    const startTrimWatcher = () => {
       if (pollId) window.clearInterval(pollId);
       pollId = window.setInterval(() => {
-        if (!player || disabled) return;
+        if (!player || disabled || !inView) return;
         try {
+          const state = player.getPlayerState?.();
           const t = player.getCurrentTime?.() ?? 0;
-          // Force strict start/end trim so first 5s and last 4s never show
-          if (t < START_SEC - 0.5 || t >= END_SEC) {
+          if (t >= END_SEC) {
             player.seekTo(START_SEC, true);
-          }
-          // Reveal video ONLY once playback is genuinely past START_SEC (zero black flash!)
-          if (t >= START_SEC - 0.2 && !target.classList.contains('is-ready') && player.getPlayerState?.() === 1) {
-            target.classList.add('is-ready');
-            if (readyTimeout) { window.clearTimeout(readyTimeout); readyTimeout = undefined; }
+            player.playVideo();
+          } else if (state === 1 && !target.classList.contains('is-ready')) {
+            // Only reveal once genuinely playing at/after 5s (no black flash)
+            if (t >= START_SEC - 0.5) {
+              target.classList.add('is-ready');
+            }
           }
         } catch {}
-      }, 250);
+      }, 300);
     };
 
     const initPlayer = () => {
       if (disabled || player || !videoId) return;
       const YT = (window as any).YT;
       if (!YT || !YT.Player) return;
-
-      // Keep poster visible if player stalls before starting
-      readyTimeout = window.setTimeout(() => {
-        if (!target.classList.contains('is-ready')) killAll();
-      }, 8000);
 
       player = new YT.Player('isro-yt-target', {
         videoId,
@@ -162,6 +137,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
           playsinline: 1,
           start: START_SEC,
           end: END_SEC,
+          origin: window.location.origin,
         },
         events: {
           onReady: (e: any) => {
@@ -169,28 +145,27 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
             e.target.mute();
             e.target.seekTo(START_SEC, true);
             if (inView) e.target.playVideo();
-            startPolling();
+            startTrimWatcher();
           },
           onStateChange: (e: any) => {
             if (disabled) return;
-            // 0 = ENDED -> seamless jump back to 5s
             if (e.data === 0) {
+              // ENDED -> seamless jump back to 5s
               e.target.seekTo(START_SEC, true);
               e.target.playVideo();
-            }
-            // 1 = PLAYING -> start lag guard
-            if (e.data === 1 && inView) {
-              lastTime = 0;
-              slowFrames = 0;
-              if (!rafId) rafId = requestAnimationFrame(monitorLag);
+            } else if (e.data === 1) {
+              const t = e.target.getCurrentTime?.() ?? 0;
+              if (t >= START_SEC - 0.5) {
+                target.classList.add('is-ready');
+              }
             }
           },
-          onError: killAll,
+          onError: destroyPlayer,
         },
       });
     };
 
-    const loadApiAndInit = () => {
+    const loadApi = () => {
       if (disabled || player) return;
       if ((window as any).YT?.Player) {
         initPlayer();
@@ -205,7 +180,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
         const s = document.createElement('script');
         s.src = 'https://www.youtube.com/iframe_api';
         s.async = true;
-        s.onerror = killAll;
+        s.onerror = destroyPlayer;
         document.head.appendChild(s);
       }
     };
@@ -217,25 +192,19 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
           if (disabled) return;
           if (inView) {
             if (!player) {
-              loadApiAndInit();
+              loadApi();
             } else {
               try {
                 player.mute();
-                const t = player.getCurrentTime?.() ?? 0;
-                if (t < START_SEC || t >= END_SEC) player.seekTo(START_SEC, true);
                 player.playVideo();
-                lastTime = 0;
-                slowFrames = 0;
-                if (!rafId) rafId = requestAnimationFrame(monitorLag);
               } catch {}
             }
           } else if (player) {
             try { player.pauseVideo(); } catch {}
-            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
           }
         }
       },
-      { threshold: 0.05, rootMargin: '150px 0px' }
+      { threshold: 0.05, rootMargin: '200px 0px' }
     );
     obs.observe(section);
   }
