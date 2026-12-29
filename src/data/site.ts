@@ -67,8 +67,8 @@ export const siteConfig = {
     { stat: 'Local Dashboard', label: 'Scores, alerts & Excel export' },
   ],
   demoVideo: {
-    youtubeId: '7clGrV4JmJ8',
-    url: 'https://youtu.be/7clGrV4JmJ8',
+    youtubeId: 'e4xEDTiw4Qc',
+    url: 'https://youtu.be/e4xEDTiw4Qc',
     poster: '/assets/quest-live-demo.webp',
     alt: 'Standalone VR demo review session',
   },
