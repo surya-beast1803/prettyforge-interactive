@@ -73,8 +73,8 @@ export const siteConfig = {
     alt: 'Standalone VR demo review session',
   },
   showreel: {
-    youtubeId: 'l_hPLftcF4k',
-    url: 'https://youtu.be/l_hPLftcF4k',
+    youtubeId: 'qtHk8_H44FA',
+    url: 'https://youtu.be/qtHk8_H44FA',
     poster: '/assets/showreel-poster.webp',
     alt: 'ISRO volumetric cloud and rocket launch real-time showreel frame',
   },
