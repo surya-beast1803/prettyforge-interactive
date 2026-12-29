@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { siteConfig, buildMailto } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  highlights: { title: string; desc: string }[];
+  inputs: string[];
+  ctaSubject: string;
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  heading,
+  lead,
+  image,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  highlights,
+  inputs,
+  ctaSubject,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <Header />
+
+  <main id="main">
+    <section class="sp-hero">
+      <div class="container sp-hero-grid">
+        <div>
+          <p class="sp-eyebrow">{eyebrow}</p>
+          <h1 class="sp-title">{heading}</h1>
+          <p class="sp-lead">{lead}</p>
+          <div class="sp-actions">
+            <a class="btn btn-primary" href={buildMailto(ctaSubject)}>Book pilot scope call →</a>
+            <a class="btn btn-outline" href="/#cases">See real builds</a>
+          </div>
+        </div>
+        <figure class="sp-media">
+          <img src={image} alt={imageAlt} width={imageWidth} height={imageHeight} fetchpriority="high" decoding="sync" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="sp-grid">
+          {highlights.map((h) => (
+            <article class="sp-card">
+              <h2>{h.title}</h2>
+              <p>{h.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mist">
+      <div class="container sp-bottom">
+        <div>
+          <h2 class="section-title">What we need to start</h2>
+          <ul class="sp-list">
+            {inputs.map((i) => <li>{i}</li>)}
+          </ul>
+        </div>
+        <div class="sp-cta-box">
+          <h3>Start with a focused pilot</h3>
+          <p>No unpaid pilots. Final fixed quote shared after a short call and input review.</p>
+          <a class="btn btn-primary" href={buildMailto(ctaSubject)}>{siteConfig.email} →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .sp-hero {
+    padding-top: calc(var(--nav-h) + clamp(2.5rem, 6vw, 4.5rem));
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    background: linear-gradient(180deg, #7c8ca8 0%, #dbe3f0 42%, #ffffff 100%);
+  }
+  .sp-hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .sp-eyebrow { margin: 0 0 0.6rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+  .sp-title { margin: 0 0 0.9rem; font-size: clamp(2rem, 4.4vw, 3.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.06; color: var(--ink); }
+  .sp-lead { margin: 0 0 1.4rem; font-size: clamp(0.98rem, 1.4vw, 1.15rem); line-height: 1.55; color: #2f3848; max-width: 52ch; }
+  .sp-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+  .sp-media { margin: 0; border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12); background: var(--surface-2); }
+  .sp-media img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+
+  .sp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .sp-card { padding: 1.5rem; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--border); }
+  .sp-card h2 { margin: 0 0 0.45rem; font-size: 1.12rem; color: var(--ink); }
+  .sp-card p { margin: 0; font-size: 0.9rem; line-height: 1.52; color: var(--ink-secondary); }
+
+  .sp-bottom { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
+  .sp-list { margin: 1rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; color: var(--ink-secondary); }
+  .sp-cta-box { padding: 1.75rem; border-radius: var(--radius-xl); background: #ffffff; border: 1px solid var(--border); }
+  .sp-cta-box h3 { margin: 0 0 0.45rem; font-size: 1.25rem; color: var(--ink); }
+  .sp-cta-box p { margin: 0 0 1.25rem; font-size: 0.9rem; color: var(--ink-secondary); }
+  .sp-cta-box .btn { width: 100%; white-space: normal; word-break: break-word; text-align: center; }
+
+  @media (max-width: 900px) {
+    .sp-hero-grid, .sp-bottom { grid-template-columns: 1fr; }
+    .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .sp-grid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,10 +1,9 @@
 ---
-import { siteConfig } from '../data/site';
-const { youtubeId, url, poster, posterAlt } = siteConfig.showreel;
-const title = 'PrettyForge Interactive Showreel';
+import { siteConfig, buildMailto } from '../data/site';
+const { poster, posterAlt, status } = siteConfig.showreel;
 ---
 
-<div class="reel" id="showreel" data-yt-id={youtubeId} data-yt-title={title}>
+<div class="reel" id="showreel">
   <img
     src={poster}
     alt={posterAlt}
@@ -14,20 +13,15 @@ const title = 'PrettyForge Interactive Showreel';
     decoding="async"
     class="reel-poster"
   />
-  <div class="reel-scrim"></div>
+  <div class="reel-scrim" aria-hidden="true"></div>
 
-  <button type="button" class="reel-trigger" data-play-reel aria-label={`Play ${title} on YouTube`}>
-    <span class="play-circle" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
-      </svg>
-    </span>
-    <span class="play-label">Play reel</span>
-  </button>
-
-  <a class="reel-ext" href={url} target="_blank" rel="noopener noreferrer">
-    YouTube ↗
-  </a>
+  <div class="reel-overlay">
+    <span class="reel-badge">SHOWREEL SLOT</span>
+    <p class="reel-status">{status}</p>
+    <a class="btn btn-primary btn-sm" href={buildMailto('Request Private Demo Walkthrough')}>
+      Request live walkthrough →
+    </a>
+  </div>
 </div>
 
 <style>
@@ -38,7 +32,7 @@ const title = 'PrettyForge Interactive Showreel';
     border-radius: var(--radius-xl);
     overflow: hidden;
     background: #dbe3f0;
-    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.1);
   }
 
   .reel-poster {
@@ -46,116 +40,43 @@ const title = 'PrettyForge Interactive Showreel';
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 700ms var(--ease);
-  }
-
-  .reel:hover .reel-poster {
-    transform: scale(1.025);
   }
 
   .reel-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(10, 12, 16, 0.04) 0%, rgba(10, 12, 16, 0.25) 100%);
-    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 12, 16, 0.12) 0%, rgba(10, 12, 16, 0.62) 100%);
   }
 
-  .reel-trigger {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.5rem 1.35rem 0.5rem 0.5rem;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(14px);
-    color: var(--ink);
-    border: 0;
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    font-size: 0.92rem;
-    cursor: pointer;
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.2);
-    transition: transform 200ms var(--ease), background-color 200ms var(--ease);
-  }
-
-  .reel-trigger:hover {
-    transform: translate(-50%, -50%) scale(1.04);
-    background: #ffffff;
-  }
-
-  .play-circle {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: var(--ink);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    padding-left: 2px;
-  }
-
-  .reel-ext {
-    position: absolute;
-    right: 1rem;
-    bottom: 1rem;
-    z-index: 2;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #fff;
-    background: rgba(10, 12, 16, 0.55);
-    padding: 0.35rem 0.75rem;
-    border-radius: var(--radius-pill);
-    backdrop-filter: blur(8px);
-  }
-
-  :global(.reel-frame) {
+  .reel-overlay {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+    color: #ffffff;
   }
 
-  @media (max-width: 640px) {
-    .reel-trigger {
-      padding: 0.4rem 1.05rem 0.4rem 0.4rem;
-      gap: 0.5rem;
-      font-size: 0.84rem;
-    }
+  .reel-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #0a0c10;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 0.28rem 0.75rem;
+    border-radius: var(--radius-pill);
+  }
 
-    .play-circle {
-      width: 32px;
-      height: 32px;
-    }
-
-    .reel-ext {
-      right: 0.65rem;
-      bottom: 0.65rem;
-      font-size: 0.7rem;
-      padding: 0.25rem 0.6rem;
-    }
+  .reel-status {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.6vw, 1.18rem);
+    font-weight: 600;
+    max-width: 42ch;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
   }
 </style>
-
-<script>
-  const container = document.querySelector<HTMLElement>('.reel[data-yt-id]');
-  const trigger = container?.querySelector<HTMLButtonElement>('[data-play-reel]');
-  if (container && trigger) {
-    trigger.addEventListener('click', () => {
-      const id = container.dataset.ytId;
-      if (!id) return;
-      const iframe = document.createElement('iframe');
-      iframe.className = 'reel-frame';
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
-      iframe.title = container.dataset.ytTitle || 'Showreel';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      container.appendChild(iframe);
-    });
-  }
-</script>

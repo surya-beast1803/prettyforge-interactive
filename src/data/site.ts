@@ -3,51 +3,19 @@ export interface NavItem {
   href: string;
 }
 
-export interface ModuleCard {
-  code: string;
-  title: string;
-  outcome: string;
-  proof: string;
-  detail: string;
-}
-
-export interface ProofItem {
+export interface CaseStudy {
   id: string;
-  sector: string;
+  category: string;
   title: string;
-  outcome: string;
-  proof: string;
-  detail: string;
   image: string;
   imageWidth: number;
   imageHeight: number;
   alt: string;
+  problem: string;
+  built: string;
+  outcome: string;
+  techDetail: string;
   tags: string[];
-  linkLabel: string;
-  url: string;
-  youtubeId?: string;
-}
-
-export interface DemoClientItem {
-  name: string;
-  role: string;
-  tag: string;
-}
-
-export interface PilotItem {
-  index: string;
-  title: string;
-  timeline: string;
-  audience: string;
-  bullets: string[];
-  subject: string;
-  featured?: boolean;
-}
-
-export interface ProcessStep {
-  num: string;
-  title: string;
-  detail: string;
 }
 
 export interface FaqItem {
@@ -59,10 +27,10 @@ const EMAIL = 'hello@prettyforgeinteractive.com';
 
 export const BRIEF_TEMPLATE = [
   'Company / team:',
-  'Service (VR/AR/MR / IoT / Twin / Archviz / Games / AI / Camera / 3D Web / 3D Print / EHS):',
-  'Languages (Tamil / English / Hindi / Regional):',
-  'Data hosting (On-prem local dashboard / Hybrid / Offline):',
-  'Target hardware / timeline & notes:',
+  'Service (VR/AR/MR / EHS Safety / Archviz / IoT / Games / AI / 3D Web / 3D Print / NDA Sprint):',
+  'Languages needed (Tamil / English / Hindi / Regional):',
+  'Data hosting (Local on-prem dashboard / Offline / Hybrid):',
+  'Available inputs (SOP / CAD / drawings / photos), trainee count & timeline:',
 ].join('\n');
 
 export function buildMailto(subject: string, body = BRIEF_TEMPLATE): string {
@@ -77,304 +45,277 @@ export const siteConfig = {
   canonicalUrl: 'https://prettyforgeinteractive.com',
   ogImage: '/assets/hero-spatial-pearl.webp',
   seo: {
-    title: 'PrettyForge Interactive — VR, AR, MR, Safety Training, Archviz, IoT & Digital Twins in Tamil Nadu',
+    title: 'PrettyForge Interactive — VR Safety Training Tamil Nadu, Archviz, IoT Digital Twins, AR, MR & AI',
     description:
-      'PrettyForge Interactive builds VR, AR, MR, EHS safety training, archviz walkthroughs, IoT digital twins, custom AI, camera tracking, games, 3D websites and 3D prototypes in Tamil Nadu, India — with Tamil, English & Hindi support and on-prem local dashboards.',
+      'Wide-range interactive studio in Tamil Nadu, India. VR safety training, archviz in Chennai & Coimbatore, IoT dashboards, digital twins, AR/MR, custom AI, camera tracking, games, 3D websites & 3D printing — with Tamil, English & Hindi support and local on-prem data.',
     keywords:
-      'PrettyForge Interactive, Tamil Nadu VR studio, India VR AR MR, VR safety training Tamil Nadu, EHS VR training, archviz walkthroughs India, digital twin IoT, custom AI camera tracking, 3D websites WebXR, 3D printing prototyping, games interactive studio, Tamil English Hindi VR, local on-prem dashboard',
+      'VR safety training Tamil Nadu, archviz Chennai Coimbatore, IoT dashboard India, digital twin Tamil Nadu, AR MR studio India, custom AI camera tracking, 3D websites WebXR, 3D printing prototyping, games interactive studio, PrettyForge Interactive, local offline dashboard, Tamil English Hindi VR',
   },
   nav: [
-    { label: 'Services', href: '#services' },
-    { label: 'Archviz', href: '#archviz' },
-    { label: 'IoT', href: '#iot' },
-    { label: 'Games & AI', href: '#labs' },
-    { label: 'Safety', href: '#ehs' },
-    { label: 'Work', href: '#proof' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Services', href: '/#services' },
+    { label: 'Safety', href: '/#ehs' },
+    { label: 'Dashboard', href: '/#dashboard' },
+    { label: 'Work', href: '/#cases' },
+    { label: 'Pilots', href: '/#pilots' },
+    { label: 'Contact', href: '/#contact' },
   ] as NavItem[],
   cta: {
-    label: 'Start a brief',
-    href: buildMailto('PrettyForge Interactive — Project Brief'),
+    label: 'Book pilot scope call',
+    href: buildMailto('PrettyForge Interactive — Pilot Scope Call'),
   },
   servicesOverview: [
     'VR / AR / MR',
-    'IoT & Telemetry',
+    'EHS Safety Training',
+    'Archviz & Galleries',
+    'IoT & Live Dashboards',
     'Digital Twins',
+    'Games & Interactive',
     'Custom AI',
     'Camera Tracking',
-    'Games & Interactive',
     '3D Websites',
     '3D Printing',
-    'EHS Safety VR',
-    'Archviz & Galleries',
-    'Local Dashboards',
     'White-Label NDA',
   ],
-  ehsModules: [
+  proofStrip: [
+    { stat: '5 Years', label: 'Real-time 3D & XR production' },
+    { stat: '72+ FPS', label: 'Meta Quest optimisation' },
+    { stat: '60% Smaller', label: 'Package cut (461 → 182 MB)' },
+    { stat: 'EN · தமிழ் · हिंदी', label: 'Workforce language support' },
+    { stat: 'Local / Offline', label: 'No cloud dependency option' },
+  ],
+  safetyModules: [
+    { code: '01', name: 'LOTO (Lockout / Tagout)', desc: 'Isolation order, padlocks, tags & zero-energy verification.' },
+    { code: '02', name: 'Confined Space', desc: 'Gas check steps, entry permit, standby role & exit cues.' },
+    { code: '03', name: 'Work at Height', desc: 'Harness check, anchor choice & scaffold hazard checks.' },
+    { code: '04', name: 'Fire & Emergency', desc: 'Extinguisher selection, PASS steps & calm evacuation route.' },
+    { code: '05', name: 'PPE Selection', desc: 'Task-matched gear check & damaged equipment spotting.' },
+    { code: '06', name: 'Hazard Spotting', desc: 'Walk a floor and flag unsafe conditions before shifts begin.' },
+    { code: '07', name: 'Machine Guarding', desc: 'Interlocks, pinch points, safe access & reset discipline.' },
+    { code: '08', name: 'Electrical Safety', desc: 'Live panel risks, clearance rules & safe isolation habits.' },
+  ],
+  safetyJourney: [
+    { step: '01', label: 'Learn', note: 'Guided steps in local language' },
+    { step: '02', label: 'Practice', note: 'Safe repetition with cues' },
+    { step: '03', label: 'Test', note: 'Unassisted timed scenario' },
+    { step: '04', label: 'Score', note: 'Missed steps & response log' },
+    { step: '05', label: 'Dashboard', note: 'Local review & Excel export' },
+  ],
+  cases: [
     {
-      code: 'EHS-01',
-      title: 'Lockout / Tagout',
-      outcome: 'Verify zero-energy isolation sequence before maintenance.',
-      proof: 'Ordered breaker, valve, padlock and tag scoring on Quest.',
-      detail: 'Guided coaching and timed assessment in EN / தமிழ் / हिंदी.',
+      id: 'madurai-1658',
+      category: 'Real-Time Environment · UE5.6',
+      title: 'Madurai 1658 Environment',
+      image: '/assets/hero-madurai-pbr.webp',
+      imageWidth: 1600,
+      imageHeight: 955,
+      alt: 'Detailed historical sword hilt PBR asset rendered in Unreal Engine 5.6',
+      problem: 'Needed a culturally grounded historical world capable of smooth real-time exploration rather than static renders.',
+      built: 'Modular architectural kits, hero PBR assets, custom shaders and balanced lighting inside Unreal Engine 5.6.',
+      outcome: 'A reusable, high-detail real-time environment suited for interactive walkthroughs, exhibitions and visual storytelling.',
+      techDetail: 'Trim sheets, modular kit assembly, PBR material pipeline, balanced real-time lighting and Sequencer-ready framing.',
+      tags: ['Unreal Engine 5.6', 'Modular World', 'PBR'],
     },
     {
-      code: 'EHS-02',
-      title: 'Confined Space',
-      outcome: 'Rehearse gas checks, permits and emergency extraction.',
-      proof: 'Catches skipped atmospheric checks or missing standby steps.',
-      detail: 'Spatial audio cues with local pass/fail session export.',
+      id: 'pedestrian-vr',
+      category: 'Safety VR · Standalone Quest',
+      title: 'Pedestrian Safety VR',
+      image: '/assets/case-pedestrian-vr.webp',
+      imageWidth: 1000,
+      imageHeight: 833,
+      alt: 'Room-scale VR pedestrian crosswalk with active countdown signal and traffic',
+      problem: 'Learners needed repeatable street-crossing practice without exposure to live traffic hazards.',
+      built: 'Eight room-scale crossing scenarios running directly on standalone Meta Quest headsets with no PC tether.',
+      outcome: 'Safe, repeatable crossing rehearsal inside a 40-foot physical space with clear visual timing cues.',
+      techDetail: 'Unity standalone Quest pipeline, timed traffic triggers, readable road signage and comfort-checked play boundaries.',
+      tags: ['Meta Quest', 'Unity', 'Safety Drills'],
     },
     {
-      code: 'EHS-03',
-      title: 'Working at Height',
-      outcome: 'Build muscle memory for harness checks and anchor points.',
-      proof: 'Interactive scaffold, guardrail and lanyard hazard spotting.',
-      detail: 'Comfort-tuned vertical perspective with stationary options.',
+      id: 'metro-accessible-vr',
+      category: 'Accessible Transit VR · Quest',
+      title: 'Chennai Metro Accessible VR',
+      image: '/assets/autism-vr-metro.webp',
+      imageWidth: 1139,
+      imageHeight: 622,
+      alt: 'Chennai Central Metro station recreated for standalone VR rehearsal',
+      problem: 'First-time transit users needed a calm, predictable way to rehearse station navigation before real travel.',
+      built: 'Recreated station layout with crowd flow, clear wayfinding cues and multilingual prompts on standalone Quest.',
+      outcome: 'Lowered anxiety through familiar, repeatable rehearsal inside a recognizable local environment.',
+      techDetail: 'Optimised standalone shaders, controlled crowd pacing, clean spatial UI cues and session tracking hooks.',
+      tags: ['Accessible VR', 'Multilingual', 'Quest'],
     },
     {
-      code: 'EHS-04',
-      title: 'Fire & Evacuation',
-      outcome: 'Train extinguisher selection, PASS steps and calm exits.',
-      proof: 'Branching response scenarios by fire class and route choice.',
-      detail: 'Alarm cues, response-time logging and muster check.',
+      id: 'driving-sim',
+      category: 'Vehicle Simulation · PCVR & Desktop',
+      title: 'Driving Simulation',
+      image: '/assets/denso-vehicle-sim.webp',
+      imageWidth: 666,
+      imageHeight: 466,
+      alt: 'First-person vehicle cockpit on a multi-lane urban highway simulation',
+      problem: 'Road-safety evaluation required repeatable highway scenarios with live rider/driver controls.',
+      built: 'Five-kilometre urban route with working mirrors, traffic flow, gauges and hardware controller support.',
+      outcome: 'Consistent, repeatable testing across identical traffic conditions with structured session logs.',
+      techDetail: 'Unity PCVR & desktop build, spline traffic system, real-time cockpit instrumentation and telemetry export.',
+      tags: ['PCVR + Desktop', 'Telemetry', 'Unity'],
     },
     {
-      code: 'EHS-05',
-      title: 'PPE Inspection',
-      outcome: 'Standardise pre-shift checks across contractors and shifts.',
-      proof: 'Flags damaged helmets, visors, gloves and worn boots.',
-      detail: 'Fast 5-minute gate induction with repeat-attempt logs.',
-    },
-  ] as ModuleCard[],
-  archviz: {
-    modes: [
-      {
-        id: 'walkthrough',
-        label: 'Walkthrough',
-        title: 'Interactive walkthroughs',
-        note: 'Inspect sightlines, clearances and circulation before physical build.',
-      },
-      {
-        id: 'configurator',
-        label: 'Configurator',
-        title: 'Live material & layout swaps',
-        note: 'Switch facades, finishes, flooring and fixtures in real time.',
-      },
-      {
-        id: 'gallery',
-        label: 'Sales Gallery',
-        title: 'Sales galleries & VR tours',
-        note: 'Host guided buyer reviews on desktop, display walls or standalone VR.',
-      },
-      {
-        id: 'twin',
-        label: 'Property VR',
-        title: 'VR property tours',
-        note: 'Client CAD/BIM integrated into crisp real-time scenes (no Revit authoring).',
-      },
-    ],
-  },
-  iotFeatures: [
-    {
-      code: 'IOT-01',
-      title: 'Sensors & Telemetry',
-      outcome: 'Stream machine status, temperature, vibration and safety zone signals.',
-      proof: 'Clean MQTT / REST ingestion hooks mapped to live 3D equipment.',
-      detail: 'Works seamlessly on local plant LAN or hybrid networks.',
+      id: 'facility-twin',
+      category: 'Digital Twin & Archviz · Real-Time',
+      title: 'Facility Digital Twin / Archviz',
+      image: '/assets/facility-digital-twin.webp',
+      imageWidth: 901,
+      imageHeight: 414,
+      alt: 'Isometric facility layout converted into a real-time digital twin walkthrough',
+      problem: 'Flat floor-plan PDFs made layout reviews, clearances and operational sign-off slow for non-technical stakeholders.',
+      built: 'Optimised real-time 3D facility walkthrough converted directly from client-provided architectural CAD drawings.',
+      outcome: 'Faster stakeholder alignment on space planning, walkways and safety zones before physical changes.',
+      techDetail: 'Client CAD cleanup & ingestion (no Revit authoring), real-time lighting, smooth navigation and twin-ready overlay hooks.',
+      tags: ['Archviz', 'Digital Twin', 'CAD → 3D'],
     },
     {
-      code: 'IOT-02',
-      title: 'Live Alerts',
-      outcome: 'Surface threshold breaches and anomalies directly inside the twin.',
-      proof: 'Color-coded spatial beacons and event timestamps for operators.',
-      detail: 'Reduces delay between floor fault detection and supervisor review.',
+      id: 'ue5-racing',
+      category: 'Real-Time Lookdev · UE5',
+      title: 'UE5 Racing Showcase',
+      image: '/assets/ak-racing-ue5.webp',
+      imageWidth: 1280,
+      imageHeight: 633,
+      alt: 'High-contrast real-time automotive lighting and PBR material showcase in Unreal Engine 5',
+      problem: 'Interactive automotive/product showcases need crisp reflections and smooth frame pacing on live displays.',
+      built: 'Real-time vehicle lookdev, custom PBR shaders and dramatic trackside lighting authored in Unreal Engine 5.',
+      outcome: 'Broadcast-quality interactive presentation visuals suitable for configurators, launches and studio reels.',
+      techDetail: 'Custom shader calibration, real-time lighting setup, material response tuning and camera sequence authoring.',
+      tags: ['Unreal Engine 5', 'Lookdev', 'Interactive'],
+    },
+  ] as CaseStudy[],
+  deliveryFormats: [
+    { title: 'Meta Quest VR', desc: 'Standalone headsets with no gaming PC or cables.' },
+    { title: 'Desktop Apps', desc: 'Smooth Windows builds for laptops and kiosks.' },
+    { title: 'Mobile AR', desc: 'Phone & tablet overlays for spaces and products.' },
+    { title: 'Browser / WebXR', desc: 'Open via one link — no app install needed.' },
+    { title: 'Video & Animation', desc: 'Clean explainer clips and walkthrough renders.' },
+    { title: 'Local Dashboard', desc: 'On-site tracking screen with Excel/CSV export.' },
+  ],
+  clientInputs: [
+    { title: 'SOP / Drawings / CAD / Photos', desc: 'Share what you already have — no need to redraw.' },
+    { title: 'Language Choice', desc: 'Tamil, English, Hindi or regional language pack.' },
+    { title: 'Trainee / User Count', desc: 'Helps size headsets, dashboard views and rollout.' },
+    { title: 'Site Rules & Constraints', desc: 'Offline needs, security policies and hardware limits.' },
+  ],
+  trustPoints: [
+    { title: 'NDA & Confidentiality', desc: 'Mutual NDA before reviewing your drawings, SOPs or repo.' },
+    { title: 'Client Data Stays Local', desc: 'Optional on-prem dashboard — zero cloud dependency.' },
+    { title: 'No Third-Party AI Uploads', desc: 'Client material is never sent to external AI tools without written permission.' },
+    { title: 'Pilot First', desc: 'Validate one focused slice before committing to a larger rollout.' },
+    { title: 'Clear Pricing Factors', desc: 'Transparent cost drivers confirmed after reviewing your inputs.' },
+  ],
+  pricingFactors: [
+    'Number of scenes, rooms or scenarios',
+    'Custom interactions, scoring & alert rules',
+    'Input readiness (clean CAD vs. photos only)',
+    'Languages needed (Tamil / English / Hindi / regional)',
+    'Target devices & local dashboard integration',
+    'Urgency & turnaround window',
+  ],
+  pilots: [
+    {
+      index: '01 · Safety VR',
+      title: 'EHS Safety Pilot',
+      range: '₹1.5L – ₹3.5L',
+      sub: 'Indicative · 2–4 weeks',
+      desc: 'One custom drill tailored to your SOP with Tamil/English prompts and local scoring.',
+      subject: 'Pilot Scope Call — EHS Safety VR',
+      featured: true,
     },
     {
-      code: 'IOT-03',
-      title: 'Digital Twin Sync',
-      outcome: 'Pair real floor layouts with live state for rapid operational review.',
-      proof: 'CAD-to-Unity conversion driven by client facility drawings.',
-      detail: 'Reusable base for maintenance walkthroughs and EHS inductions.',
-    },
-  ] as ModuleCard[],
-  capabilitiesGrid: [
-    {
-      code: 'CAP-01',
-      title: 'Games & Interactive',
-      outcome: 'Real-time gameplay, interactive brand worlds and physics simulations.',
-      proof: 'Built in Unreal Engine 5.6 and Unity 6 for desktop, mobile and XR.',
-      detail: 'Lookdev, environments, shaders, UI and performance tuning.',
+      index: '02 · Spaces',
+      title: 'Archviz Walkthrough',
+      range: '₹1.2L – ₹3.0L',
+      sub: 'Indicative · 2–3 weeks',
+      desc: 'Interactive tour or finish configurator built from your existing drawings.',
+      subject: 'Pilot Scope Call — Archviz Walkthrough',
     },
     {
-      code: 'CAP-02',
-      title: 'Custom AI & Camera Tracking',
-      outcome: 'Computer-vision analytics, pose/object tracking and custom AI workflows.',
-      proof: 'Real-time camera pipelines feeding local alerts and interactive triggers.',
-      detail: 'Designed for zero-cloud edge execution when data sensitivity matters.',
+      index: '03 · Operations',
+      title: 'IoT Dashboard Pilot',
+      range: '₹2.0L – ₹4.5L',
+      sub: 'Indicative · 3–4 weeks',
+      desc: 'One line or zone linked to sample sensors, live alerts & local site dashboard.',
+      subject: 'Pilot Scope Call — IoT Dashboard Pilot',
     },
     {
-      code: 'CAP-03',
-      title: '3D Websites & WebXR',
-      outcome: 'Browser-ready product configurators, showrooms and lightweight twins.',
-      proof: 'Fast-loading WebGL/glTF scenes tuned for mobile and desktop browsers.',
-      detail: 'Direct shareable links — zero install required for stakeholders.',
+      index: '04 · Worldwide Freelance',
+      title: 'Day / Hour Sprint Enquiry',
+      range: 'Custom Rate',
+      sub: 'Global NDA · 1–6 weeks',
+      desc: 'Quest optimisation, Unity 6 / UE5.6 lookdev, WebXR, AI or camera tracking overflow.',
+      subject: 'Worldwide Freelance / NDA Sprint Enquiry',
     },
-    {
-      code: 'CAP-04',
-      title: '3D Printing & Prototyping',
-      outcome: 'Physical scale models, sensor enclosures and tactile XR props.',
-      proof: 'CAD-ready mesh prep bridging digital concepts and physical review.',
-      detail: 'Pair printed hardware mockups with interactive AR/VR overlays.',
-    },
-  ] as ModuleCard[],
+  ],
+  sectors: [
+    { title: 'Factories & Plants', desc: 'EHS drills, LOTO, live sensor views & inductions.' },
+    { title: 'Builders & Interiors', desc: 'Walkthroughs, finish swaps, sales galleries & VR tours.' },
+    { title: 'Hospitals & Training', desc: 'Calm rehearsal VR, onboarding & visual guides.' },
+    { title: 'Logistics & Yards', desc: 'Safety checks, route rehearsal & zone tracking.' },
+    { title: 'Studios & Agencies', desc: 'White-label Unity/UE5 overflow & Quest rescue.' },
+  ],
   languages: [
     { code: 'EN', label: 'English' },
     { code: 'TA', label: 'தமிழ் (Tamil)' },
     { code: 'HI', label: 'हिंदी (Hindi)' },
-    { code: '+', label: 'Regional languages on request' },
+    { code: '+', label: 'Regional on request' },
   ],
-  proof: [
-    {
-      id: 'madurai-ue5',
-      sector: 'Real-Time Environment · UE5.6',
-      title: 'Madurai 1658 Historical World',
-      outcome: 'Culturally accurate large-scale world for real-time exploration.',
-      proof: 'Modular architecture, hero PBR assets and custom shaders in UE5.6.',
-      detail: 'Balanced real-time lighting ready for interactive deployment.',
-      image: '/assets/hero-madurai-pbr.webp',
-      imageWidth: 1600,
-      imageHeight: 955,
-      alt: 'Madurai 1658 real-time PBR sword hilt asset rendered in Unreal Engine 5.6',
-      tags: ['UE5.6', 'Modular World', 'PBR'],
-      linkLabel: 'Watch video ↗',
-      url: 'https://youtu.be/kIIVA94g4rM',
-      youtubeId: 'kIIVA94g4rM',
-    },
-    {
-      id: 'pedestrian-safety',
-      sector: 'Safety VR · Standalone Quest',
-      title: 'Pedestrian Safety VR',
-      outcome: 'Repeatable street-crossing drills without live traffic risk.',
-      proof: '8 room-scale crossing scenarios tuned for 40-ft physical traversal.',
-      detail: 'Readable signage, countdown signals and comfort-checked boundaries.',
-      image: '/assets/case-pedestrian-vr.webp',
-      imageWidth: 1000,
-      imageHeight: 833,
-      alt: 'Room-scale VR pedestrian crosswalk with active countdown signal and moving traffic',
-      tags: ['Meta Quest', 'Unity', 'Safety'],
-      linkLabel: 'Request similar build →',
-      url: buildMailto('Scope Inquiry: Pedestrian Safety VR'),
-    },
-    {
-      id: 'chennai-metro',
-      sector: 'Transit VR · Multilingual',
-      title: 'Chennai Central Metro VR',
-      outcome: 'Predictable public-transit rehearsal inside a real landmark.',
-      proof: 'Smooth standalone Quest build with authentic station geometry.',
-      detail: 'Optimised crowd flow, clear spatial cues and telemetry hooks.',
-      image: '/assets/autism-vr-metro.webp',
-      imageWidth: 1139,
-      imageHeight: 622,
-      alt: 'Chennai Central Metro station recreated for standalone VR training',
-      tags: ['Transit VR', 'Localised UI', 'Quest'],
-      linkLabel: 'Request transit scope →',
-      url: buildMailto('Scope Inquiry: Transit & Public Space VR'),
-    },
-    {
-      id: 'driving-sim',
-      sector: 'Simulation & Telemetry · PCVR',
-      title: 'Urban Driving Simulation',
-      outcome: 'Repeatable road-safety testing with live controls and telemetry.',
-      proof: '5 km highway route with working mirrors, traffic flow and gauges.',
-      detail: 'Spline traffic system, hardware mapping and session logging.',
-      image: '/assets/denso-vehicle-sim.webp',
-      imageWidth: 666,
-      imageHeight: 466,
-      alt: 'First-person motorcycle cockpit on an urban highway inside Unity simulation',
-      tags: ['PCVR + Desktop', 'Telemetry', 'Unity'],
-      linkLabel: 'Watch video ↗',
-      url: 'https://youtu.be/7clGrV4JmJ8',
-      youtubeId: '7clGrV4JmJ8',
-    },
-  ] as ProofItem[],
   showreel: {
-    youtubeId: 'l_hPLftcF4k',
-    url: 'https://youtu.be/l_hPLftcF4k',
     poster: '/assets/showreel-poster.webp',
-    posterAlt: 'Volumetric cloud and rocket launch sequence rendered in Unreal Engine',
+    posterAlt: 'Volumetric sky and real-time environment frame from PrettyForge Interactive',
+    status: 'Showreel in production — updated cut coming soon.',
   },
-  process: [
-    { num: '01', title: 'Outcome', detail: 'Define the operational, training or visual target first.' },
-    { num: '02', title: 'Scope', detail: 'Lock deliverables, languages, hosting mode and timeline.' },
-    { num: '03', title: 'Build', detail: 'Ship in clean milestones for Quest, PCVR, Web or IoT.' },
-    { num: '04', title: 'Verify', detail: 'Test directly on client hardware and local networks.' },
-    { num: '05', title: 'Handover', detail: 'Deliver builds, source files, dashboard logs and docs.' },
-  ] as ProcessStep[],
-  pilots: [
-    {
-      index: '01 · Speed Fix',
-      title: 'Fix Slow VR or 3D Apps',
-      timeline: 'About 1 week',
-      audience: 'For apps that lag, freeze, or feel too heavy on headsets.',
-      bullets: [
-        'We find what is slowing your app down',
-        'Clear step-by-step plan to make it smooth and smaller',
-        'Optional team support behind the scenes',
-      ],
-      subject: 'Pilot Scope: Fix Slow VR or 3D App',
-    },
-    {
-      index: '02 · Most Popular',
-      title: 'Start with One Training or Live View',
-      timeline: '2–4 weeks',
-      audience: 'Try one safety drill, AR/VR demo, or live factory view first.',
-      bullets: [
-        'Available in Tamil, English, Hindi & local languages',
-        'Simple dashboard with easy Excel / report downloads',
-        'Works offline on your site — your data stays with you',
-      ],
-      subject: 'Pilot Scope: Training or Live View Pilot',
-      featured: true,
-    },
-    {
-      index: '03 · Showcase',
-      title: '3D Walkthrough or Interactive Model',
-      timeline: '2–3 weeks',
-      audience: 'Let buyers or teams explore a building, product, or space.',
-      bullets: [
-        'We work directly from your existing drawings or files',
-        'Runs on laptops, VR headsets, or any web browser',
-        'Optional 3D-printed physical model for demos',
-      ],
-      subject: 'Pilot Scope: 3D Walkthrough or Model',
-    },
-  ] as PilotItem[],
   faq: [
     {
       question: 'Do you only build VR safety training?',
       answer:
-        'No. Safety (EHS) is one strong vertical. PrettyForge Interactive is a wide-range studio covering VR, AR, MR, IoT digital twins, custom AI, camera tracking, games, 3D websites, 3D printing/prototyping, archviz and white-label overflow production.',
+        'No. Safety (EHS) is one strong vertical. PrettyForge Interactive builds VR, AR, MR, archviz walkthroughs, IoT live dashboards, digital twins, games, custom AI, camera tracking, 3D websites, 3D-printed prototypes and white-label NDA overflow.',
     },
     {
-      question: 'Can data stay completely on-premise with zero cloud dependency?',
+      question: 'How do GST and invoicing work?',
       answer:
-        'Yes. Our local dashboard runs on your site network to capture training scores, missed steps, IoT sensor data and camera tracking analytics — keeping all operational data inside client premises with no cloud requirement.',
+        'Indian projects are billed with compliant invoices (applicable GST noted clearly in the formal quote). International clients are billed in USD/EUR/GBP with clean milestone documentation. Final tax treatment is confirmed on quotation.',
     },
     {
-      question: 'Which languages do you support for workforce localisation?',
+      question: 'What is a typical project timeline?',
       answer:
-        'Modules and dashboards support Tamil, English and Hindi out of the box, with additional regional languages added on request for prompts, signage and scoring feedback.',
+        'Performance audits take ~1 week. Archviz walkthroughs or browser 3D views typically take 2–3 weeks. Focused EHS VR drills, IoT dashboard slices or AI/camera prototypes typically take 2–4 weeks.',
     },
     {
-      question: 'Do you author BIM or Revit models from scratch?',
+      question: 'Which languages are supported?',
       answer:
-        'No. PrettyForge integrates, cleans and optimises client-provided CAD/BIM datasets into real-time walkthroughs, configurators, digital twins and browser 3D experiences.',
+        'Tamil, English and Hindi are supported out of the box, with additional regional languages added on request for voice prompts, signage, checklists and dashboard labels.',
     },
     {
-      question: 'How do pilots and quotes work?',
+      question: 'Where is our dashboard data stored?',
       answer:
-        'Every engagement starts with a focused, fixed-scope pilot tailored to your hardware, language tracks, sensors and timeline. Send a short brief to hello@prettyforgeinteractive.com for a custom quote — no retainer required.',
+        'With our local dashboard option, data stays strictly on your own office or factory network — no cloud dependency required. You can export clean Excel/CSV reports locally.',
+    },
+    {
+      question: 'Do we need a VR headset?',
+      answer:
+        'Standalone Meta Quest (2 / 3 / 3S) is ideal for VR training — no gaming PC or cables needed. Most walkthroughs, dashboards and 3D websites also run on standard laptops, tablets, phones or web browsers.',
+    },
+    {
+      question: 'How many revision rounds are included?',
+      answer:
+        'Standard quotes include two structured feedback rounds per milestone so reviews stay focused and timelines stay predictable. Extra changes are quoted transparently before work starts.',
+    },
+    {
+      question: 'Who owns the finished IP?',
+      answer:
+        'Your inputs (drawings, SOPs, photos) always remain yours. Custom deliverables transfer to you upon full payment per the signed agreement, while reusable studio helper tools remain licensed for use inside your build.',
     },
   ] as FaqItem[],
+  seoPages: [
+    { href: '/vr-safety-training', title: 'VR Safety Training' },
+    { href: '/archviz', title: 'Archviz & Walkthroughs' },
+    { href: '/iot-digital-twin', title: 'IoT & Digital Twins' },
+    { href: '/camera-ai', title: 'Camera Tracking & AI' },
+    { href: '/3d-websites', title: '3D Websites & WebXR' },
+    { href: '/white-label-overflow', title: 'White-Label Overflow' },
+  ],
 } as const;

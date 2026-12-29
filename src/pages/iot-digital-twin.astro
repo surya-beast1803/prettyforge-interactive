@@ -1,0 +1,21 @@
+---
+import ServicePage from '../components/ServicePage.astro';
+---
+<ServicePage
+  title="IoT Dashboards & Live Digital Twins — PrettyForge Interactive"
+  description="Connect factory sensors, machine telemetry and alerts to clean 3D digital twins and local on-prem dashboards with zero cloud dependency."
+  eyebrow="IoT & Live Digital Twins"
+  heading="See machines, sensors and alerts live in one 3D view."
+  lead="Pair your facility layout with real sensor feeds and visual alerts — hosted locally on your site network so data stays with you."
+  image="/assets/iot-twin-bright.webp"
+  imageAlt="Smart manufacturing floor with translucent sensor rings and live digital twin overlay"
+  imageWidth={1344}
+  imageHeight={756}
+  highlights={[
+    { title: 'Sensor Telemetry', desc: 'Display temperature, vibration, status or zone signals inside a clear 3D layout.' },
+    { title: 'Visual Alerts', desc: 'Spot threshold breaches and machine stops immediately without hunting through spreadsheets.' },
+    { title: 'Local / Offline Hosting', desc: 'Optional on-prem dashboard on your LAN with Excel/CSV export and zero cloud lock-in.' },
+  ]}
+  inputs={['Floor plan or CAD layout of one zone/line', 'Sample sensor data format (MQTT / REST / CSV)', 'Alert thresholds and operator views needed', 'Local network / hosting rules']}
+  ctaSubject="IoT & Digital Twin Pilot Scope"
+/>

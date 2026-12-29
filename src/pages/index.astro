@@ -35,62 +35,57 @@ const heroSlides = [
   },
 ];
 
-const balancedServices = [
+const bentoCards = [
   {
-    code: '01',
     title: 'VR, AR & MR',
-    desc: 'Hands-on training, guided demos and interactive experiences for headsets, tablets and phones.',
-    href: '#services',
     tag: 'Headsets & Mobile',
+    desc: 'Hands-on training, guided demos and interactive experiences for headsets, tablets and phones.',
     image: '/assets/svc-vr-ar-mr.webp',
     alt: 'Minimal white mixed-reality headset beside a floating translucent glass AR tablet',
+    href: '/vr-safety-training',
   },
   {
-    code: '02',
-    title: 'Safety Training (EHS)',
-    desc: 'Safe practice for fire, height, lockout, confined space and PPE — in Tamil, English & Hindi.',
-    href: '#ehs',
-    tag: 'One Strong Vertical',
-    image: '/assets/svc-safety-ehs.webp',
-    alt: 'Industrial safety helmet beside a white standalone VR headset in bright daylight',
-  },
-  {
-    code: '03',
     title: 'Spaces & Archviz',
-    desc: 'Walk through buildings, swap finishes live, and run sales galleries before construction starts.',
-    href: '#archviz',
     tag: 'Walkthroughs & Tours',
+    desc: 'Walk through buildings, swap finishes live, and run sales galleries before construction starts.',
     image: '/assets/svc-archviz.webp',
     alt: 'Bright sunlit minimalist white-and-glass villa living room',
+    href: '/archviz',
   },
   {
-    code: '04',
     title: 'IoT & Digital Twins',
-    desc: 'See live sensor readings, machine health and instant alerts inside a simple 3D view of your site.',
-    href: '#iot',
     tag: 'Live Data & Alerts',
+    desc: 'See live sensor readings, machine health and instant alerts inside a simple 3D view of your site.',
     image: '/assets/svc-iot-twin.webp',
     alt: 'Minimal white miniature factory layout with delicate blue sensor rings',
+    href: '/iot-digital-twin',
   },
   {
-    code: '05',
     title: 'Games, AI & Cameras',
-    desc: 'Custom games, interactive brand worlds, smart AI tools and camera tracking built for real use.',
-    href: '#labs',
     tag: 'Interactive & Smart',
+    desc: 'Custom games, interactive brand worlds, smart AI tools and camera tracking built for real use.',
     image: '/assets/svc-games-ai-camera.webp',
     alt: 'Matte white game controller beside a compact smart AI vision camera',
+    href: '/camera-ai',
   },
   {
-    code: '06',
+    title: 'Safety Training (EHS)',
+    tag: 'Custom to Your SOP',
+    desc: 'Practice LOTO, fire, height, confined space & PPE safely — in Tamil, English & Hindi.',
+    image: '/assets/svc-safety-ehs.webp',
+    alt: 'Industrial safety helmet beside a white standalone VR headset in bright daylight',
+    href: '/#ehs',
+  },
+  {
     title: '3D Web & 3D Printing',
-    desc: 'Product views anyone can open in a browser, plus real 3D-printed physical models for demos.',
-    href: '#labs',
     tag: 'Digital & Physical',
+    desc: 'Product views anyone can open in a browser, plus real 3D-printed physical models for demos.',
     image: '/assets/svc-3d-web-print.webp',
     alt: 'Silver laptop showing a 3D sphere next to a white 3D-printed architectural model',
+    href: '/3d-websites',
   },
 ];
+
 const softwareTools = [
   { name: 'Unity 6', icon: '◆' },
   { name: 'Unreal Engine 5.6', icon: '▲' },
@@ -114,7 +109,7 @@ const softwareTools = [
   <Header />
 
   <main id="main">
-    <!-- 1. FULL-BLEED LUMINOUS HERO -->
+    <!-- 1. THREE-PANEL AUTO-LOOPING HERO (Left-aligned to navbar logo) -->
     <section class="hero" aria-label="Featured showcase">
       {heroSlides.map((slide, i) => (
         <div class={`hero-bg${i === 0 ? ' is-active' : ''}`} data-hero-bg={slide.id}>
@@ -139,6 +134,10 @@ const softwareTools = [
               {slide.line2}
             </h1>
             <p class="hero-sub">{slide.sub}</p>
+            <div class="hero-cta-row">
+              <a class="btn btn-primary btn-sm" href={siteConfig.cta.href}>Book pilot scope call →</a>
+              <a class="btn btn-outline btn-sm" href="/#demo">See 2-min demo</a>
+            </div>
           </div>
         ))}
       </div>
@@ -158,96 +157,102 @@ const softwareTools = [
       </nav>
     </section>
 
-    <!-- 2. PICO-STYLE BENTO SHOWCASE (Hover Text Pop-up) -->
+    <!-- 2. P0: HONEST PROOF STRIP UNDER HERO -->
+    <section class="proof-strip-sec" aria-label="Honest production proof">
+      <div class="container proof-strip">
+        {siteConfig.proofStrip.map((item) => (
+          <div class="proof-pill">
+            <strong>{item.stat}</strong>
+            <span>{item.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. WHAT WE BUILD — PICO Hover-Reveal Bento Showcase -->
     <section class="section" id="services" aria-labelledby="services-heading">
       <div class="container">
-        <div class="section-head centered" data-reveal>
-          <p class="eyebrow">What We Build</p>
-          <h2 class="section-title" id="services-heading">One studio. Every kind of interactive work.</h2>
-          <p class="section-sub">Hover over any card to see how we help — from VR and live factories to games, smart cameras and 3D products.</p>
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">What We Build</p>
+            <h2 class="section-title" id="services-heading">One studio. Every interactive layer.</h2>
+            <p class="section-sub">Hover any tile to see how it helps — or open its dedicated page.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href={buildMailto('Send SOP or Drawing')}>Send SOP / drawing →</a>
         </div>
 
         <div class="bento-showcase" data-reveal>
-          <!-- Tall left card (spans 2 rows) -->
-          <a class="bento-tile bento-tall" href="#services">
-            <img src={balancedServices[0].image} alt={balancedServices[0].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile bento-tall" href={bentoCards[0].href}>
+            <img src={bentoCards[0].image} alt={bentoCards[0].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{balancedServices[0].tag}</span>
-              <h3>{balancedServices[0].title}</h3>
-              <p class="bento-reveal">{balancedServices[0].desc}</p>
+              <span class="bento-kicker">{bentoCards[0].tag}</span>
+              <h3>{bentoCards[0].title}</h3>
+              <p class="bento-reveal">{bentoCards[0].desc}</p>
             </div>
           </a>
 
-          <!-- Top-right wide card -->
-          <a class="bento-tile bento-wide" href={balancedServices[2].href}>
-            <img src={balancedServices[2].image} alt={balancedServices[2].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile bento-wide" href={bentoCards[1].href}>
+            <img src={bentoCards[1].image} alt={bentoCards[1].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{balancedServices[2].tag}</span>
-              <h3>{balancedServices[2].title}</h3>
-              <p class="bento-reveal">{balancedServices[2].desc}</p>
+              <span class="bento-kicker">{bentoCards[1].tag}</span>
+              <h3>{bentoCards[1].title}</h3>
+              <p class="bento-reveal">{bentoCards[1].desc}</p>
             </div>
           </a>
 
-          <!-- Bottom-right card 1 -->
-          <a class="bento-tile" href={balancedServices[3].href}>
-            <img src={balancedServices[3].image} alt={balancedServices[3].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bentoCards[2].href}>
+            <img src={bentoCards[2].image} alt={bentoCards[2].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{balancedServices[3].tag}</span>
-              <h3>{balancedServices[3].title}</h3>
-              <p class="bento-reveal">{balancedServices[3].desc}</p>
+              <span class="bento-kicker">{bentoCards[2].tag}</span>
+              <h3>{bentoCards[2].title}</h3>
+              <p class="bento-reveal">{bentoCards[2].desc}</p>
             </div>
           </a>
 
-          <!-- Bottom-right card 2 -->
-          <a class="bento-tile" href={balancedServices[4].href}>
-            <img src={balancedServices[4].image} alt={balancedServices[4].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bentoCards[3].href}>
+            <img src={bentoCards[3].image} alt={bentoCards[3].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{balancedServices[4].tag}</span>
-              <h3>{balancedServices[4].title}</h3>
-              <p class="bento-reveal">{balancedServices[4].desc}</p>
+              <span class="bento-kicker">{bentoCards[3].tag}</span>
+              <h3>{bentoCards[3].title}</h3>
+              <p class="bento-reveal">{bentoCards[3].desc}</p>
             </div>
           </a>
         </div>
 
-        <!-- Balanced 2-card bottom bento row -->
         <div class="bento-row-two" data-reveal>
-          <a class="bento-tile" href={balancedServices[1].href}>
-            <img src={balancedServices[1].image} alt={balancedServices[1].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bentoCards[4].href}>
+            <img src={bentoCards[4].image} alt={bentoCards[4].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{balancedServices[1].tag}</span>
-              <h3>{balancedServices[1].title}</h3>
-              <p class="bento-reveal">{balancedServices[1].desc}</p>
+              <span class="bento-kicker">{bentoCards[4].tag}</span>
+              <h3>{bentoCards[4].title}</h3>
+              <p class="bento-reveal">{bentoCards[4].desc}</p>
             </div>
           </a>
 
-          <a class="bento-tile" href={balancedServices[5].href}>
-            <img src={balancedServices[5].image} alt={balancedServices[5].alt} width="1000" height="562" loading="lazy" decoding="async" />
+          <a class="bento-tile" href={bentoCards[5].href}>
+            <img src={bentoCards[5].image} alt={bentoCards[5].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
-              <span class="bento-kicker">{balancedServices[5].tag}</span>
-              <h3>{balancedServices[5].title}</h3>
-              <p class="bento-reveal">{balancedServices[5].desc}</p>
+              <span class="bento-kicker">{bentoCards[5].tag}</span>
+              <h3>{bentoCards[5].title}</h3>
+              <p class="bento-reveal">{bentoCards[5].desc}</p>
             </div>
           </a>
-        </div>
-
-        <div class="bento-cta" data-reveal>
-          <a class="btn btn-outline" href="#contact">Start a project →</a>
         </div>
       </div>
     </section>
 
-    <!-- 2B. SOFTWARE & TOOLS MARQUEE (PICO "Supported Agents" style) -->
-    <section class="tools-section" id="tools" aria-labelledby="tools-heading">
+    <!-- 4. SOFTWARE & TOOLS MARQUEE -->
+    <section class="tools-section" aria-labelledby="tools-heading">
       <div class="container">
         <h2 class="tools-heading" id="tools-heading">Tools &amp; Software We Use</h2>
       </div>
-      <div class="marquee" aria-label="Software and tools list">
+      <div class="marquee" aria-label="Software and tools">
         <div class="marquee-track">
           {[...softwareTools, ...softwareTools].map((tool, i) => (
             <div class="tool-item" aria-hidden={i >= softwareTools.length ? 'true' : undefined}>
@@ -259,372 +264,373 @@ const softwareTools = [
       </div>
     </section>
 
-    <!-- 3. SPACES & ARCHVIZ (Equal spotlight) -->
-    <section class="section section-mist" id="archviz" aria-labelledby="archviz-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Spaces &amp; Archviz</p>
-            <h2 class="section-title" id="archviz-heading">Walk the space before you build.</h2>
-            <p class="section-sub">Let clients explore homes, offices or factories, change colors live, and tour in VR.</p>
-          </div>
-
-          <div class="seg-tabs" role="tablist" aria-label="Archviz modes">
-            {siteConfig.archviz.modes.map((mode, idx) => (
-              <button
-                type="button"
-                role="tab"
-                class={`seg-tab${idx === 0 ? ' is-active' : ''}`}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                data-mode-tab={mode.id}
-              >
-                {mode.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <figure class="full-frame" data-reveal>
-          <img
-            src="/assets/facility-digital-twin.webp"
-            alt="Client CAD layout turned into a real-time facility walkthrough"
-            width="901"
-            height="414"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption class="frame-caption">
-            {siteConfig.archviz.modes.map((mode, idx) => (
-              <span class={`mode-pane${idx === 0 ? ' is-active' : ''}`} data-mode-pane={mode.id}>
-                <strong>{mode.title}</strong> — {mode.note}
-              </span>
-            ))}
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 4. INDUSTRY, IOT & LIVE DIGITAL TWINS (Equal spotlight) -->
-    <section class="section" id="iot" aria-labelledby="iot-heading">
+    <!-- 5. P0: REAL-WORK DEMO BLOCK (quest-live-demo.webp UNIQUE) -->
+    <section class="section section-mist" id="demo" aria-labelledby="demo-heading">
       <div class="container">
         <div class="editorial-split" data-reveal>
           <div class="editorial-copy">
-            <p class="eyebrow">Industry · IoT · Live Views</p>
-            <h2 class="section-title" id="iot-heading">See your site<br />working live.</h2>
-            <p class="section-sub">Connect real sensors and machines to a simple 3D view so your team spots issues fast — right on your own network.</p>
-            <div class="editorial-actions">
-              <a class="btn btn-primary" href={buildMailto('IoT & Live View Brief')}>Ask about live views →</a>
-            </div>
-          </div>
-
-          <figure class="editorial-media">
-            <img
-              src="/assets/spatial-glass-bright.webp"
-              alt="Sunlit architectural atrium showing clean floating live telemetry panels"
-              width="1344"
-              height="756"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
-
-        <div class="three-col-grid">
-          <article class="card" data-reveal>
-            <span class="card-code">01</span>
-            <h3>Live Sensors</h3>
-            <p class="service-desc">Track temperature, movement, vibration or machine status in one easy screen.</p>
-          </article>
-          <article class="card" data-reveal>
-            <span class="card-code">02</span>
-            <h3>Instant Alerts</h3>
-            <p class="service-desc">Get clear visual warnings when something crosses a safe limit or stops.</p>
-          </article>
-          <article class="card" data-reveal>
-            <span class="card-code">03</span>
-            <h3>Simple 3D Map</h3>
-            <p class="service-desc">Find the exact room, floor or machine quickly without reading spreadsheets.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. GAMES, CUSTOM AI, CAMERA TRACKING, 3D WEB & 3D PRINTING (Equal spotlight) -->
-    <section class="section section-mist" id="labs" aria-labelledby="labs-heading">
-      <div class="container">
-        <div class="editorial-split reverse" data-reveal>
-          <figure class="editorial-media">
-            <img
-              src="/assets/ak-racing-ue5.webp"
-              alt="Real-time vehicle lighting and interactive 3D world in Unreal Engine 5"
-              width="1280"
-              height="633"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-
-          <div class="editorial-copy">
-            <p class="eyebrow">Creative &amp; Smart Tech</p>
-            <h2 class="section-title" id="labs-heading">Games, AI, 3D web<br />&amp; real models.</h2>
-            <p class="section-sub">We build fun, useful interactive products — from playable experiences and smart cameras to browser showcases and 3D-printed parts.</p>
-            <div class="editorial-actions">
-              <a class="btn btn-outline" href={buildMailto('Interactive / AI / 3D Web Brief')}>Talk to us →</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="two-col-grid">
-          <article class="card" data-reveal>
-            <span class="card-code">GAMES &amp; INTERACTIVE</span>
-            <h3>Playable Worlds &amp; Brand Demos</h3>
-            <p class="service-desc">Smooth, eye-catching games, simulations and interactive experiences for phones, PCs and headsets.</p>
-          </article>
-          <article class="card" data-reveal>
-            <span class="card-code">AI &amp; CAMERA TRACKING</span>
-            <h3>Smart Cameras &amp; Custom AI</h3>
-            <p class="service-desc">Cameras that recognize movement, objects or steps — and helpful AI tools built for your exact task.</p>
-          </article>
-          <article class="card" data-reveal>
-            <span class="card-code">3D WEBSITES</span>
-            <h3>Open Straight in a Browser</h3>
-            <p class="service-desc">Share one link so customers can spin, zoom and customize your product — no app download needed.</p>
-          </article>
-          <article class="card" data-reveal>
-            <span class="card-code">3D PRINTING &amp; PROTOTYPES</span>
-            <h3>Real Physical Models</h3>
-            <p class="service-desc">Turn digital designs into tangible scale models, enclosures and demo props you can hold in your hand.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. SAFETY / EHS (Balanced single vertical — NOT dominating the page!) -->
-    <section class="section" id="ehs" aria-labelledby="ehs-heading">
-      <div class="container">
-        <div class="editorial-split" data-reveal>
-          <div class="editorial-copy">
-            <p class="eyebrow">Safety Training · One Vertical</p>
-            <h2 class="section-title" id="ehs-heading">Safe practice<br />without real danger.</h2>
-            <p class="section-sub">Workers practice high-risk jobs in VR first — Lockout/Tagout, Fire, Working at Height, Confined Space &amp; PPE — in Tamil, English, Hindi or regional languages.</p>
-            <ul class="clean-chips">
-              <li>Lockout / Tagout</li>
-              <li>Fire &amp; Exit</li>
-              <li>Working at Height</li>
-              <li>Confined Space</li>
-              <li>PPE Check</li>
-              <li>Custom Site Drills</li>
+            <p class="eyebrow">Real-Work Demo Concept · 2 Minutes</p>
+            <h2 class="section-title" id="demo-heading">See how a focused LOTO &amp; hazard drill works.</h2>
+            <p class="section-sub">A short, standalone Meta Quest walkthrough tailored to your real equipment steps — with Tamil &amp; English prompts, sequence scoring and missed-step tracking.</p>
+            <ul class="clean-list">
+              <li><strong>Outcome:</strong> Operators practice isolation &amp; hazard checks without stopping machines.</li>
+              <li><strong>Proof:</strong> Step-order scoring flags skipped locks, tags or checks automatically.</li>
+              <li><strong>Detail:</strong> Runs untethered on Quest; exports clean trainee reports to your local PC.</li>
             </ul>
             <div class="editorial-actions">
-              <a class="btn btn-primary" href={buildMailto('Safety Training VR Brief')}>Request a safety demo →</a>
+              <a class="btn btn-primary" href={buildMailto('Send SOP — Get Pilot Scope')}>Send your SOP, get pilot scope →</a>
+              <a class="btn btn-outline" href="/#dashboard">Preview sample dashboard</a>
             </div>
           </div>
 
-          <figure class="editorial-media">
-            <img
-              src="/assets/ehs-spatial-bright.webp"
-              alt="Engineer practicing safety steps with a standalone white VR headset"
-              width="1344"
-              height="756"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. LOCAL DASHBOARD + LANGUAGES -->
-    <section class="section section-mist" id="dashboard" aria-labelledby="dashboard-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Simple Local Dashboard &amp; Languages</p>
-            <h2 class="section-title" id="dashboard-heading">Your data stays with you.</h2>
-            <p class="section-sub">Runs right on your own office or factory computer — no internet or cloud required. See training scores, missed steps, sensors and camera alerts in your team's language.</p>
-          </div>
-
-          <div class="seg-tabs" role="group" aria-label="Dashboard language preview">
-            <button type="button" class="seg-tab is-active" data-set-lang="en">EN</button>
-            <button type="button" class="seg-tab" data-set-lang="ta">தமிழ்</button>
-            <button type="button" class="seg-tab" data-set-lang="hi">हिंदी</button>
-          </div>
-        </div>
-
-        <div class="dash-split" data-reveal>
           <figure class="editorial-media">
             <img
               src="/assets/quest-live-demo.webp"
-              alt="Live standalone VR demo review session"
+              alt="Stakeholders reviewing a live standalone Meta Quest training demonstration"
               width="901"
               height="593"
               loading="lazy"
               decoding="async"
             />
           </figure>
-
-          <aside class="dash-panel" aria-label="Sample local dashboard preview">
-            <div class="dash-panel-head">
-              <span class="dash-tag" data-en="LOCAL · NO CLOUD NEEDED" data-ta="உள்ளூர் சேவையகம்" data-hi="लोकल · नो क्लाउड">
-                LOCAL · NO CLOUD NEEDED
-              </span>
-              <span class="dash-live">● Your Site</span>
-            </div>
-
-            <div class="dash-kpis">
-              <div class="kpi">
-                <span data-en="Score" data-ta="மதிப்பெண்" data-hi="स्कोर">Score</span>
-                <strong>92%</strong>
-              </div>
-              <div class="kpi">
-                <span data-en="Missed" data-ta="தவறியது" data-hi="छूटे चरण">Missed</span>
-                <strong>0</strong>
-              </div>
-              <div class="kpi">
-                <span data-en="Sensors" data-ta="சென்சார்" data-hi="सेंसर">Sensors</span>
-                <strong>24</strong>
-              </div>
-            </div>
-
-            <ul class="dash-rows">
-              <li>
-                <span data-en="Training Session · Batch A" data-ta="பயிற்சி · தொகுதி A" data-hi="प्रशिक्षण · बैच A">Training Session · Batch A</span>
-                <span class="pill ok" data-en="Passed" data-ta="தேர்ச்சி" data-hi="उत्तीर्ण">Passed</span>
-              </li>
-              <li>
-                <span data-en="Machine Sensor Check" data-ta="இயந்திர சென்சார்" data-hi="मशीन सेंसर जांच">Machine Sensor Check</span>
-                <span class="pill info" data-en="Normal" data-ta="சாதாரணம்" data-hi="सामान्य">Normal</span>
-              </li>
-              <li>
-                <span data-en="Camera Zone 02" data-ta="கேமரா பகுதி 02" data-hi="कैमरा ज़ोन 02">Camera Zone 02</span>
-                <span class="pill ok" data-en="Clear" data-ta="பாதுகாப்பு" data-hi="सुरक्षित">Clear</span>
-              </li>
-            </ul>
-
-            <div class="lang-strip">
-              {siteConfig.languages.map((l) => (
-                <span class="lang-chip"><strong>{l.code}</strong> {l.label}</span>
-              ))}
-            </div>
-          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 8. PROOF & SELECTED WORK -->
-    <section class="section" id="proof" aria-labelledby="proof-heading">
+    <!-- 6. P0: LOCAL DASHBOARD MOCK UI (HTML/CSS — NO fake screenshot claim, NO image reuse) -->
+    <section class="section" id="dashboard" aria-labelledby="dashboard-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">Selected Work</p>
-            <h2 class="section-title" id="proof-heading">Real projects we've built.</h2>
-            <p class="section-sub">Across 3D worlds, simulations, VR spaces and training.</p>
+            <p class="eyebrow">Sample Dashboard View · On-Prem / Offline Option</p>
+            <h2 class="section-title" id="dashboard-heading">Your operational data stays on your site.</h2>
+            <p class="section-sub">Clean local dashboard running inside your office or factory LAN — zero cloud dependency required.</p>
           </div>
-          <a class="section-link" href={siteConfig.showreel.url} target="_blank" rel="noopener noreferrer">
-            Watch showreel ↗
-          </a>
+          <div class="seg-tabs" role="group" aria-label="Sample dashboard language toggle">
+            <button type="button" class="seg-tab is-active" data-set-lang="en">EN</button>
+            <button type="button" class="seg-tab" data-set-lang="ta">தமிழ்</button>
+            <button type="button" class="seg-tab" data-set-lang="hi">हिंदी</button>
+          </div>
         </div>
 
-        <div class="work-grid">
-          {siteConfig.proof.map((item) => (
-            <article class="work-card" data-reveal>
-              <a
-                class="work-media"
-                href={item.url}
-                target={item.youtubeId ? '_blank' : undefined}
-                rel={item.youtubeId ? 'noopener noreferrer' : undefined}
-              >
-                <img src={item.image} alt={item.alt} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
-              </a>
-              <div class="work-body">
-                <span class="card-code">{item.sector}</span>
-                <h3>{item.title}</h3>
-                <p class="service-desc">{item.outcome}</p>
-                <div class="work-foot">
-                  <ul class="mini-tags">
-                    {item.tags.map((t) => <li>{t}</li>)}
-                  </ul>
-                  <a
-                    class="section-link"
-                    href={item.url}
-                    target={item.youtubeId ? '_blank' : undefined}
-                    rel={item.youtubeId ? 'noopener noreferrer' : undefined}
-                  >
-                    {item.linkLabel}
-                  </a>
-                </div>
+        <div class="mock-dash" data-reveal aria-label="Sample dashboard view built in HTML and CSS">
+          <div class="mock-topbar">
+            <div class="mock-title-row">
+              <span class="mock-label" data-en="SAMPLE DASHBOARD VIEW" data-ta="மாதிரி டாஷ்போர்டு காட்சி" data-hi="नमूना डैशबोर्ड दृश्य">
+                SAMPLE DASHBOARD VIEW
+              </span>
+              <span class="mock-offline">● Offline / Local LAN</span>
+            </div>
+            <button type="button" class="mock-export" data-export-toast>
+              ↓ Excel / CSV Export
+            </button>
+          </div>
+
+          <div class="mock-kpis">
+            <div class="mock-kpi">
+              <span data-en="Trainee Score" data-ta="பயிற்சி மதிப்பெண்" data-hi="प्रशिक्षण स्कोर">Trainee Score</span>
+              <strong>92%</strong>
+              <small data-en="Avg across batch" data-ta="தொகுதி சராசரி" data-hi="बैच औसत">Avg across batch</small>
+            </div>
+            <div class="mock-kpi">
+              <span data-en="Missed Steps" data-ta="தவறிய படிகள்" data-hi="छूटे चरण">Missed Steps</span>
+              <strong class="amber">2</strong>
+              <small data-en="Flagged for retry" data-ta="மறுபயிற்சிக்கு" data-hi="पुनः अभ्यास हेतु">Flagged for retry</small>
+            </div>
+            <div class="mock-kpi">
+              <span data-en="IoT Sensor Alert" data-ta="சென்சார் எச்சரிக்கை" data-hi="सेंसर अलर्ट">IoT Sensor Alert</span>
+              <strong class="ok">1 Warn</strong>
+              <small data-en="Line 02 · Temp check" data-ta="பிரிவு 02 · வெப்பம்" data-hi="लाइन 02 · तापमान">Line 02 · Temp check</small>
+            </div>
+            <div class="mock-kpi">
+              <span data-en="Camera Event" data-ta="கேமரா நிகழ்வு" data-hi="कैमरा घटना">Camera Event</span>
+              <strong>Zone 04</strong>
+              <small data-en="PPE check logged" data-ta="PPE பதிவு" data-hi="PPE जांच दर्ज">PPE check logged</small>
+            </div>
+          </div>
+
+          <div class="mock-table-wrap">
+            <table class="mock-table">
+              <thead>
+                <tr>
+                  <th data-en="Session / Source" data-ta="பயிற்சி / மூலம்" data-hi="सत्र / स्रोत">Session / Source</th>
+                  <th data-en="Detail" data-ta="விவரம்" data-hi="विवरण">Detail</th>
+                  <th data-en="Status" data-ta="நிலை" data-hi="स्थिति">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-en="LOTO Drill · Batch A" data-ta="LOTO பயிற்சி · தொகுதி A" data-hi="LOTO अभ्यास · बैच A">LOTO Drill · Batch A</td>
+                  <td data-en="Isolation sequence completed (0 skipped)" data-ta="அனைத்து படிகளும் நிறைவு" data-hi="सभी चरण पूर्ण">Isolation sequence completed (0 skipped)</td>
+                  <td><span class="pill ok" data-en="Passed" data-ta="தேர்ச்சி" data-hi="उत्तीर्ण">Passed</span></td>
+                </tr>
+                <tr>
+                  <td data-en="Work at Height · Trainee 14" data-ta="உயரப் பாதுகாப்பு · 14" data-hi="ऊंचाई पर कार्य · 14">Work at Height · Trainee 14</td>
+                  <td data-en="Missed anchor inspection cue" data-ta="நங்கூர சோதனை தவறியது" data-hi="एंकर जांच छूटी">Missed anchor inspection cue</td>
+                  <td><span class="pill warn" data-en="Retry" data-ta="மறுபயிற்சி" data-hi="पुनः प्रयास">Retry</span></td>
+                </tr>
+                <tr>
+                  <td data-en="IoT Sensor · Line 02" data-ta="IoT சென்சார் · பிரிவு 02" data-hi="IoT सेंसर · लाइन 02">IoT Sensor · Line 02</td>
+                  <td data-en="Motor bearing temp above threshold" data-ta="வெப்பநிலை வரம்பை மீறியது" data-hi="तापमान सीमा से अधिक">Motor bearing temp above threshold</td>
+                  <td><span class="pill info" data-en="Alert" data-ta="எச்சரிக்கை" data-hi="अलर्ट">Alert</span></td>
+                </tr>
+                <tr>
+                  <td data-en="Camera Tracking · Gate 01" data-ta="கேமரா · நுழைவாயில் 01" data-hi="कैमरा · गेट 01">Camera Tracking · Gate 01</td>
+                  <td data-en="Helmet &amp; vest check logged locally" data-ta="பாதுகாப்பு உபகரண பதிவு" data-hi="सुरक्षा जांच दर्ज">Helmet &amp; vest check logged locally</td>
+                  <td><span class="pill ok" data-en="Logged" data-ta="பதிவானது" data-hi="दर्ज">Logged</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mock-foot">
+            <span>Illustrative HTML/CSS sample view — not a live customer dataset.</span>
+            <a class="section-link" href={buildMailto('Local Dashboard Demo Enquiry')}>Ask about local dashboard →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. P0: SAFETY MODULE LIBRARY + LEARNING JOURNEY (ehs-spatial-bright.webp UNIQUE) -->
+    <section class="section section-mist" id="ehs" aria-labelledby="ehs-heading">
+      <div class="container">
+        <div class="editorial-split" data-reveal>
+          <div class="editorial-copy">
+            <p class="eyebrow">Safety Module Library · Custom-Built to Client SOP</p>
+            <h2 class="section-title" id="ehs-heading">One strong vertical — built to your real site rules.</h2>
+            <p class="section-sub">Not a pre-built off-the-shelf library. Every module below is custom-built around your drawings, equipment and SOPs in Tamil, English, Hindi or regional languages.</p>
+            <div class="editorial-actions">
+              <a class="btn btn-primary" href={buildMailto('EHS Safety VR — Send SOP')}>Send SOP for quote →</a>
+              <a class="btn btn-outline" href="/vr-safety-training">Full safety page</a>
+            </div>
+          </div>
+
+          <figure class="editorial-media">
+            <img
+              src="/assets/ehs-spatial-bright.webp"
+              alt="Engineer wearing a standalone white VR headset inside a bright engineering lab"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+
+        <!-- Learning Journey Strip -->
+        <ol class="journey-strip" data-reveal aria-label="Training journey">
+          {siteConfig.safetyJourney.map((j) => (
+            <li class="journey-step">
+              <span class="j-num">{j.step}</span>
+              <strong>{j.label}</strong>
+              <small>{j.note}</small>
+            </li>
+          ))}
+        </ol>
+
+        <!-- 8 Custom Safety Modules -->
+        <div class="four-col-grid" data-reveal>
+          {siteConfig.safetyModules.map((m) => (
+            <article class="card compact-card">
+              <span class="card-code">{m.code}</span>
+              <h3>{m.name}</h3>
+              <p>{m.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. P0: IOT & LIVE VIEWS (spatial-glass-bright.webp UNIQUE) -->
+    <section class="section" id="iot" aria-labelledby="iot-heading">
+      <div class="container">
+        <div class="editorial-split reverse" data-reveal>
+          <figure class="editorial-media">
+            <img
+              src="/assets/spatial-glass-bright.webp"
+              alt="Bright architectural atrium showing translucent live telemetry panels"
+              width="1344"
+              height="756"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+
+          <div class="editorial-copy">
+            <p class="eyebrow">Industry · IoT · Digital Twins</p>
+            <h2 class="section-title" id="iot-heading">Sensors, alerts &amp; live 3D views.</h2>
+            <p class="section-sub">Pair real floor machines with a clean 3D map so supervisors spot temperature spikes, stops or zone alerts immediately — on your local network.</p>
+            <div class="editorial-actions">
+              <a class="btn btn-primary" href={buildMailto('IoT & Digital Twin Enquiry')}>Book pilot scope call →</a>
+              <a class="btn btn-outline" href="/iot-digital-twin">Explore IoT &amp; Twins</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. P0: CASE DEPTH CARDS (ALL 6 UNIQUE IMAGES — expandable tech detail) -->
+    <section class="section section-mist" id="cases" aria-labelledby="cases-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Anonymised Production Experience</p>
+            <h2 class="section-title" id="cases-heading">Real builds, clear outcomes.</h2>
+            <p class="section-sub">Problem, what we built, outcome — tap <em>Tech detail</em> on any card to expand.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href={buildMailto('Request Similar Build')}>Request similar build →</a>
+        </div>
+
+        <div class="case-grid" data-reveal>
+          {siteConfig.cases.map((c) => (
+            <article class="case-card">
+              <div class="case-media">
+                <img src={c.image} alt={c.alt} width={c.imageWidth} height={c.imageHeight} loading="lazy" decoding="async" />
+              </div>
+              <div class="case-body">
+                <span class="card-code">{c.category}</span>
+                <h3>{c.title}</h3>
+                <dl class="case-dl">
+                  <div><dt>Problem</dt><dd>{c.problem}</dd></div>
+                  <div><dt>What we built</dt><dd>{c.built}</dd></div>
+                  <div><dt>Outcome</dt><dd>{c.outcome}</dd></div>
+                </dl>
+                <details class="tech-expand">
+                  <summary>Tech detail <span>+</span></summary>
+                  <p>{c.techDetail}</p>
+                </details>
               </div>
             </article>
           ))}
         </div>
 
+        <!-- Clean Showreel Slot (showreel-poster.webp UNIQUE) -->
         <div class="reel-wrap" data-reveal>
           <ShowreelFacade />
         </div>
       </div>
     </section>
 
-    <!-- 9. PROCESS -->
-    <section class="section section-mist" id="process" aria-labelledby="process-heading">
+    <!-- 10. P0: DELIVERY FORMATS & CLIENT INPUTS -->
+    <section class="section" id="delivery" aria-labelledby="delivery-heading">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <p class="eyebrow">How It Works</p>
-            <h2 class="section-title" id="process-heading">Simple steps from idea to launch.</h2>
+            <p class="eyebrow">How You Receive &amp; What We Need</p>
+            <h2 class="section-title" id="delivery-heading">Delivery formats &amp; client inputs.</h2>
           </div>
+          <a class="section-link" href={buildMailto('Share SOP or Drawings')}>Send SOP / drawing →</a>
         </div>
 
-        <ol class="process-grid">
-          {siteConfig.process.map((step) => (
-            <li class="process-card" data-reveal>
-              <span class="card-code">{step.num}</span>
-              <h3>{step.title}</h3>
-              <p>{step.detail}</p>
-            </li>
-          ))}
-        </ol>
+        <div class="two-panel-split" data-reveal>
+          <div class="info-box">
+            <h3>Delivery Formats</h3>
+            <ul class="clean-grid-list">
+              {siteConfig.deliveryFormats.map((d) => (
+                <li><strong>{d.title}</strong><span>{d.desc}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div class="info-box soft">
+            <h3>Inputs Needed From You</h3>
+            <ul class="clean-grid-list">
+              {siteConfig.clientInputs.map((i) => (
+                <li><strong>{i.title}</strong><span>{i.desc}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 10. PILOTS (Plain English, custom quote) -->
-    <section class="section" id="pilots" aria-labelledby="pilots-heading">
+    <!-- 11. P0: TRUST, NDA & DATA PRIVACY -->
+    <section class="section section-mist" id="trust" aria-labelledby="trust-heading">
       <div class="container">
-        <div class="section-head centered" data-reveal>
-          <p class="eyebrow">Ways To Start</p>
-          <h2 class="section-title" id="pilots-heading">Start small. See results fast.</h2>
-          <p class="section-sub">Pick the best starting point for your team. Custom quotes — no long contracts.</p>
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Trust &amp; Confidentiality</p>
+            <h2 class="section-title" id="trust-heading">Built for real industrial privacy.</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href={buildMailto('Request Mutual NDA')}>Request mutual NDA →</a>
         </div>
 
-        <div class="three-col-grid">
-          {siteConfig.pilots.map((pilot) => (
-            <article class={`card pilot-card${pilot.featured ? ' is-featured' : ''}`} data-reveal>
-              <div>
-                <span class="card-code">{pilot.index}</span>
-                <h3>{pilot.title}</h3>
-                <p class="pilot-time">{pilot.timeline}</p>
-                <p class="pilot-aud">{pilot.audience}</p>
-                <ul class="pilot-list">
-                  {pilot.bullets.map((b) => <li>{b}</li>)}
-                </ul>
-              </div>
-              <a
-                class={pilot.featured ? 'btn btn-primary' : 'btn btn-outline'}
-                href={buildMailto(pilot.subject)}
-              >
-                Request custom quote →
-              </a>
+        <div class="five-col-grid" data-reveal>
+          {siteConfig.trustPoints.map((t) => (
+            <article class="card compact-card">
+              <h3>{t.title}</h3>
+              <p>{t.desc}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- 11. FAQ -->
-    <section class="section section-mist" id="faq" aria-labelledby="faq-heading">
+    <!-- 12. P1: SECTORS WE SERVE -->
+    <section class="section" id="sectors" aria-labelledby="sectors-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Sectors</p>
+            <h2 class="section-title" id="sectors-heading">Who we build for.</h2>
+          </div>
+        </div>
+        <div class="five-col-grid" data-reveal>
+          {siteConfig.sectors.map((s) => (
+            <article class="card compact-card soft-card">
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. P0: PRICING FACTORS & PILOT RANGES -->
+    <section class="section section-mist" id="pilots" aria-labelledby="pilots-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Pilot Ranges &amp; Pricing Factors</p>
+            <h2 class="section-title" id="pilots-heading">Start with one focused pilot.</h2>
+            <p class="section-sub">No unpaid pilots. Final fixed quote confirmed after a short call and review of your drawings or SOP.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href={siteConfig.cta.href}>Book pilot scope call →</a>
+        </div>
+
+        <div class="four-col-grid" data-reveal>
+          {siteConfig.pilots.map((p) => (
+            <article class={`card pilot-card${p.featured ? ' is-featured' : ''}`}>
+              <div>
+                <span class="card-code">{p.index}</span>
+                <h3>{p.title}</h3>
+                <div class="pilot-range">{p.range}</div>
+                <p class="pilot-sub">{p.sub}</p>
+                <p class="pilot-desc">{p.desc}</p>
+              </div>
+              <a class={p.featured ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'} href={buildMailto(p.subject)}>
+                Enquire →
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="factors-bar" data-reveal>
+          <span class="factors-label">What shapes the final quote:</span>
+          <ul>
+            {siteConfig.pricingFactors.map((f) => <li>{f}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-grid" data-reveal>
         <div>
           <p class="eyebrow">FAQ</p>
-          <h2 class="section-title" id="faq-heading">Quick answers.</h2>
+          <h2 class="section-title" id="faq-heading">Straight answers.</h2>
+          <p class="section-sub">GST, timelines, languages, offline data, headsets, revisions &amp; IP.</p>
+          <a class="section-link" href={siteConfig.cta.href} style="margin-top:1rem">{siteConfig.email} →</a>
         </div>
 
         <div class="faq-list">
@@ -641,16 +647,16 @@ const softwareTools = [
       </div>
     </section>
 
-    <!-- 12. CONTACT -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
+    <!-- 15. FINAL CONTACT CTA -->
+    <section class="section section-mist" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-box" data-reveal>
         <div>
-          <p class="eyebrow">Contact</p>
-          <h2 class="section-title" id="contact-heading">Tell us what you want to build.</h2>
-          <p class="section-sub">Share your idea or problem in a few lines. We reply with a simple plan and quote.</p>
-          <a class="btn btn-primary" href={siteConfig.cta.href} style="margin-top:1.5rem">
-            {siteConfig.email} →
-          </a>
+          <p class="eyebrow">Start Here</p>
+          <h2 class="section-title" id="contact-heading">Send your SOP, drawing or idea.</h2>
+          <p class="section-sub">We reply with a clear pilot scope, timeline and fixed quote.</p>
+          <div class="editorial-actions">
+            <a class="btn btn-primary" href={siteConfig.cta.href}>{siteConfig.email} →</a>
+          </div>
         </div>
 
         <div class="brief-card">
@@ -669,7 +675,7 @@ const softwareTools = [
 
 <style>
   .eyebrow {
-    margin: 0 0 0.6rem;
+    margin: 0 0 0.55rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 600;
@@ -678,10 +684,10 @@ const softwareTools = [
     color: var(--accent);
   }
 
-  /* ================= HERO ================= */
+  /* ================= HERO (Left-aligned + Auto-loop) ================= */
   .hero {
     position: relative;
-    min-height: min(92vh, 860px);
+    min-height: min(90vh, 820px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -716,8 +722,8 @@ const softwareTools = [
   }
 
   .hero-title {
-    margin: 0 0 1rem;
-    font-size: clamp(2.2rem, 5.4vw, 4.45rem);
+    margin: 0 0 0.9rem;
+    font-size: clamp(2.15rem, 5.2vw, 4.35rem);
     font-weight: 800;
     letter-spacing: -0.04em;
     line-height: 1.05;
@@ -726,25 +732,27 @@ const softwareTools = [
   }
 
   .hero-sub {
-    margin: 0;
-    font-size: clamp(1rem, 1.45vw, 1.2rem);
-    line-height: 1.52;
+    margin: 0 0 1.4rem;
+    font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+    line-height: 1.5;
     color: #2f3848;
-    max-width: 52ch;
+    max-width: 50ch;
   }
+
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
 
   .hero-tabs { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding-block: 1.25rem; }
   .hero-tabs-inner { display: flex; justify-content: center; gap: clamp(1.25rem, 6vw, 6rem); flex-wrap: wrap; }
   .hero-tab {
     border: 0;
     background: transparent;
-    padding: 0.35rem 0.25rem;
+    padding: 0.45rem 0.25rem;
+    min-height: 44px;
     font-size: 0.88rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.74);
+    color: rgba(255, 255, 255, 0.78);
     cursor: pointer;
     position: relative;
-    transition: color 200ms var(--ease);
   }
   .hero-tab:hover, .hero-tab.is-active { color: #ffffff; font-weight: 700; }
   .hero-tab.is-active::after {
@@ -752,51 +760,43 @@ const softwareTools = [
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -4px;
+    bottom: 2px;
     height: 2px;
     background: #ffffff;
     border-radius: 2px;
     transform-origin: left center;
     animation: tabProgress 5.5s linear forwards;
   }
+  .hero.is-paused .hero-tab.is-active::after { animation-play-state: paused; }
+  @keyframes tabProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-  .hero.is-paused .hero-tab.is-active::after {
-    animation-play-state: paused;
+  /* ================= PROOF STRIP ================= */
+  .proof-strip-sec { background: var(--surface); border-bottom: 1px solid var(--border); padding-block: 1.25rem; }
+  .proof-strip {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
   }
-
-  @keyframes tabProgress {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+  .proof-pill {
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius);
+    background: #ffffff;
+    border: 1px solid var(--border);
   }
+  .proof-pill strong { display: block; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+  .proof-pill span { display: block; font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.1rem; }
 
-  /* ================= PICO-STYLE BENTO SHOWCASE (Hover Text Pop-up) ================= */
+  /* ================= BENTO SHOWCASE ================= */
   .bento-showcase {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 265px 250px;
-    gap: 1.1rem;
+    grid-template-rows: 260px 245px;
+    gap: 1.05rem;
   }
-
-  .bento-tall {
-    grid-row: 1 / span 2;
-    grid-column: 1 / 2;
-  }
-
-  .bento-wide {
-    grid-column: 2 / span 2;
-    grid-row: 1 / 2;
-  }
-
-  .bento-row-two {
-    margin-top: 1.1rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-  }
-
-  .bento-row-two .bento-tile {
-    height: 270px;
-  }
+  .bento-tall { grid-row: 1 / span 2; grid-column: 1 / 2; }
+  .bento-wide { grid-column: 2 / span 2; grid-row: 1 / 2; }
+  .bento-row-two { margin-top: 1.05rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem; }
+  .bento-row-two .bento-tile { height: 260px; }
 
   .bento-tile {
     position: relative;
@@ -807,649 +807,267 @@ const softwareTools = [
     box-shadow: 0 18px 46px rgba(15, 23, 42, 0.08);
     isolation: isolate;
   }
-
-  .bento-tile img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 650ms var(--ease);
-  }
-
-  .bento-tile:hover img,
-  .bento-tile:focus-visible img {
-    transform: scale(1.05);
-  }
-
+  .bento-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
+  .bento-tile:hover img, .bento-tile:focus-visible img { transform: scale(1.05); }
   .bento-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(10, 14, 22, 0.02) 32%,
-      rgba(10, 14, 22, 0.42) 72%,
-      rgba(10, 14, 22, 0.78) 100%
-    );
-    transition: background-color 320ms var(--ease), opacity 320ms var(--ease);
+    background: linear-gradient(180deg, rgba(10, 14, 22, 0.02) 32%, rgba(10, 14, 22, 0.45) 72%, rgba(10, 14, 22, 0.8) 100%);
+    transition: background-color 300ms var(--ease);
   }
-
-  .bento-tile:hover .bento-scrim,
-  .bento-tile:focus-visible .bento-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(10, 14, 22, 0.14) 0%,
-      rgba(10, 14, 22, 0.56) 52%,
-      rgba(10, 14, 22, 0.88) 100%
-    );
+  .bento-tile:hover .bento-scrim, .bento-tile:focus-visible .bento-scrim {
+    background: linear-gradient(180deg, rgba(10, 14, 22, 0.14) 0%, rgba(10, 14, 22, 0.56) 52%, rgba(10, 14, 22, 0.88) 100%);
   }
-
-  .bento-content {
-    position: absolute;
-    left: 1.5rem;
-    right: 1.5rem;
-    bottom: 1.4rem;
-    z-index: 2;
-    color: #ffffff;
-    transform: translateY(0);
-    transition: transform 340ms var(--ease);
-  }
-
-  .bento-kicker {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.78);
-    margin-bottom: 0.35rem;
-  }
-
-  .bento-content h3 {
-    margin: 0;
-    font-size: clamp(1.25rem, 1.9vw, 1.62rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    color: #ffffff;
-  }
-
+  .bento-content { position: absolute; left: 1.4rem; right: 1.4rem; bottom: 1.3rem; z-index: 2; color: #ffffff; }
+  .bento-kicker { display: block; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); margin-bottom: 0.3rem; }
+  .bento-content h3 { margin: 0; font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 700; line-height: 1.15; }
   .bento-reveal {
     margin: 0;
     max-height: 0;
     opacity: 0;
     overflow: hidden;
     transform: translateY(10px);
-    font-size: 0.92rem;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.9);
-    transition:
-      max-height 380ms var(--ease),
-      opacity 320ms var(--ease),
-      transform 340ms var(--ease),
-      margin-top 340ms var(--ease);
+    font-size: 0.9rem;
+    line-height: 1.48;
+    color: rgba(255, 255, 255, 0.92);
+    transition: max-height 360ms var(--ease), opacity 300ms var(--ease), transform 320ms var(--ease), margin-top 320ms var(--ease);
   }
+  .bento-tile:hover .bento-reveal, .bento-tile:focus-visible .bento-reveal { max-height: 140px; opacity: 1; transform: translateY(0); margin-top: 0.5rem; }
 
-  .bento-tile:hover .bento-reveal,
-  .bento-tile:focus-visible .bento-reveal {
-    max-height: 140px;
-    opacity: 1;
-    transform: translateY(0);
-    margin-top: 0.55rem;
-  }
+  /* ================= TOOLS MARQUEE ================= */
+  .tools-section { padding-block: 2.75rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: #ffffff; overflow: hidden; }
+  .tools-heading { margin: 0 0 1.75rem; text-align: center; font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-weight: 700; color: var(--ink); }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee-track { display: flex; align-items: center; gap: 3rem; width: max-content; animation: marqueeScroll 32s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .tool-item { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; color: var(--ink-secondary); }
+  .tool-icon { color: var(--accent); font-weight: 700; }
+  .tool-name { font-size: 0.92rem; font-weight: 600; }
 
-  @media (hover: none) {
-    .bento-reveal {
-      max-height: 120px;
-      opacity: 0.92;
-      transform: none;
-      margin-top: 0.45rem;
-    }
-  }
+  /* ================= EDITORIAL SPLITS & LISTS ================= */
+  .editorial-split { display: grid; grid-template-columns: 0.92fr 1.12fr; gap: clamp(1.75rem, 4.5vw, 3.5rem); align-items: center; }
+  .editorial-split.reverse { grid-template-columns: 1.12fr 0.92fr; }
+  .editorial-media { margin: 0; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-2); box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08); }
+  .editorial-media img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .editorial-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.4rem; }
 
-  .bento-cta {
-    margin-top: 2rem;
-    display: flex;
-    justify-content: center;
-  }
+  .clean-list { margin: 1.15rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; font-size: 0.92rem; color: var(--ink-secondary); }
+  .clean-list strong { color: var(--ink); }
 
-  /* ================= INFINITE SOFTWARE / TOOLS MARQUEE ================= */
-  .tools-section {
-    padding-block: clamp(3rem, 5vw, 4.25rem);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: var(--surface);
-    overflow: hidden;
-  }
+  /* ================= SAMPLE LOCAL DASHBOARD MOCK UI ================= */
+  .seg-tabs { display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--surface); border: 1px solid var(--border); }
+  .seg-tab { border: 0; background: transparent; padding: 0.45rem 0.95rem; min-height: 44px; border-radius: var(--radius-pill); font-size: 0.84rem; font-weight: 600; color: var(--ink-secondary); cursor: pointer; }
+  .seg-tab.is-active { background: var(--ink); color: #ffffff; }
 
-  .tools-heading {
-    margin: 0 0 2rem;
-    text-align: center;
-    font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .marquee {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  }
-
-  .marquee-track {
-    display: flex;
-    align-items: center;
-    gap: 3.25rem;
-    width: max-content;
-    animation: marqueeScroll 34s linear infinite;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
-
-  @keyframes marqueeScroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-
-  .tool-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    white-space: nowrap;
-    color: var(--ink-secondary);
-    opacity: 0.78;
-    transition: opacity 180ms var(--ease), color 180ms var(--ease);
-  }
-
-  .tool-item:hover {
-    opacity: 1;
-    color: var(--ink);
-  }
-
-  .tool-icon {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .tool-name {
-    font-size: 0.96rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  /* ================= GRIDS & CARDS ================= */
-  .module-grid,
-  .three-col-grid {
-    margin-top: 2.25rem;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1rem;
-  }
-
-  .balanced-grid { margin-top: 0; }
-
-  .two-col-grid {
-    margin-top: 2.25rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.1rem;
-  }
-
-  .card {
-    padding: 1.65rem;
-    border-radius: var(--radius-lg);
+  .mock-dash {
+    border-radius: var(--radius-xl);
     background: #ffffff;
-    border: 1px solid var(--border);
-    transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
-  }
-
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
-    border-color: var(--border-strong);
-  }
-
-  .service-card {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.08);
     overflow: hidden;
   }
-
-  .service-media {
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .service-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 550ms var(--ease);
-  }
-
-  .service-card:hover .service-media img {
-    transform: scale(1.04);
-  }
-
-  .service-body {
-    padding: 1.35rem 1.45rem 1.5rem;
-  }
-
-  .service-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.65rem; }
-  .service-tag {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    color: var(--ink-muted);
-    background: var(--surface);
-    padding: 0.22rem 0.6rem;
-    border-radius: var(--radius-pill);
-  }
-
-  .card-code {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin-bottom: 0.55rem;
-  }
-
-  .service-top .card-code { margin-bottom: 0; }
-
-  .card h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.18rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .service-desc {
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.55;
-    color: var(--ink-secondary);
-  }
-
-  .clean-chips {
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
+  .mock-topbar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .clean-chips li {
-    padding: 0.36rem 0.85rem;
-    border-radius: var(--radius-pill);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--ink-secondary);
-  }
-
-  /* ================= MEDIA & SPLITS ================= */
-  .editorial-split,
-  .dash-split {
-    display: grid;
-    grid-template-columns: 0.88fr 1.18fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-
-  .editorial-split.reverse { grid-template-columns: 1.18fr 0.88fr; }
-  .editorial-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.65rem; }
-
-  .editorial-media,
-  .full-frame {
-    margin: 0;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    background: var(--surface-2);
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
-  }
-
-  .editorial-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .full-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-
-  .frame-caption {
-    padding: 1rem 1.4rem;
-    background: #ffffff;
-    border-top: 1px solid var(--border);
-    font-size: 0.9rem;
-    color: var(--ink-secondary);
-  }
-
-  .mode-pane { display: none; }
-  .mode-pane.is-active { display: inline; }
-  .mode-pane strong { color: var(--ink); }
-
-  /* ================= SEGMENTED TABS ================= */
-  .seg-tabs {
-    display: inline-flex;
-    max-width: 100%;
-    padding: 4px;
-    border-radius: var(--radius-pill);
-    background: #ffffff;
-    border: 1px solid var(--border);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .seg-tabs::-webkit-scrollbar { display: none; }
-
-  .seg-tab {
-    border: 0;
-    background: transparent;
-    padding: 0.48rem 0.95rem;
-    border-radius: var(--radius-pill);
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--ink-secondary);
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .seg-tab.is-active {
-    background: var(--ink);
-    color: #ffffff;
-  }
-
-  /* ================= LOCAL DASHBOARD PANEL ================= */
-  .dash-panel {
-    padding: 1.75rem;
-    border-radius: var(--radius-xl);
-    background: #ffffff;
-    border: 1px solid var(--border);
-    box-shadow: 0 24px 56px rgba(15, 23, 42, 0.07);
-  }
-
-  .dash-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
-  .dash-tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 0.28rem 0.68rem;
-    border-radius: var(--radius-pill);
-  }
-  .dash-live { font-family: var(--font-mono); font-size: 0.74rem; color: #0f766e; font-weight: 600; }
-
-  .dash-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 1.15rem; }
-  .kpi { padding: 0.85rem 0.6rem; border-radius: var(--radius); background: var(--surface); text-align: center; }
-  .kpi span { display: block; font-size: 0.72rem; color: var(--ink-muted); }
-  .kpi strong { font-size: 1.35rem; font-weight: 800; color: var(--ink); }
-
-  .dash-rows { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: 0.5rem; }
-  .dash-rows li {
-    display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.7rem 0.9rem;
-    border-radius: var(--radius);
+    padding: 1rem 1.35rem;
     background: var(--surface);
-    font-size: 0.86rem;
-    color: var(--ink-secondary);
+    border-bottom: 1px solid var(--border);
   }
+  .mock-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; }
+  .mock-label { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); background: var(--accent-soft); padding: 0.25rem 0.65rem; border-radius: var(--radius-pill); }
+  .mock-offline { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: #0f766e; }
+  .mock-export { border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink); border-radius: var(--radius-pill); padding: 0.45rem 0.95rem; min-height: 44px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .mock-export:hover { background: var(--ink); color: #fff; }
 
-  .pill { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); }
+  .mock-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; padding: 1.25rem 1.35rem; }
+  .mock-kpi { padding: 1rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+  .mock-kpi span { display: block; font-size: 0.76rem; color: var(--ink-muted); }
+  .mock-kpi strong { display: block; font-size: 1.65rem; font-weight: 800; color: var(--ink); margin: 0.15rem 0; }
+  .mock-kpi strong.amber { color: #b45309; }
+  .mock-kpi strong.ok { color: #1d4ed8; }
+  .mock-kpi small { font-size: 0.74rem; color: var(--ink-secondary); }
+
+  .mock-table-wrap { overflow-x: auto; padding-inline: 1.35rem; }
+  .mock-table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.88rem; }
+  .mock-table th { text-align: left; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--border); }
+  .mock-table td { padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--border); color: var(--ink-secondary); }
+  .mock-table td:first-child { color: var(--ink); font-weight: 600; }
+
+  .pill { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); white-space: nowrap; }
   .pill.ok { background: #dcfce7; color: #166534; }
-  .pill.info { background: #e0ecff; color: #1e40af; }
+  .pill.warn { background: #fef3c7; color: #92400e; }
+  .pill.info { background: #dbeafe; color: #1e40af; }
 
-  .lang-strip { display: flex; flex-wrap: wrap; gap: 0.45rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-  .lang-chip { font-size: 0.76rem; color: var(--ink-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 0.26rem 0.7rem; }
+  .mock-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.9rem 1.35rem; font-size: 0.78rem; color: var(--ink-muted); background: var(--surface); }
 
-  /* ================= PROOF & DEMO CLIENTS ================= */
-  .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
-  .work-card { border-radius: var(--radius-xl); overflow: hidden; background: #ffffff; border: 1px solid var(--border); display: flex; flex-direction: column; }
-  .work-media { display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface-2); }
-  .work-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease); }
-  .work-card:hover .work-media img { transform: scale(1.03); }
-  .work-body { padding: 1.45rem; display: flex; flex-direction: column; flex: 1; }
-  .work-body h3 { margin: 0 0 0.5rem; font-size: 1.24rem; font-weight: 700; color: var(--ink); }
-  .work-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem; }
+  /* ================= JOURNEY & GRIDS ================= */
+  .journey-strip {
+    list-style: none;
+    margin: 2.25rem 0 1.25rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .journey-step {
+    padding: 1rem 1.1rem;
+    border-radius: var(--radius);
+    background: #ffffff;
+    border: 1px solid var(--border);
+  }
+  .j-num { display: block; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+  .journey-step strong { display: block; font-size: 1rem; color: var(--ink); }
+  .journey-step small { display: block; font-size: 0.78rem; color: var(--ink-muted); margin-top: 0.15rem; }
 
-  .mini-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .mini-tags li { font-family: var(--font-mono); font-size: 0.68rem; padding: 0.2rem 0.55rem; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink-secondary); }
+  .four-col-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .five-col-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.9rem; }
 
-  .demo-strip { margin-top: 2.5rem; padding: 1.65rem; border-radius: var(--radius-xl); background: var(--surface); border: 1px dashed var(--border-strong); }
-  .demo-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1.15rem; }
-  .demo-badge { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 0.24rem 0.65rem; border-radius: var(--radius-pill); }
-  .demo-head p { margin: 0; font-size: 0.84rem; color: var(--ink-secondary); }
-  .demo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.85rem; }
-  .demo-tile { padding: 1.05rem; border-radius: var(--radius); background: #ffffff; border: 1px solid var(--border); text-align: center; }
-  .demo-tile strong { display: block; font-size: 0.98rem; color: var(--ink); }
-  .demo-tile span { display: block; margin-top: 0.2rem; font-size: 0.75rem; color: var(--ink-muted); }
+  .card {
+    padding: 1.35rem;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    border: 1px solid var(--border);
+  }
+  .soft-card { background: var(--surface); }
+  .card-code { display: inline-block; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.45rem; }
+  .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .card p { margin: 0; font-size: 0.86rem; line-height: 1.48; color: var(--ink-secondary); }
 
-  .reel-wrap { margin-top: 2.5rem; }
+  /* ================= CASE DEPTH CARDS ================= */
+  .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+  .case-card { border-radius: var(--radius-xl); overflow: hidden; background: #ffffff; border: 1px solid var(--border); display: flex; flex-direction: column; }
+  .case-media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); }
+  .case-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 550ms var(--ease); }
+  .case-card:hover .case-media img { transform: scale(1.03); }
+  .case-body { padding: 1.3rem; display: flex; flex-direction: column; flex: 1; }
+  .case-body h3 { margin: 0 0 0.7rem; font-size: 1.12rem; color: var(--ink); }
+  .case-dl { margin: 0 0 0.85rem; display: grid; gap: 0.45rem; }
+  .case-dl dt { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+  .case-dl dd { margin: 0; font-size: 0.84rem; line-height: 1.45; color: var(--ink-secondary); }
 
-  /* ================= PROCESS & PILOTS ================= */
-  .process-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
-  .process-card { padding: 1.4rem; border-radius: var(--radius-lg); background: #ffffff; border: 1px solid var(--border); }
-  .process-card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; color: var(--ink); }
-  .process-card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); }
+  .tech-expand { margin-top: auto; border-top: 1px solid var(--border); padding-top: 0.65rem; }
+  .tech-expand summary { display: flex; justify-content: space-between; align-items: center; min-height: 44px; font-size: 0.84rem; font-weight: 600; color: var(--accent); cursor: pointer; list-style: none; }
+  .tech-expand summary::-webkit-details-marker { display: none; }
+  .tech-expand[open] summary span { transform: rotate(45deg); }
+  .tech-expand p { margin: 0.25rem 0 0.2rem; font-size: 0.82rem; color: var(--ink-secondary); line-height: 1.48; }
 
-  .pilot-card { display: flex; flex-direction: column; justify-content: space-between; }
-  .pilot-card.is-featured { background: linear-gradient(165deg, #eef3fb 0%, #ffffff 55%); border-color: rgba(53, 84, 138, 0.35); box-shadow: 0 22px 54px rgba(53, 84, 138, 0.1); }
-  .pilot-time { margin: -0.25rem 0 0.8rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); }
-  .pilot-aud { margin: 0 0 1rem; font-size: 0.92rem; color: var(--ink-secondary); }
-  .pilot-list { margin: 0 0 1.5rem; padding: 0; list-style: none; display: grid; gap: 0.5rem; font-size: 0.88rem; color: var(--ink-secondary); }
-  .pilot-list li { padding-left: 1.15rem; position: relative; }
-  .pilot-list li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+  .reel-wrap { margin-top: 2rem; }
+
+  /* ================= DELIVERY / INPUTS ================= */
+  .two-panel-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+  .info-box { padding: 1.65rem; border-radius: var(--radius-xl); background: #ffffff; border: 1px solid var(--border); }
+  .info-box.soft { background: var(--surface); }
+  .info-box h3 { margin: 0 0 1rem; font-size: 1.15rem; color: var(--ink); }
+  .clean-grid-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .clean-grid-list strong { display: block; font-size: 0.92rem; color: var(--ink); }
+  .clean-grid-list span { display: block; font-size: 0.82rem; color: var(--ink-secondary); margin-top: 0.15rem; }
+
+  /* ================= PILOTS & PRICING FACTORS ================= */
+  .pilot-card { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+  .pilot-card.is-featured { background: linear-gradient(165deg, #eef3fb 0%, #ffffff 55%); border-color: rgba(53, 84, 138, 0.35); }
+  .pilot-range { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); margin: 0.25rem 0 0.1rem; }
+  .pilot-sub { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted); margin-bottom: 0.65rem !important; }
+  .pilot-desc { margin: 0; font-size: 0.86rem; }
+
+  .factors-bar {
+    margin-top: 1.25rem;
+    padding: 1.15rem 1.35rem;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    border: 1px solid var(--border);
+  }
+  .factors-label { display: block; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 0.6rem; }
+  .factors-bar ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem 0.75rem; font-size: 0.84rem; color: var(--ink-secondary); }
+  .factors-bar li { padding: 0.28rem 0.75rem; border-radius: var(--radius-pill); background: var(--surface); }
 
   /* ================= FAQ & CONTACT ================= */
-  .faq-grid { display: grid; grid-template-columns: 0.85fr 1.25fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
-  .faq-list { display: grid; gap: 0.65rem; }
-  .faq-item { border-radius: var(--radius-lg); background: #ffffff; border: 1px solid var(--border); padding: 0.15rem 1.25rem; }
-  .faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; list-style: none; }
+  .faq-grid { display: grid; grid-template-columns: 0.82fr 1.28fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+  .faq-list { display: grid; gap: 0.6rem; }
+  .faq-item { border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); padding: 0 1.2rem; }
+  .faq-item summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 48px; padding-block: 0.8rem; font-size: 0.94rem; font-weight: 600; cursor: pointer; list-style: none; }
   .faq-item summary::-webkit-details-marker { display: none; }
   .faq-item .plus { font-family: var(--font-mono); font-size: 1.15rem; color: var(--accent); }
   .faq-item[open] .plus { transform: rotate(45deg); }
-  .faq-item p { margin: 0 0 1.1rem; font-size: 0.9rem; color: var(--ink-secondary); }
+  .faq-item p { margin: 0 0 1rem; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.55; }
 
   .contact-box {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
+    gap: clamp(1.5rem, 4vw, 3rem);
     align-items: center;
-    padding: clamp(2rem, 5vw, 3.75rem);
+    padding: clamp(1.5rem, 4vw, 3rem);
     border-radius: var(--radius-xl);
-    background: linear-gradient(135deg, #edf2fa 0%, #f7f9fc 100%);
+    background: #ffffff;
     border: 1px solid var(--border);
   }
+  .brief-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .brief-head { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); }
+  .copy-btn { border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink); font-size: 0.76rem; font-weight: 600; padding: 0.35rem 0.85rem; min-height: 44px; border-radius: var(--radius-pill); cursor: pointer; }
+  .brief-card pre { margin: 0; padding: 1rem; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--ink-secondary); white-space: pre-wrap; word-break: break-word; }
 
-  .brief-card { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
-  .brief-head { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1.15rem; border-bottom: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); }
-  .copy-btn { border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-size: 0.74rem; font-weight: 600; padding: 0.28rem 0.75rem; border-radius: var(--radius-pill); cursor: pointer; }
-  .copy-btn:hover { background: var(--ink); color: #fff; }
-  .brief-card pre { margin: 0; padding: 1.15rem; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.65; color: var(--ink-secondary); white-space: pre-wrap; word-break: break-word; }
-
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 1024px) {
-    .bento-showcase {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: auto;
-    }
-    .bento-tall,
-    .bento-wide {
-      grid-column: auto;
-      grid-row: auto;
-    }
-    .bento-tile,
-    .bento-row-two .bento-tile {
-      height: 260px;
-    }
-
-    .editorial-split,
-    .editorial-split.reverse,
-    .dash-split,
-    .faq-grid,
-    .contact-box { grid-template-columns: 1fr; }
-
+  /* ================= TABLET & MOBILE (390px SAFE, ZERO OVERFLOW) ================= */
+  @media (max-width: 1080px) {
+    .proof-strip, .journey-strip, .five-col-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .four-col-grid, .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .editorial-split, .editorial-split.reverse, .two-panel-split, .faq-grid, .contact-box { grid-template-columns: 1fr; }
     .editorial-split.reverse .editorial-media { order: 2; }
-    .module-grid, .three-col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bento-showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+    .bento-tall, .bento-wide { grid-column: auto; grid-row: auto; }
+    .bento-tile, .bento-row-two .bento-tile { height: 240px; }
   }
 
   @media (max-width: 680px) {
-    /* Compact hero so content peeks immediately */
-    .hero {
-      min-height: 460px;
-      max-height: 540px;
-    }
+    .hero { min-height: 470px; max-height: 550px; }
     .hero-bg img { object-position: 62% center; }
-    .hero-content { padding-top: 4.5rem; padding-bottom: 5rem; }
-    .hero-title { font-size: 2rem; margin-bottom: 0.65rem; }
-    .hero-sub { font-size: 0.94rem; line-height: 1.45; }
-    .hero-tabs { padding-block: 0.75rem 1rem; }
-    .hero-tabs-inner { gap: 0.5rem 1.1rem; }
-    .hero-tab { font-size: 0.78rem; }
+    .hero-content { padding-top: 4.75rem; padding-bottom: 5rem; }
+    .hero-title { font-size: 1.95rem; }
+    .hero-sub { font-size: 0.92rem; }
+    .hero-tabs { padding-block: 0.65rem 0.85rem; }
+    .hero-tabs-inner { gap: 0.4rem 1rem; }
+    .hero-tab { font-size: 0.78rem; min-height: 44px; }
 
-    /* Compact 2-column Bento grid (3x shorter scroll!) */
-    .bento-showcase,
-    .bento-row-two {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-    }
-    .bento-row-two { margin-top: 0.65rem; }
-    .bento-tile,
-    .bento-row-two .bento-tile {
-      height: 162px;
-      border-radius: 16px;
-    }
-    .bento-content {
-      left: 0.85rem;
-      right: 0.85rem;
-      bottom: 0.8rem;
-    }
-    .bento-kicker { font-size: 0.56rem; margin-bottom: 0.15rem; }
-    .bento-content h3 { font-size: 0.98rem; line-height: 1.15; }
+    .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+    .proof-pill:last-child { grid-column: span 2; }
+
+    .bento-showcase, .bento-row-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .bento-row-two { margin-top: 0.6rem; }
+    .bento-tile, .bento-row-two .bento-tile { height: 158px; border-radius: 16px; }
+    .bento-content { left: 0.8rem; right: 0.8rem; bottom: 0.75rem; }
+    .bento-content h3 { font-size: 0.96rem; }
     .bento-reveal { display: none; }
-    .bento-tile:focus-visible .bento-reveal,
-    .bento-tile:active .bento-reveal {
-      display: block;
-      max-height: 90px;
-      opacity: 1;
-      font-size: 0.72rem;
-      margin-top: 0.25rem;
-    }
-    .bento-cta { margin-top: 1.15rem; }
 
-    /* Tighter software marquee */
-    .tools-section { padding-block: 1.65rem; }
-    .tools-heading { margin-bottom: 1.1rem; font-size: 1.05rem; }
-    .marquee-track { gap: 1.8rem; animation-duration: 24s; }
-    .tool-name { font-size: 0.84rem; }
+    .mock-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1rem; gap: 0.6rem; }
+    .mock-topbar, .mock-table-wrap, .mock-foot { padding-inline: 1rem; }
 
-    /* Compact 2-column grids instead of long vertical stacks */
-    .three-col-grid,
-    .two-col-grid,
-    .process-grid {
-      margin-top: 1.25rem;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
-    }
-    .card,
-    .process-card {
-      padding: 1rem;
-      border-radius: 14px;
-    }
-    .card h3,
-    .process-card h3 { font-size: 0.95rem; margin-bottom: 0.3rem; }
-    .service-desc,
-    .process-card p { font-size: 0.8rem; line-height: 1.4; }
-    .process-card:last-child { grid-column: span 2; }
+    .journey-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journey-step:last-child { grid-column: span 2; }
 
-    /* Horizontal swipe carousels for Work & Pilots (cuts scroll massively!) */
-    .work-grid,
-    #pilots .three-col-grid {
+    .four-col-grid, .five-col-grid, .clean-grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    .card { padding: 0.95rem; }
+    .case-grid {
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       gap: 0.8rem;
       margin-inline: -16px;
       padding-inline: 16px;
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.4rem;
       scrollbar-width: none;
     }
-    .work-grid::-webkit-scrollbar,
-    #pilots .three-col-grid::-webkit-scrollbar { display: none; }
+    .case-grid::-webkit-scrollbar { display: none; }
+    .case-card { flex: 0 0 86%; scroll-snap-align: start; }
 
-    .work-card {
-      flex: 0 0 82%;
-      scroll-snap-align: start;
-      border-radius: 16px;
-    }
-    .work-body { padding: 1rem; }
-    .work-body h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
-    .work-foot { padding-top: 0.65rem; }
-
-    #pilots .pilot-card {
-      flex: 0 0 84%;
-      scroll-snap-align: start;
-      padding: 1.25rem;
-    }
-
-    /* Compact demo strip & reel */
-    .demo-strip { margin-top: 1.35rem; padding: 1rem; border-radius: 16px; }
-    .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
-    .demo-tile { padding: 0.7rem; }
-    .demo-tile strong { font-size: 0.86rem; }
-    .reel-wrap { margin-top: 1.35rem; }
-
-    /* Compact dashboard & splits */
-    .editorial-split,
-    .dash-split { gap: 1.15rem; }
-    .editorial-actions { margin-top: 1rem; }
-    .dash-panel { padding: 1.15rem; border-radius: 16px; }
-    .dash-kpis { gap: 0.45rem; margin-bottom: 0.75rem; }
-    .kpi { padding: 0.55rem 0.35rem; }
-    .kpi strong { font-size: 1.12rem; }
-    .dash-rows li { padding: 0.55rem 0.7rem; font-size: 0.8rem; }
-    .lang-strip { padding-top: 0.75rem; }
-
-    /* Compact Archviz tabs */
-    .seg-tabs { width: 100%; justify-content: space-between; }
-    .seg-tab { flex: 1; text-align: center; padding: 0.42rem 0.4rem; font-size: 0.76rem; }
-    .frame-caption { padding: 0.75rem 1rem; font-size: 0.82rem; }
-
-    /* Compact FAQ & Contact */
-    .faq-grid { gap: 1.1rem; }
-    .faq-item { padding: 0 1rem; border-radius: 12px; }
-    .faq-item summary { padding-block: 0.75rem; font-size: 0.88rem; }
-    .faq-item p { margin-bottom: 0.85rem; font-size: 0.84rem; }
-
-    .contact-box { padding: 1.35rem 1.1rem; gap: 1.25rem; border-radius: 18px; }
     .contact-box .btn { width: 100%; white-space: normal; word-break: break-word; text-align: center; }
-    .brief-card pre { padding: 0.85rem; font-size: 0.72rem; line-height: 1.5; }
-  }
-
-  @media (max-width: 420px) {
-    .editorial-actions .btn { width: 100%; }
+    .hero-cta-row .btn { min-height: 44px; }
   }
 </style>
 
 <script>
-  // Hero bottom tabs + smooth auto-looping animation
+  // Hero 3-panel auto-looping animation
   const heroEl = document.querySelector<HTMLElement>('.hero');
   const heroTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
   const heroBgs = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-bg]'));
@@ -1474,56 +1092,19 @@ const softwareTools = [
     heroCopies.forEach((c) => c.classList.toggle('is-active', c.dataset.heroCopy === id));
   };
 
-  const stopLoop = () => {
-    if (slideTimer) {
-      window.clearInterval(slideTimer);
-      slideTimer = undefined;
-    }
-  };
+  const stopLoop = () => { if (slideTimer) { window.clearInterval(slideTimer); slideTimer = undefined; } };
+  const startLoop = () => { if (!reduceMotion && heroTabs.length > 1) { stopLoop(); slideTimer = window.setInterval(() => showHeroSlide(currentIdx + 1), SLIDE_MS); } };
 
-  const startLoop = () => {
-    if (reduceMotion || heroTabs.length < 2) return;
-    stopLoop();
-    slideTimer = window.setInterval(() => showHeroSlide(currentIdx + 1), SLIDE_MS);
-  };
-
-  heroTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => {
-      showHeroSlide(idx);
-      startLoop();
-    });
-  });
-
+  heroTabs.forEach((tab, idx) => tab.addEventListener('click', () => { showHeroSlide(idx); startLoop(); }));
   if (heroEl && !reduceMotion) {
-    heroEl.addEventListener('mouseenter', () => {
-      heroEl.classList.add('is-paused');
-      stopLoop();
-    });
-    heroEl.addEventListener('mouseleave', () => {
-      heroEl.classList.remove('is-paused');
-      startLoop();
-    });
+    heroEl.addEventListener('mouseenter', () => { heroEl.classList.add('is-paused'); stopLoop(); });
+    heroEl.addEventListener('mouseleave', () => { heroEl.classList.remove('is-paused'); startLoop(); });
     startLoop();
   }
 
-  const modeTabs = document.querySelectorAll<HTMLButtonElement>('[data-mode-tab]');
-  const modePanes = document.querySelectorAll<HTMLElement>('[data-mode-pane]');
-
-  modeTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const id = tab.dataset.modeTab;
-      modeTabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      modePanes.forEach((p) => p.classList.toggle('is-active', p.dataset.modePane === id));
-    });
-  });
-
+  // Local Dashboard Language Switcher (EN / தமிழ் / हिंदी)
   const langBtns = document.querySelectorAll<HTMLButtonElement>('[data-set-lang]');
   const langNodes = document.querySelectorAll<HTMLElement>('[data-en][data-ta][data-hi]');
-
   langBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const lang = btn.dataset.setLang as 'en' | 'ta' | 'hi';
@@ -1535,6 +1116,17 @@ const softwareTools = [
     });
   });
 
+  // Sample Excel export toast
+  const exportBtn = document.querySelector<HTMLButtonElement>('[data-export-toast]');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      const prev = exportBtn.textContent;
+      exportBtn.textContent = 'Sample CSV/XLSX ready on live setup';
+      setTimeout(() => { exportBtn.textContent = prev || '↓ Excel / CSV Export'; }, 2200);
+    });
+  }
+
+  // Copy brief button
   const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-brief]');
   const briefText = document.querySelector<HTMLElement>('#brief-text');
   if (copyBtn && briefText) {
