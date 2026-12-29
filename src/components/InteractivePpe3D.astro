@@ -335,11 +335,29 @@
       worker.updateMatrixWorld(true);
       scene.add(worker);
 
-      // Play looping idle animation
+      // Play looping idle animation (skip stray T-pose keyframe at t=0.017)
       let mixer: any = null;
       if (workerGltf.animations && workerGltf.animations.length > 0) {
+        const rawClip = workerGltf.animations[0];
+        const trimStart = 0.033;
+        for (const tr of rawClip.tracks) {
+          const times = tr.times;
+          const stride = tr.getValueSize();
+          let startIdx = 0;
+          while (startIdx < times.length - 1 && times[startIdx] < trimStart - 0.001) {
+            startIdx++;
+          }
+          if (startIdx > 0) {
+            const t0 = times[startIdx];
+            tr.times = times.slice(startIdx).map((t: number) => Math.max(0, t - t0));
+            tr.values = tr.values.slice(startIdx * stride);
+          }
+        }
+        rawClip.resetDuration();
         mixer = new THREE.AnimationMixer(worker);
-        mixer.clipAction(workerGltf.animations[0]).play();
+        const action = mixer.clipAction(rawClip);
+        action.loop = THREE.LoopRepeat;
+        action.play();
       }
 
       // Mount PPE in true WORLD METERS compensated for CC4's 0.01 Armature bone scale!
