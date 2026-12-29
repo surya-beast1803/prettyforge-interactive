@@ -13,7 +13,9 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     decoding="async"
     class="reel-poster"
   />
-  <div id="isro-yt-target" class="reel-target" aria-hidden="true"></div>
+  <div class="reel-layer" aria-hidden="true">
+    <div id="isro-yt-target"></div>
+  </div>
   <!-- Blocks YouTube hover/focus controls so prev/pause/next icons never appear -->
   <div class="reel-shield" aria-hidden="true"></div>
 </section>
@@ -37,7 +39,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     z-index: 0;
   }
 
-  .reel-target {
+  .reel-layer {
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -46,12 +48,12 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     pointer-events: none;
   }
 
-  .reel-target.is-ready {
+  .reel-full.is-playing .reel-layer {
     opacity: 1;
   }
 
   /* True 16:9 cover math — zero black bars on ultra-wide banners */
-  .reel-target :global(iframe) {
+  .reel-layer :global(iframe) {
     position: absolute !important;
     top: 50% !important;
     left: 50% !important;
@@ -78,48 +80,35 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
   const END_SEC = 106; // 110s total - 4s end cut
 
   const section = document.querySelector<HTMLElement>('.reel-full[data-reel-yt]');
-  const target = document.querySelector<HTMLElement>('#isro-yt-target');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   const slowNet = Boolean(conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g');
 
-  if (section && target && !reduce && !slowNet && 'IntersectionObserver' in window) {
+  if (section && !reduce && !slowNet && 'IntersectionObserver' in window) {
     const videoId = section.dataset.reelYt || '';
     let player: any = null;
     let pollId: number | undefined;
-    let disabled = false;
     let inView = false;
-
-    const destroyPlayer = () => {
-      disabled = true;
-      target.classList.remove('is-ready');
-      if (pollId) { window.clearInterval(pollId); pollId = undefined; }
-      try { player?.destroy?.(); } catch {}
-      player = null;
-    };
 
     const startTrimWatcher = () => {
       if (pollId) window.clearInterval(pollId);
       pollId = window.setInterval(() => {
-        if (!player || disabled || !inView) return;
+        if (!player || !inView) return;
         try {
           const state = player.getPlayerState?.();
           const t = player.getCurrentTime?.() ?? 0;
           if (t >= END_SEC) {
             player.seekTo(START_SEC, true);
             player.playVideo();
-          } else if (state === 1 && !target.classList.contains('is-ready')) {
-            // Only reveal once genuinely playing at/after 5s (no black flash)
-            if (t >= START_SEC - 0.5) {
-              target.classList.add('is-ready');
-            }
+          } else if (state === 1 && t >= START_SEC - 0.5) {
+            section.classList.add('is-playing');
           }
         } catch {}
       }, 300);
     };
 
     const initPlayer = () => {
-      if (disabled || player || !videoId) return;
+      if (player || !videoId) return;
       const YT = (window as any).YT;
       if (!YT || !YT.Player) return;
 
@@ -141,32 +130,31 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
         },
         events: {
           onReady: (e: any) => {
-            if (disabled) return;
             e.target.mute();
             e.target.seekTo(START_SEC, true);
             if (inView) e.target.playVideo();
             startTrimWatcher();
           },
           onStateChange: (e: any) => {
-            if (disabled) return;
             if (e.data === 0) {
-              // ENDED -> seamless jump back to 5s
               e.target.seekTo(START_SEC, true);
               e.target.playVideo();
             } else if (e.data === 1) {
               const t = e.target.getCurrentTime?.() ?? 0;
               if (t >= START_SEC - 0.5) {
-                target.classList.add('is-ready');
+                section.classList.add('is-playing');
               }
             }
           },
-          onError: destroyPlayer,
+          onError: () => {
+            section.classList.remove('is-playing');
+          },
         },
       });
     };
 
     const loadApi = () => {
-      if (disabled || player) return;
+      if (player) return;
       if ((window as any).YT?.Player) {
         initPlayer();
         return;
@@ -180,7 +168,6 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
         const s = document.createElement('script');
         s.src = 'https://www.youtube.com/iframe_api';
         s.async = true;
-        s.onerror = destroyPlayer;
         document.head.appendChild(s);
       }
     };
@@ -189,7 +176,6 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
       (entries) => {
         for (const entry of entries) {
           inView = entry.isIntersecting;
-          if (disabled) return;
           if (inView) {
             if (!player) {
               loadApi();
