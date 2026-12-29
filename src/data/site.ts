@@ -69,8 +69,8 @@ export const siteConfig = {
   demoVideo: {
     youtubeId: 'e4xEDTiw4Qc',
     url: 'https://youtu.be/e4xEDTiw4Qc',
-    poster: '/assets/quest-live-demo.webp',
-    alt: 'Standalone VR demo review session',
+    poster: '/assets/showreel-thumb.webp',
+    alt: 'PrettyForge Interactive showreel preview thumbnail',
   },
   showreel: {
     youtubeId: 'qtHk8_H44FA',
