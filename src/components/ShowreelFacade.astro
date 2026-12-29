@@ -13,6 +13,8 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     decoding="async"
     class="reel-poster"
   />
+  <!-- Blocks YouTube hover/focus controls so prev/pause/next icons never appear -->
+  <div class="reel-shield" aria-hidden="true"></div>
 </section>
 
 <style>
@@ -33,7 +35,6 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     display: block;
   }
 
-  /* True 16:9 cover math — fills ultra-wide banners edge-to-edge with zero black bars */
   :global(.reel-bg-iframe) {
     position: absolute;
     top: 50%;
@@ -46,6 +47,14 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     border: 0;
     pointer-events: none;
     z-index: 1;
+  }
+
+  .reel-shield {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: transparent;
+    pointer-events: auto;
   }
 </style>
 
@@ -60,11 +69,13 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
         if (entry.isIntersecting && !iframe && id) {
           iframe = document.createElement('iframe');
           iframe.className = 'reel-bg-iframe';
-          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1`;
+          iframe.tabIndex = -1;
+          iframe.setAttribute('aria-hidden', 'true');
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
           iframe.title = 'PrettyForge Interactive Showreel Loop';
           iframe.allow = 'autoplay; encrypted-media';
           iframe.loading = 'lazy';
-          el.appendChild(iframe);
+          el.insertBefore(iframe, el.querySelector('.reel-shield'));
           obs.disconnect();
         }
       }
