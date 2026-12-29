@@ -78,10 +78,13 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     let slowFrames = 0;
     let lastTime = 0;
     let loadTimer: number | undefined;
+    let loopTimer: number | undefined;
+    const END_SECONDS = 106; // 110s total - 4s trimmed to hide personal end card
 
     const killVideo = () => {
       disabledForLag = true;
       if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
+      if (loopTimer) { window.clearTimeout(loopTimer); loopTimer = undefined; }
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       if (iframe) { iframe.remove(); iframe = null; }
     };
@@ -111,7 +114,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
       frame.className = 'reel-bg-iframe';
       frame.tabIndex = -1;
       frame.setAttribute('aria-hidden', 'true');
-      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&start=0&end=${END_SECONDS}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
       frame.title = 'PrettyForge Interactive Showreel Loop';
       frame.allow = 'autoplay; encrypted-media';
       frame.loading = 'lazy';
@@ -127,6 +130,15 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
         lastTime = 0;
         slowFrames = 0;
         rafId = requestAnimationFrame(monitorLag);
+        // Restart cleanly before the trimmed end (guarantees last 4s never play on loop)
+        if (loopTimer) window.clearTimeout(loopTimer);
+        loopTimer = window.setTimeout(() => {
+          if (!disabledForLag && iframe) {
+            frame.classList.remove('is-ready');
+            unmountVideo();
+            mountVideo();
+          }
+        }, (END_SECONDS - 1) * 1000);
       });
 
       frame.addEventListener('error', killVideo);
@@ -136,6 +148,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
 
     const unmountVideo = () => {
       if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
+      if (loopTimer) { window.clearTimeout(loopTimer); loopTimer = undefined; }
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       if (iframe) { iframe.remove(); iframe = null; }
     };
