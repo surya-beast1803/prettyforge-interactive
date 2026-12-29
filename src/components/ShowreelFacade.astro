@@ -1,13 +1,12 @@
 ---
-// Full-bleed edge-to-edge ISRO Showreel Slot
-// Ready for compressed public/assets/isro-showreel.webm & .mp4
-// Respects lazy loading, pause-offscreen & prefers-reduced-motion.
+import { siteConfig } from '../data/site';
+const { youtubeId, url, poster, alt } = siteConfig.showreel;
 ---
 
-<section class="reel-full" id="showreel" aria-label="Studio showreel">
+<section class="reel-full" id="showreel" data-reel-yt={youtubeId} aria-label="ISRO showreel loop">
   <img
-    src="/assets/showreel-poster.webp"
-    alt="Real-time volumetric sky and rocket launch scene poster"
+    src={poster}
+    alt={alt}
     width="1280"
     height="529"
     loading="lazy"
@@ -16,39 +15,57 @@
   />
   <div class="reel-scrim" aria-hidden="true"></div>
   <div class="reel-caption">
-    <span class="reel-kicker">SHOWREEL · ISRO LOOP</span>
-    <p>Real-time worlds in motion — compressed loop video slot ready.</p>
+    <span class="reel-kicker">SHOWREEL · REAL-TIME LOOP</span>
+    <p>Volumetric sky &amp; launch sequence — engineered in real time.</p>
   </div>
+  <a class="reel-link" href={url} target="_blank" rel="noopener noreferrer">YouTube ↗</a>
 </section>
 
 <style>
   .reel-full {
     position: relative;
     width: 100%;
-    height: clamp(260px, 44vw, 540px);
+    height: clamp(260px, 46vw, 560px);
     overflow: hidden;
-    background: #0f141e;
+    background: #0a0e16;
   }
 
   .reel-poster {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
     display: block;
+  }
+
+  :global(.reel-bg-iframe) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%) scale(1.18);
+    border: 0;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .reel-scrim {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(10, 14, 22, 0.14) 0%, rgba(10, 14, 22, 0.52) 100%);
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(10, 14, 22, 0.14) 0%, rgba(10, 14, 22, 0.56) 100%);
+    pointer-events: none;
   }
 
   .reel-caption {
     position: absolute;
     left: clamp(1.25rem, 4vw, 3rem);
     bottom: clamp(1.25rem, 4vw, 2.5rem);
-    z-index: 2;
+    z-index: 3;
     color: #ffffff;
     max-width: 520px;
   }
@@ -72,4 +89,45 @@
     font-weight: 600;
     line-height: 1.4;
   }
+
+  .reel-link {
+    position: absolute;
+    right: clamp(1rem, 3vw, 2.25rem);
+    bottom: clamp(1.25rem, 4vw, 2.5rem);
+    z-index: 3;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(10, 14, 22, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(8px);
+    padding: 0.36rem 0.8rem;
+    border-radius: 999px;
+  }
 </style>
+
+<script>
+  // Lazy-load muted looping YouTube ISRO showreel only when visible & respect reduced-motion
+  const el = document.querySelector<HTMLElement>('.reel-full[data-reel-yt]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduce && 'IntersectionObserver' in window) {
+    const id = el.dataset.reelYt;
+    let iframe: HTMLIFrameElement | null = null;
+    const obs = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && !iframe && id) {
+          iframe = document.createElement('iframe');
+          iframe.className = 'reel-bg-iframe';
+          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1`;
+          iframe.title = 'PrettyForge Interactive ISRO Showreel Loop';
+          iframe.allow = 'autoplay; encrypted-media';
+          iframe.loading = 'lazy';
+          el.insertBefore(iframe, el.querySelector('.reel-scrim'));
+          obs.disconnect();
+        }
+      }
+    }, { threshold: 0.15 });
+    obs.observe(el);
+  }
+</script>

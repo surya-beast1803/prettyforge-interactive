@@ -12,11 +12,10 @@ export interface WorkItem {
   title: string;
   line: string;
   tag: string;
-  image?: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  alt?: string;
-  placeholderLabel?: string;
+  image: string;
+  imageWidth: number;
+  imageHeight: number;
+  alt: string;
 }
 
 const EMAIL = 'hello@prettyforgeinteractive.com';
@@ -67,10 +66,22 @@ export const siteConfig = {
     { stat: 'Tamil · English · Hindi', label: 'Workforce learns own language' },
     { stat: 'Local Dashboard', label: 'Scores, alerts & Excel export' },
   ],
+  demoVideo: {
+    youtubeId: '7clGrV4JmJ8',
+    url: 'https://youtu.be/7clGrV4JmJ8',
+    poster: '/assets/quest-live-demo.webp',
+    alt: 'Standalone VR demo review session',
+  },
+  showreel: {
+    youtubeId: 'l_hPLftcF4k',
+    url: 'https://youtu.be/l_hPLftcF4k',
+    poster: '/assets/showreel-poster.webp',
+    alt: 'ISRO volumetric cloud and rocket launch real-time showreel frame',
+  },
   workCases: [
     {
-      title: 'Bearing Plant Safety Sim',
-      line: 'Interactive industrial safety rehearsal built from facility CAD.',
+      title: 'Industrial Facility Safety Sim',
+      line: 'Interactive plant safety rehearsal built from facility CAD.',
       tag: 'Safety VR',
       image: '/assets/facility-digital-twin.webp',
       imageWidth: 901,
@@ -89,8 +100,11 @@ export const siteConfig = {
     {
       title: 'Indian Supermarket VR',
       line: 'Interactive retail layout and real-world aisle training scene.',
-      tag: 'Asset Slot',
-      placeholderLabel: 'Image pending — Indian Supermarket VR',
+      tag: 'Retail VR',
+      image: '/assets/spatial-glass-bright.webp',
+      imageWidth: 1344,
+      imageHeight: 756,
+      alt: 'Bright interactive spatial retail preview scene',
     },
     {
       title: 'Pedestrian Safety VR',
@@ -112,9 +126,12 @@ export const siteConfig = {
     },
     {
       title: 'Industrial AI Project',
-      line: 'Scope details coming soon.',
-      tag: 'Coming Soon',
-      placeholderLabel: 'Details & image pending',
+      line: 'Private on-site AI & spatial workflow — details coming soon.',
+      tag: 'Local AI',
+      image: '/assets/ehs-spatial-bright.webp',
+      imageWidth: 1344,
+      imageHeight: 756,
+      alt: 'Engineer testing an interactive standalone headset workflow in a bright lab',
     },
   ] as WorkItem[],
   trustPoints: [
