@@ -211,23 +211,11 @@ const tools = [
     <!-- 4B. FULL-BLEED ISRO SHOWREEL LOOP (Right below scrolling software) -->
     <ShowreelFacade />
 
-    <!-- 5. REAL DEMO CONCEPT (Title + 3 Bullets + CTA + Video Slot) -->
+    <!-- 5. SHOWREEL (Clean centered inline player) -->
     <section class="section section-mist" id="demo" aria-labelledby="demo-heading">
       <div class="container">
-        <div class="editorial-split" data-reveal>
-          <div class="editorial-copy">
-            <p class="eyebrow">Demo Concept</p>
-            <h2 class="section-title" id="demo-heading">2-minute VR safety &amp; hazard demo.</h2>
-            <ul class="demo-bullets">
-              <li>Standalone Meta Quest — no PC or cables</li>
-              <li>Multilingual voice prompts</li>
-              <li>Instant score &amp; missed-step check</li>
-            </ul>
-            <div class="editorial-actions">
-              <a class="btn btn-primary" href={buildMailto('Demo Concept — Send SOP')}>Send your SOP →</a>
-              <a class="btn btn-outline" href="/vr-safety-training">Safety details</a>
-            </div>
-          </div>
+        <div class="showreel-center" data-reveal>
+          <h2 class="section-title" id="demo-heading">Showreel</h2>
 
           <div class="demo-video-slot" data-demo-yt={siteConfig.demoVideo.youtubeId}>
             <img
@@ -238,10 +226,9 @@ const tools = [
               loading="lazy"
               decoding="async"
             />
-            <button type="button" class="demo-play" data-play-demo aria-label="Play demo video">
-              ▶ Play demo
+            <button type="button" class="demo-play" data-play-demo aria-label="Play showreel">
+              ▶ Play
             </button>
-            <span class="video-tag">WATCH DEMO</span>
           </div>
         </div>
       </div>
@@ -483,12 +470,11 @@ const tools = [
   .tool-logo { width: 24px; height: 24px; flex-shrink: 0; display: block; }
   .tool-name { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.015em; }
 
-  /* ================= DEMO CONCEPT ================= */
-  .editorial-split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(1.75rem, 4.5vw, 3.5rem); align-items: center; }
-  .demo-bullets { margin: 1.1rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.98rem; color: var(--ink-secondary); }
-  .editorial-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.5rem; }
-  .demo-video-slot { position: relative; display: block; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-2); box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08); }
-  .demo-video-slot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 550ms var(--ease); }
+  /* ================= CENTERED SHOWREEL ================= */
+  .showreel-center { max-width: 960px; margin-inline: auto; text-align: center; }
+  .showreel-center .section-title { margin-bottom: 1.5rem; }
+  .demo-video-slot { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-2); box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08); }
+  .demo-video-slot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 550ms var(--ease); }
   .demo-video-slot:hover img { transform: scale(1.03); }
   .demo-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 0; cursor: pointer; background: rgba(255, 255, 255, 0.94); color: #0a0c10; font-size: 0.9rem; font-weight: 700; padding: 0.7rem 1.45rem; min-height: 44px; border-radius: 999px; box-shadow: 0 12px 32px rgba(10, 12, 16, 0.22); transition: transform 180ms var(--ease), background-color 180ms var(--ease); }
   .demo-play:hover { transform: translate(-50%, -50%) scale(1.04); background: #ffffff; }
