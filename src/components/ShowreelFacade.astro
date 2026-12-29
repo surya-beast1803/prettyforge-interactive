@@ -13,6 +13,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     decoding="async"
     class="reel-poster"
   />
+  <div id="isro-yt-target" class="reel-target" aria-hidden="true"></div>
   <!-- Blocks YouTube hover/focus controls so prev/pause/next icons never appear -->
   <div class="reel-shield" aria-hidden="true"></div>
 </section>
@@ -33,26 +34,34 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     height: 100%;
     object-fit: cover;
     display: block;
+    z-index: 0;
   }
 
-  :global(.reel-bg-iframe) {
+  .reel-target {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: max(100vw, 177.78vh);
-    height: max(56.25vw, 100%);
-    min-width: 100%;
-    min-height: 100%;
-    transform: translate(-50%, -50%) scale(1.06);
-    border: 0;
-    pointer-events: none;
+    inset: 0;
     z-index: 1;
     opacity: 0;
-    transition: opacity 500ms ease;
+    transition: opacity 450ms ease;
+    pointer-events: none;
   }
 
-  :global(.reel-bg-iframe.is-ready) {
+  .reel-target.is-ready {
     opacity: 1;
+  }
+
+  /* True 16:9 cover math — zero black bars on ultra-wide banners */
+  .reel-target :global(iframe) {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: max(100vw, 177.78vh) !important;
+    height: max(56.25vw, 100%) !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    transform: translate(-50%, -50%) scale(1.06) !important;
+    border: 0 !important;
+    pointer-events: none !important;
   }
 
   .reel-shield {
@@ -65,42 +74,43 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
 </style>
 
 <script>
-  const el = document.querySelector<HTMLElement>('.reel-full[data-reel-yt]');
+  const START_SEC = 5;
+  const END_SEC = 106; // 110s total - 4s end cut
+
+  const section = document.querySelector<HTMLElement>('.reel-full[data-reel-yt]');
+  const target = document.querySelector<HTMLElement>('#isro-yt-target');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
   const slowNet = Boolean(conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g');
 
-  if (el && !reduce && !slowNet && 'IntersectionObserver' in window) {
-    const id = el.dataset.reelYt;
-    let iframe: HTMLIFrameElement | null = null;
-    let disabledForLag = false;
+  if (section && target && !reduce && !slowNet && 'IntersectionObserver' in window) {
+    const videoId = section.dataset.reelYt || '';
+    let player: any = null;
+    let pollId: number | undefined;
     let rafId = 0;
     let slowFrames = 0;
     let lastTime = 0;
-    let loadTimer: number | undefined;
-    let loopTimer: number | undefined;
-    const START_SECONDS = 5; // Trim first 5s intro
-    const END_SECONDS = 106; // 110s total - 4s trimmed to hide personal end card
+    let disabled = false;
+    let inView = false;
+    let readyTimeout: number | undefined;
 
-    const killVideo = () => {
-      disabledForLag = true;
-      if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
-      if (loopTimer) { window.clearTimeout(loopTimer); loopTimer = undefined; }
+    const killAll = () => {
+      disabled = true;
+      target.classList.remove('is-ready');
+      if (pollId) { window.clearInterval(pollId); pollId = undefined; }
+      if (readyTimeout) { window.clearTimeout(readyTimeout); readyTimeout = undefined; }
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      if (iframe) { iframe.remove(); iframe = null; }
+      try { player?.destroy?.(); } catch {}
+      player = null;
     };
 
     const monitorLag = (now: number) => {
-      if (disabledForLag || !iframe) return;
+      if (disabled || !inView || !player) return;
       if (lastTime > 0) {
         const dt = now - lastTime;
-        // If frame takes >85ms (<12fps) repeatedly, fall back to static poster
         if (dt > 85) {
           slowFrames += 1;
-          if (slowFrames >= 12) {
-            killVideo();
-            return;
-          }
+          if (slowFrames >= 12) { killAll(); return; }
         } else {
           slowFrames = Math.max(0, slowFrames - 1);
         }
@@ -109,63 +119,124 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
       rafId = requestAnimationFrame(monitorLag);
     };
 
-    const mountVideo = () => {
-      if (disabledForLag || iframe || !id) return;
-      const frame = document.createElement('iframe');
-      frame.className = 'reel-bg-iframe';
-      frame.tabIndex = -1;
-      frame.setAttribute('aria-hidden', 'true');
-      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&start=${START_SECONDS}&end=${END_SECONDS}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
-      frame.title = 'PrettyForge Interactive Showreel Loop';
-      frame.allow = 'autoplay; encrypted-media';
-      frame.loading = 'lazy';
-
-      // Abort back to crisp poster if embed fails or stalls past 6s
-      loadTimer = window.setTimeout(() => {
-        if (!frame.classList.contains('is-ready')) killVideo();
-      }, 6000);
-
-      frame.addEventListener('load', () => {
-        if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
-        frame.classList.add('is-ready');
-        lastTime = 0;
-        slowFrames = 0;
-        rafId = requestAnimationFrame(monitorLag);
-        // Restart cleanly before the trimmed end (guarantees last 4s never play on loop)
-        if (loopTimer) window.clearTimeout(loopTimer);
-        loopTimer = window.setTimeout(() => {
-          if (!disabledForLag && iframe) {
-            frame.classList.remove('is-ready');
-            unmountVideo();
-            mountVideo();
+    const startPolling = () => {
+      if (pollId) window.clearInterval(pollId);
+      pollId = window.setInterval(() => {
+        if (!player || disabled) return;
+        try {
+          const t = player.getCurrentTime?.() ?? 0;
+          // Force strict start/end trim so first 5s and last 4s never show
+          if (t < START_SEC - 0.5 || t >= END_SEC) {
+            player.seekTo(START_SEC, true);
           }
-        }, (END_SECONDS - START_SECONDS - 1) * 1000);
-      });
-
-      frame.addEventListener('error', killVideo);
-      iframe = frame;
-      el.insertBefore(frame, el.querySelector('.reel-shield'));
+          // Reveal video ONLY once playback is genuinely past START_SEC (zero black flash!)
+          if (t >= START_SEC - 0.2 && !target.classList.contains('is-ready') && player.getPlayerState?.() === 1) {
+            target.classList.add('is-ready');
+            if (readyTimeout) { window.clearTimeout(readyTimeout); readyTimeout = undefined; }
+          }
+        } catch {}
+      }, 250);
     };
 
-    const unmountVideo = () => {
-      if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
-      if (loopTimer) { window.clearTimeout(loopTimer); loopTimer = undefined; }
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-      if (iframe) { iframe.remove(); iframe = null; }
+    const initPlayer = () => {
+      if (disabled || player || !videoId) return;
+      const YT = (window as any).YT;
+      if (!YT || !YT.Player) return;
+
+      // Keep poster visible if player stalls before starting
+      readyTimeout = window.setTimeout(() => {
+        if (!target.classList.contains('is-ready')) killAll();
+      }, 8000);
+
+      player = new YT.Player('isro-yt-target', {
+        videoId,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          rel: 0,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          disablekb: 1,
+          fs: 0,
+          playsinline: 1,
+          start: START_SEC,
+          end: END_SEC,
+        },
+        events: {
+          onReady: (e: any) => {
+            if (disabled) return;
+            e.target.mute();
+            e.target.seekTo(START_SEC, true);
+            if (inView) e.target.playVideo();
+            startPolling();
+          },
+          onStateChange: (e: any) => {
+            if (disabled) return;
+            // 0 = ENDED -> seamless jump back to 5s
+            if (e.data === 0) {
+              e.target.seekTo(START_SEC, true);
+              e.target.playVideo();
+            }
+            // 1 = PLAYING -> start lag guard
+            if (e.data === 1 && inView) {
+              lastTime = 0;
+              slowFrames = 0;
+              if (!rafId) rafId = requestAnimationFrame(monitorLag);
+            }
+          },
+          onError: killAll,
+        },
+      });
+    };
+
+    const loadApiAndInit = () => {
+      if (disabled || player) return;
+      if ((window as any).YT?.Player) {
+        initPlayer();
+        return;
+      }
+      const prev = (window as any).onYouTubeIframeAPIReady;
+      (window as any).onYouTubeIframeAPIReady = () => {
+        if (typeof prev === 'function') prev();
+        initPlayer();
+      };
+      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.async = true;
+        s.onerror = killAll;
+        document.head.appendChild(s);
+      }
     };
 
     const obs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            mountVideo();
-          } else {
-            unmountVideo();
+          inView = entry.isIntersecting;
+          if (disabled) return;
+          if (inView) {
+            if (!player) {
+              loadApiAndInit();
+            } else {
+              try {
+                player.mute();
+                const t = player.getCurrentTime?.() ?? 0;
+                if (t < START_SEC || t >= END_SEC) player.seekTo(START_SEC, true);
+                player.playVideo();
+                lastTime = 0;
+                slowFrames = 0;
+                if (!rafId) rafId = requestAnimationFrame(monitorLag);
+              } catch {}
+            }
+          } else if (player) {
+            try { player.pauseVideo(); } catch {}
+            if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
           }
         }
       },
-      { threshold: 0.05, rootMargin: '120px 0px' }
+      { threshold: 0.05, rootMargin: '150px 0px' }
     );
-    obs.observe(el);
+    obs.observe(section);
   }
 </script>
