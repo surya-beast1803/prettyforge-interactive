@@ -144,9 +144,10 @@
   };
 
   let initialized = false;
-  const ppeObjects: Partial<Record<Exclude<PpeKey, 'gloves'>, any>> = {};
-  const popTimers: Partial<Record<Exclude<PpeKey, 'gloves'>, number>> = {};
+  const ppeObjects: Partial<Record<Exclude<PpeKey, 'gloves' | 'vest'>, any>> = {};
+  const popTimers: Partial<Record<Exclude<PpeKey, 'gloves' | 'vest'>, number>> = {};
   let applyGlovesMaterial: ((on: boolean) => void) | null = null;
+  let applyVestVisible: ((on: boolean) => void) | null = null;
 
   const updateUI = () => {
     const count = Object.values(equipped).filter(Boolean).length;
@@ -174,6 +175,8 @@
     equipped[key] = on;
     if (key === 'gloves') {
       applyGlovesMaterial?.(on);
+    } else if (key === 'vest') {
+      applyVestVisible?.(on);
     } else {
       const obj = ppeObjects[key];
       if (obj) {
@@ -298,21 +301,42 @@
       const workerGltf = await loadGlb('/assets/models/ppe-worker.glb');
       const worker = workerGltf.scene;
 
-      // Save original hand/arm skin materials for clean Work Gloves toggle!
+      // Match M1.unity black rubber_BaseColor.mat for gloves ONLY on hand meshes (CC_Base_Body.001 / .002)
       const gloveMat = new THREE.MeshStandardMaterial({
-        color: '#1e293b',
-        roughness: 0.56,
-        metalness: 0.06,
+        color: '#181c22',
+        roughness: 0.58,
+        metalness: 0.08,
       });
       const handMeshes: { mesh: any; origMat: any }[] = [];
+      const vestMeshes: any[] = [];
 
       worker.traverse((o: any) => {
         if (o.isMesh) {
+          const nm = o.name || '';
+          const pnm = o.parent?.name || '';
+          // Skinned hi-vis vest baked inside ppe-worker.glb (matches M1.unity Vest.objectToTurnOn)
+          if (nm.toLowerCase().includes('vest') || pnm.toLowerCase().includes('vest')) {
+            o.castShadow = true;
+            o.receiveShadow = true;
+            o.visible = equipped.vest;
+            vestMeshes.push(o);
+            return;
+          }
+
           o.castShadow = true;
           o.receiveShadow = true;
-          const m = o.material;
-          if (m && typeof m.name === 'string' && (m.name.includes('Std_Skin_Arm') || m.name.includes('Std_Nails'))) {
-            handMeshes.push({ mesh: o, origMat: m });
+
+          // Swap ONLY the two separate hand meshes (Gloves_Left / Gloves_Right in M1.unity)
+          // Never swap CC_Base_Body (which covers the arms!)
+          const isHandMesh =
+            nm.startsWith('CC_Base_Body001') ||
+            nm.startsWith('CC_Base_Body002') ||
+            pnm.startsWith('CC_Base_Body.001') ||
+            pnm.startsWith('CC_Base_Body.002') ||
+            pnm.startsWith('CC_Base_Body001') ||
+            pnm.startsWith('CC_Base_Body002');
+          if (isHandMesh && o.material) {
+            handMeshes.push({ mesh: o, origMat: o.material });
           }
         }
       });
@@ -320,6 +344,12 @@
       applyGlovesMaterial = (on: boolean) => {
         handMeshes.forEach(({ mesh, origMat }) => {
           mesh.material = on ? gloveMat : origMat;
+        });
+      };
+
+      applyVestVisible = (on: boolean) => {
+        vestMeshes.forEach((m) => {
+          m.visible = on;
         });
       };
 
@@ -360,7 +390,7 @@
         action.play();
       }
 
-      // Mount PPE in true WORLD METERS compensated for CC4's 0.01 Armature bone scale!
+      // Mount head PPE compensated for CC4's 0.01 Armature bone scale using M1.unity fits
       const findNode = (name: string) => {
         let found: any = null;
         worker.traverse((o: any) => {
@@ -370,24 +400,25 @@
       };
 
       const headBone = findNode('CC_Base_Head');
-      const spineBone = findNode('CC_Base_Spine02');
 
-      const attachToBoneWorldMeters = async (
-        key: Exclude<PpeKey, 'gloves'>,
+      const attachToHead = async (
+        key: Exclude<PpeKey, 'gloves' | 'vest'>,
         url: string,
-        bone: any,
-        heightMeters: number,
-        worldOffset: [number, number, number],
-        rotY = 0
+        opts: {
+          useNativePivot?: boolean;
+          targetHeight?: number;
+          localScaleVec?: [number, number, number];
+          worldOffset: [number, number, number];
+          euler?: [number, number, number];
+        }
       ) => {
-        if (!bone) return;
+        if (!headBone) return;
         const g = await loadGlb(url);
         const root = g.scene;
         root.traverse((o: any) => {
           if (o.isMesh) {
             o.castShadow = true;
             o.receiveShadow = true;
-            // Make safety goggles nicely translucent
             if (key === 'goggles' && o.material) {
               o.material.transparent = true;
               o.material.opacity = 0.78;
@@ -395,37 +426,67 @@
           }
         });
 
-        // Center mesh at origin
-        const b = new THREE.Box3().setFromObject(root);
-        const sz = new THREE.Vector3();
-        const ctr = new THREE.Vector3();
-        b.getSize(sz);
-        b.getCenter(ctr);
-        root.position.sub(ctr);
-
-        // Compensate for bone's actual WORLD scale (CC4 Armature is 0.01!)
         worker.updateMatrixWorld(true);
         const boneWorldScale = new THREE.Vector3();
-        bone.getWorldScale(boneWorldScale);
+        headBone.getWorldScale(boneWorldScale);
         const ws = boneWorldScale.y || 0.01;
-        const localScale = (heightMeters / (sz.y || 1)) / ws;
 
         const holder = new THREE.Group();
         holder.add(root);
-        holder.scale.setScalar(localScale);
-        holder.rotation.y = rotY;
-        holder.position.set(worldOffset[0] / ws, worldOffset[1] / ws, worldOffset[2] / ws);
+
+        if (opts.useNativePivot && opts.localScaleVec) {
+          // Exact Unity local scale relative to CC_Base_Head
+          holder.scale.set(
+            opts.localScaleVec[0] / ws,
+            opts.localScaleVec[1] / ws,
+            opts.localScaleVec[2] / ws
+          );
+          holder.userData.baseScaleVec = holder.scale.clone();
+        } else {
+          // Center mesh at origin and scale to real-world targetHeight (meters)
+          const b = new THREE.Box3().setFromObject(root);
+          const sz = new THREE.Vector3();
+          const ctr = new THREE.Vector3();
+          b.getSize(sz);
+          b.getCenter(ctr);
+          root.position.sub(ctr);
+          const s = ((opts.targetHeight || 0.1) / (sz.y || 1)) / ws;
+          holder.scale.setScalar(s);
+          holder.userData.baseScaleVec = holder.scale.clone();
+        }
+
+        if (opts.euler) {
+          holder.rotation.set(opts.euler[0], opts.euler[1], opts.euler[2]);
+        }
+        holder.position.set(
+          opts.worldOffset[0] / ws,
+          opts.worldOffset[1] / ws,
+          opts.worldOffset[2] / ws
+        );
         holder.visible = equipped[key];
-        holder.userData.baseScale = localScale;
-        bone.add(holder);
+        headBone.add(holder);
         ppeObjects[key] = holder;
       };
 
       await Promise.all([
-        attachToBoneWorldMeters('helmet', '/assets/models/ppe-helmet.glb', headBone, 0.19, [0, 0.155, 0.01], 0),
-        attachToBoneWorldMeters('goggles', '/assets/models/ppe-goggles.glb', headBone, 0.068, [0, 0.075, 0.095], 0),
-        attachToBoneWorldMeters('mask', '/assets/models/ppe-mask.glb', headBone, 0.11, [0, 0.012, 0.09], 0),
-        attachToBoneWorldMeters('vest', '/assets/models/ppe-vest.glb', spineBone, 0.54, [0, 0.02, 0.01], 0),
+        // Exact M1.unity "helmet final correct": pos (0, 0.119, 0.007), scale (1.053, 1.053, 1.1517)
+        attachToHead('helmet', '/assets/models/ppe-helmet.glb', {
+          useNativePivot: true,
+          localScaleVec: [1.053, 1.053, 1.1517],
+          worldOffset: [0, 0.119, 0.007],
+        }),
+        // Goggles sized to exact 5.2cm height / 14.5cm width at eye line (M1.unity y=0.0724, z=0.1128)
+        attachToHead('goggles', '/assets/models/ppe-goggles.glb', {
+          targetHeight: 0.052,
+          worldOffset: [0, 0.072, 0.105],
+          euler: [0, 0, 0],
+        }),
+        // N95 mask centered on nose/chin at M1.unity z=0.113
+        attachToHead('mask', '/assets/models/ppe-mask.glb', {
+          targetHeight: 0.095,
+          worldOffset: [0, 0.022, 0.102],
+          euler: [0, 0, 0],
+        }),
       ]);
 
       if (loadingEl) loadingEl.classList.add('is-hidden');
@@ -436,13 +497,14 @@
         const dt = Math.min(clock.getDelta(), 0.05);
         if (mixer) mixer.update(dt);
 
-        (Object.keys(ppeObjects) as Exclude<PpeKey, 'gloves'>[]).forEach((k) => {
+        (Object.keys(ppeObjects) as Exclude<PpeKey, 'gloves' | 'vest'>[]).forEach((k) => {
           const obj = ppeObjects[k];
           if (obj && obj.visible && typeof popTimers[k] === 'number' && popTimers[k]! < 1) {
             popTimers[k] = Math.min(1, popTimers[k]! + dt * 4.2);
             const t = popTimers[k]!;
-            const ease = 1 + Math.sin(t * Math.PI) * 0.14 * (1 - t);
-            obj.scale.setScalar((obj.userData.baseScale || 1) * ease);
+            const ease = 1 + Math.sin(t * Math.PI) * 0.12 * (1 - t);
+            const bv = obj.userData.baseScaleVec;
+            if (bv) obj.scale.set(bv.x * ease, bv.y * ease, bv.z * ease);
           }
         });
 
