@@ -47,6 +47,12 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     border: 0;
     pointer-events: none;
     z-index: 1;
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+
+  :global(.reel-bg-iframe.is-ready) {
+    opacity: 1;
   }
 
   .reel-shield {
@@ -61,25 +67,91 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
 <script>
   const el = document.querySelector<HTMLElement>('.reel-full[data-reel-yt]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (el && !reduce && 'IntersectionObserver' in window) {
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  const slowNet = Boolean(conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g');
+
+  if (el && !reduce && !slowNet && 'IntersectionObserver' in window) {
     const id = el.dataset.reelYt;
     let iframe: HTMLIFrameElement | null = null;
-    const obs = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting && !iframe && id) {
-          iframe = document.createElement('iframe');
-          iframe.className = 'reel-bg-iframe';
-          iframe.tabIndex = -1;
-          iframe.setAttribute('aria-hidden', 'true');
-          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
-          iframe.title = 'PrettyForge Interactive Showreel Loop';
-          iframe.allow = 'autoplay; encrypted-media';
-          iframe.loading = 'lazy';
-          el.insertBefore(iframe, el.querySelector('.reel-shield'));
-          obs.disconnect();
+    let disabledForLag = false;
+    let rafId = 0;
+    let slowFrames = 0;
+    let lastTime = 0;
+    let loadTimer: number | undefined;
+
+    const killVideo = () => {
+      disabledForLag = true;
+      if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (iframe) { iframe.remove(); iframe = null; }
+    };
+
+    const monitorLag = (now: number) => {
+      if (disabledForLag || !iframe) return;
+      if (lastTime > 0) {
+        const dt = now - lastTime;
+        // If frame takes >85ms (<12fps) repeatedly, fall back to static poster
+        if (dt > 85) {
+          slowFrames += 1;
+          if (slowFrames >= 12) {
+            killVideo();
+            return;
+          }
+        } else {
+          slowFrames = Math.max(0, slowFrames - 1);
         }
       }
-    }, { threshold: 0.1 });
+      lastTime = now;
+      rafId = requestAnimationFrame(monitorLag);
+    };
+
+    const mountVideo = () => {
+      if (disabledForLag || iframe || !id) return;
+      const frame = document.createElement('iframe');
+      frame.className = 'reel-bg-iframe';
+      frame.tabIndex = -1;
+      frame.setAttribute('aria-hidden', 'true');
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(id)}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
+      frame.title = 'PrettyForge Interactive Showreel Loop';
+      frame.allow = 'autoplay; encrypted-media';
+      frame.loading = 'lazy';
+
+      // Abort back to crisp poster if embed fails or stalls past 6s
+      loadTimer = window.setTimeout(() => {
+        if (!frame.classList.contains('is-ready')) killVideo();
+      }, 6000);
+
+      frame.addEventListener('load', () => {
+        if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
+        frame.classList.add('is-ready');
+        lastTime = 0;
+        slowFrames = 0;
+        rafId = requestAnimationFrame(monitorLag);
+      });
+
+      frame.addEventListener('error', killVideo);
+      iframe = frame;
+      el.insertBefore(frame, el.querySelector('.reel-shield'));
+    };
+
+    const unmountVideo = () => {
+      if (loadTimer) { window.clearTimeout(loadTimer); loadTimer = undefined; }
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+      if (iframe) { iframe.remove(); iframe = null; }
+    };
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            mountVideo();
+          } else {
+            unmountVideo();
+          }
+        }
+      },
+      { threshold: 0.05, rootMargin: '120px 0px' }
+    );
     obs.observe(el);
   }
 </script>
