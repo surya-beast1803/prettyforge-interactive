@@ -79,6 +79,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     let lastTime = 0;
     let loadTimer: number | undefined;
     let loopTimer: number | undefined;
+    const START_SECONDS = 5; // Trim first 5s intro
     const END_SECONDS = 106; // 110s total - 4s trimmed to hide personal end card
 
     const killVideo = () => {
@@ -114,7 +115,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
       frame.className = 'reel-bg-iframe';
       frame.tabIndex = -1;
       frame.setAttribute('aria-hidden', 'true');
-      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&start=0&end=${END_SECONDS}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&start=${START_SECONDS}&end=${END_SECONDS}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0`;
       frame.title = 'PrettyForge Interactive Showreel Loop';
       frame.allow = 'autoplay; encrypted-media';
       frame.loading = 'lazy';
@@ -138,7 +139,7 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
             unmountVideo();
             mountVideo();
           }
-        }, (END_SECONDS - 1) * 1000);
+        }, (END_SECONDS - START_SECONDS - 1) * 1000);
       });
 
       frame.addEventListener('error', killVideo);
