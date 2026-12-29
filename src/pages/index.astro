@@ -229,7 +229,7 @@ const tools = [
             </div>
           </div>
 
-          <a class="demo-video-slot" href={siteConfig.demoVideo.url} target="_blank" rel="noopener noreferrer" aria-label="Watch demo video on YouTube">
+          <div class="demo-video-slot" data-demo-yt={siteConfig.demoVideo.youtubeId}>
             <img
               src={siteConfig.demoVideo.poster}
               alt={siteConfig.demoVideo.alt}
@@ -238,9 +238,11 @@ const tools = [
               loading="lazy"
               decoding="async"
             />
-            <span class="demo-play" aria-hidden="true">▶ Play demo</span>
-            <span class="video-tag">WATCH DEMO ↗</span>
-          </a>
+            <button type="button" class="demo-play" data-play-demo aria-label="Play demo video">
+              ▶ Play demo
+            </button>
+            <span class="video-tag">WATCH DEMO</span>
+          </div>
         </div>
       </div>
     </section>
@@ -488,7 +490,9 @@ const tools = [
   .demo-video-slot { position: relative; display: block; border-radius: var(--radius-xl); overflow: hidden; background: var(--surface-2); box-shadow: 0 22px 54px rgba(15, 23, 42, 0.08); }
   .demo-video-slot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; transition: transform 550ms var(--ease); }
   .demo-video-slot:hover img { transform: scale(1.03); }
-  .demo-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.94); color: #0a0c10; font-size: 0.9rem; font-weight: 700; padding: 0.65rem 1.35rem; border-radius: 999px; box-shadow: 0 12px 32px rgba(10, 12, 16, 0.22); }
+  .demo-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 0; cursor: pointer; background: rgba(255, 255, 255, 0.94); color: #0a0c10; font-size: 0.9rem; font-weight: 700; padding: 0.7rem 1.45rem; min-height: 44px; border-radius: 999px; box-shadow: 0 12px 32px rgba(10, 12, 16, 0.22); transition: transform 180ms var(--ease), background-color 180ms var(--ease); }
+  .demo-play:hover { transform: translate(-50%, -50%) scale(1.04); background: #ffffff; }
+  :global(.demo-iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 4; background: #0a0c10; }
   .video-tag { position: absolute; left: 1rem; bottom: 1rem; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; color: #ffffff; background: rgba(10, 12, 16, 0.68); backdrop-filter: blur(8px); padding: 0.3rem 0.7rem; border-radius: 999px; }
 
   /* ================= INTERACTIVE SVG CONCEPT ================= */
@@ -618,6 +622,23 @@ const tools = [
     heroEl.addEventListener('mouseenter', () => { heroEl.classList.add('is-paused'); stop(); });
     heroEl.addEventListener('mouseleave', () => { heroEl.classList.remove('is-paused'); start(); });
     start();
+  }
+
+  // Inline YouTube player inside Play Demo slot
+  const demoSlot = document.querySelector<HTMLElement>('[data-demo-yt]');
+  const demoBtn = demoSlot?.querySelector<HTMLButtonElement>('[data-play-demo]');
+  if (demoSlot && demoBtn) {
+    demoBtn.addEventListener('click', () => {
+      const id = demoSlot.dataset.demoYt;
+      if (!id) return;
+      const iframe = document.createElement('iframe');
+      iframe.className = 'demo-iframe';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = 'PrettyForge Interactive Demo Video';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      demoSlot.appendChild(iframe);
+    });
   }
 
   // Interactive SVG Factory Concept
