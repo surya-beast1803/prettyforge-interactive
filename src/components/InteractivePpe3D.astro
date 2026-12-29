@@ -3,7 +3,7 @@
 // Lazy-loads only when scrolled into view to keep initial page load fast.
 ---
 
-<section class="section" id="dashboard" aria-labelledby="ppe-stage-heading">
+<section class="section ppe-section-dark" id="dashboard" aria-labelledby="ppe-stage-heading">
   <div class="container">
     <div class="section-head" data-reveal>
       <div>
@@ -73,10 +73,12 @@
 </section>
 
 <style>
-  .eyebrow { margin: 0 0 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
-  .ppe-counter { display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
-  .ppe-counter strong { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
-  .ppe-counter span { font-size: 0.8rem; color: var(--ink-muted); }
+  .ppe-section-dark { background: #16191f; color: #f1f5f9; }
+  .ppe-section-dark :global(.section-title) { color: #ffffff; }
+  .eyebrow { margin: 0 0 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: #8fb0e8; }
+  .ppe-counter { display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.5rem 1rem; border-radius: 999px; background: #22262f; border: 1px solid rgba(255, 255, 255, 0.12); }
+  .ppe-counter strong { font-size: 1.15rem; font-weight: 800; color: #8fb0e8; }
+  .ppe-counter span { font-size: 0.8rem; color: #94a3b8; }
 
   .ppe-shell { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 1.25rem; align-items: stretch; }
   .ppe-canvas-wrap {
@@ -84,38 +86,40 @@
     min-height: 500px;
     border-radius: var(--radius-xl);
     overflow: hidden;
-    background: linear-gradient(180deg, #dde4ef 0%, #f1f4f9 65%, #e3e8f0 100%);
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 22px 60px rgba(15, 23, 42, 0.08);
+    background: linear-gradient(180deg, #21262f 0%, #2a303b 65%, #1e222a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
     cursor: grab;
     touch-action: pan-y;
   }
   .ppe-canvas-wrap:active { cursor: grabbing; }
   .ppe-canvas-wrap :global(canvas) { display: block; width: 100% !important; height: 100% !important; }
 
-  .ppe-loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; font-size: 0.86rem; color: var(--ink-secondary); background: rgba(243, 245, 250, 0.86); backdrop-filter: blur(8px); z-index: 3; transition: opacity 350ms ease; }
+  .ppe-loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; font-size: 0.86rem; color: #cbd5e1; background: rgba(22, 25, 31, 0.88); backdrop-filter: blur(8px); z-index: 3; transition: opacity 350ms ease; }
   .ppe-loading.is-hidden { opacity: 0; pointer-events: none; }
-  .ppe-spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(53, 84, 138, 0.18); border-top-color: var(--accent); animation: ppeSpin 800ms linear infinite; }
+  .ppe-spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(143, 176, 232, 0.2); border-top-color: #8fb0e8; animation: ppeSpin 800ms linear infinite; }
   @keyframes ppeSpin { to { transform: rotate(360deg); } }
 
-  .ppe-hint { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--ink-secondary); background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(8px); padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); pointer-events: none; }
+  .ppe-hint { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: #e2e8f0; background: rgba(15, 18, 24, 0.75); backdrop-filter: blur(8px); padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); pointer-events: none; }
 
-  .ppe-controls { padding: 1.5rem; border-radius: var(--radius-xl); background: #ffffff; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 18px 44px rgba(15, 23, 42, 0.05); }
-  .ppe-panel-label { margin: 0 0 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+  .ppe-controls { padding: 1.5rem; border-radius: var(--radius-xl); background: #1f232b; border: 1px solid rgba(255, 255, 255, 0.09); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); }
+  .ppe-panel-label { margin: 0 0 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
   .ppe-btn-list { display: grid; gap: 0.55rem; margin-bottom: 1.15rem; }
 
-  .ppe-btn { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 48px; padding: 0.65rem 0.95rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); font-size: 0.92rem; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; transition: border-color 180ms ease, background-color 180ms ease; }
-  .ppe-btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
-  .ppe-btn.is-on { background: #eef3fb; border-color: var(--accent); color: var(--accent-hover); }
-  .ppe-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255,255,255,0.9); }
-  .ppe-state { margin-left: auto; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(15, 23, 42, 0.06); color: var(--ink-muted); }
+  .ppe-btn { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 48px; padding: 0.65rem 0.95rem; border-radius: var(--radius); background: #272c36; border: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.92rem; font-weight: 600; color: #f1f5f9; cursor: pointer; text-align: left; transition: border-color 180ms ease, background-color 180ms ease; }
+  .ppe-btn:hover { border-color: rgba(255, 255, 255, 0.22); background: #2f3541; }
+  .ppe-btn.is-on { background: rgba(53, 84, 138, 0.32); border-color: #6f94d6; color: #ffffff; }
+  .ppe-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255,255,255,0.22); }
+  .ppe-state { margin-left: auto; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #94a3b8; }
   .ppe-btn.is-on .ppe-state { background: #16a34a; color: #ffffff; }
 
   .ppe-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
   .ppe-quick .btn { width: 100%; min-height: 44px; }
-  .ppe-progress-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-bottom: 0.65rem; }
-  #ppe-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #35548a, #16a34a); transition: width 320ms var(--ease); }
-  .ppe-note { margin: 0; font-size: 0.82rem; color: var(--ink-muted); }
+  .ppe-quick :global(.btn-outline) { color: #e2e8f0; border-color: rgba(255, 255, 255, 0.2); background: transparent; }
+  .ppe-quick :global(.btn-outline:hover) { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.35); }
+  .ppe-progress-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-bottom: 0.65rem; }
+  #ppe-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #6f94d6, #16a34a); transition: width 320ms var(--ease); }
+  .ppe-note { margin: 0; font-size: 0.82rem; color: #94a3b8; }
 
   @media (max-width: 960px) {
     .ppe-shell { grid-template-columns: 1fr; }
@@ -212,8 +216,8 @@
       const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
 
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color('#e6ebf3');
-      scene.fog = new THREE.Fog('#e6ebf3', 6, 14);
+      scene.background = new THREE.Color('#20242c');
+      scene.fog = new THREE.Fog('#20242c', 6, 14);
 
       const width = wrap.clientWidth || 640;
       const height = wrap.clientHeight || 500;
@@ -255,10 +259,10 @@
       rim.position.set(-2.6, 2.5, -2.2);
       scene.add(rim);
 
-      // Mild 3D industrial wall & floor
+      // Mild dark industrial wall & floor
       const floor = new THREE.Mesh(
         new THREE.CircleGeometry(7, 48),
-        new THREE.MeshStandardMaterial({ color: '#d7dfe9', roughness: 0.85 })
+        new THREE.MeshStandardMaterial({ color: '#262b35', roughness: 0.85 })
       );
       floor.rotation.x = -Math.PI / 2;
       floor.receiveShadow = true;
@@ -274,7 +278,7 @@
 
       const backWall = new THREE.Mesh(
         new THREE.PlaneGeometry(9.5, 4.5),
-        new THREE.MeshStandardMaterial({ color: '#edf1f7', roughness: 0.92 })
+        new THREE.MeshStandardMaterial({ color: '#222730', roughness: 0.92 })
       );
       backWall.position.set(0, 2.25, -1.55);
       backWall.receiveShadow = true;
@@ -282,12 +286,12 @@
 
       const baseboard = new THREE.Mesh(
         new THREE.BoxGeometry(9.5, 0.14, 0.06),
-        new THREE.MeshStandardMaterial({ color: '#c4cede', roughness: 0.75 })
+        new THREE.MeshStandardMaterial({ color: '#1a1e26', roughness: 0.78 })
       );
       baseboard.position.set(0, 0.07, -1.52);
       scene.add(baseboard);
 
-      const seamMat = new THREE.MeshBasicMaterial({ color: '#d5dde9' });
+      const seamMat = new THREE.MeshBasicMaterial({ color: '#2e3440' });
       for (let x = -3.6; x <= 3.6; x += 1.2) {
         const seam = new THREE.Mesh(new THREE.PlaneGeometry(0.015, 4.5), seamMat);
         seam.position.set(x, 2.25, -1.54);
