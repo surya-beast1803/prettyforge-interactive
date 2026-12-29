@@ -75,11 +75,13 @@ export const siteConfig = {
   tagline: 'Beautiful worlds. Engineered to perform.',
   email: EMAIL,
   canonicalUrl: 'https://prettyforgeinteractive.com',
-  ogImage: '/assets/hero-spatial-pearl.jpg',
+  ogImage: '/assets/hero-spatial-pearl.webp',
   seo: {
-    title: 'PrettyForge Interactive — VR/AR/MR, IoT, AI, Games & Digital Twins',
+    title: 'PrettyForge Interactive — VR, AR, MR, Safety Training, Archviz, IoT & Digital Twins in Tamil Nadu',
     description:
-      'Wide-range interactive studio delivering VR, AR, MR, IoT digital twins, custom AI, camera tracking, games, 3D websites, 3D printing, archviz and bilingual EHS safety training with on-prem local dashboards.',
+      'PrettyForge Interactive builds VR, AR, MR, EHS safety training, archviz walkthroughs, IoT digital twins, custom AI, camera tracking, games, 3D websites and 3D prototypes in Tamil Nadu, India — with Tamil, English & Hindi support and on-prem local dashboards.',
+    keywords:
+      'PrettyForge Interactive, Tamil Nadu VR studio, India VR AR MR, VR safety training Tamil Nadu, EHS VR training, archviz walkthroughs India, digital twin IoT, custom AI camera tracking, 3D websites WebXR, 3D printing prototyping, games interactive studio, Tamil English Hindi VR, local on-prem dashboard',
   },
   nav: [
     { label: 'Services', href: '#services' },
@@ -296,7 +298,6 @@ export const siteConfig = {
       youtubeId: '7clGrV4JmJ8',
     },
   ] as ProofItem[],
-  demoClients: [] as DemoClientItem[],
   showreel: {
     youtubeId: 'l_hPLftcF4k',
     url: 'https://youtu.be/l_hPLftcF4k',

@@ -12,7 +12,7 @@ const heroSlides = [
     line1: 'Beautiful worlds.',
     line2: 'Engineered to perform.',
     sub: 'Interactive VR/AR/MR, IoT, AI, games and digital twins for industry, spaces and brands.',
-    image: '/assets/hero-spatial-pearl.jpg',
+    image: '/assets/hero-spatial-pearl.webp',
     alt: 'Minimal white standalone VR headset floating over a pearl-white and periwinkle horizon',
   },
   {
@@ -21,7 +21,7 @@ const heroSlides = [
     line1: 'Live operations.',
     line2: 'All in one place.',
     sub: 'Connect sensors, machines and alerts to a simple live 3D view — your data stays on your site.',
-    image: '/assets/iot-twin-bright.jpg',
+    image: '/assets/iot-twin-bright.webp',
     alt: 'Bright modern smart manufacturing floor with subtle translucent sensor rings and digital twin overlay',
   },
   {
@@ -30,7 +30,7 @@ const heroSlides = [
     line1: 'From screen',
     line2: 'to real world.',
     sub: 'Smart AI tools, camera tracking, 3D websites, games and real 3D-printed models.',
-    image: '/assets/ai-camera-web3d-bright.jpg',
+    image: '/assets/ai-camera-web3d-bright.webp',
     alt: 'Minimal pearl-white studio desk with AI camera module and resin 3D-printed prototypes',
   },
 ];
@@ -42,7 +42,7 @@ const balancedServices = [
     desc: 'Hands-on training, guided demos and interactive experiences for headsets, tablets and phones.',
     href: '#services',
     tag: 'Headsets & Mobile',
-    image: '/assets/svc-vr-ar-mr.jpg',
+    image: '/assets/svc-vr-ar-mr.webp',
     alt: 'Minimal white mixed-reality headset beside a floating translucent glass AR tablet',
   },
   {
@@ -51,7 +51,7 @@ const balancedServices = [
     desc: 'Safe practice for fire, height, lockout, confined space and PPE — in Tamil, English & Hindi.',
     href: '#ehs',
     tag: 'One Strong Vertical',
-    image: '/assets/svc-safety-ehs.jpg',
+    image: '/assets/svc-safety-ehs.webp',
     alt: 'Industrial safety helmet beside a white standalone VR headset in bright daylight',
   },
   {
@@ -60,7 +60,7 @@ const balancedServices = [
     desc: 'Walk through buildings, swap finishes live, and run sales galleries before construction starts.',
     href: '#archviz',
     tag: 'Walkthroughs & Tours',
-    image: '/assets/svc-archviz.jpg',
+    image: '/assets/svc-archviz.webp',
     alt: 'Bright sunlit minimalist white-and-glass villa living room',
   },
   {
@@ -69,7 +69,7 @@ const balancedServices = [
     desc: 'See live sensor readings, machine health and instant alerts inside a simple 3D view of your site.',
     href: '#iot',
     tag: 'Live Data & Alerts',
-    image: '/assets/svc-iot-twin.jpg',
+    image: '/assets/svc-iot-twin.webp',
     alt: 'Minimal white miniature factory layout with delicate blue sensor rings',
   },
   {
@@ -78,7 +78,7 @@ const balancedServices = [
     desc: 'Custom games, interactive brand worlds, smart AI tools and camera tracking built for real use.',
     href: '#labs',
     tag: 'Interactive & Smart',
-    image: '/assets/svc-games-ai-camera.jpg',
+    image: '/assets/svc-games-ai-camera.webp',
     alt: 'Matte white game controller beside a compact smart AI vision camera',
   },
   {
@@ -87,7 +87,7 @@ const balancedServices = [
     desc: 'Product views anyone can open in a browser, plus real 3D-printed physical models for demos.',
     href: '#labs',
     tag: 'Digital & Physical',
-    image: '/assets/svc-3d-web-print.jpg',
+    image: '/assets/svc-3d-web-print.webp',
     alt: 'Silver laptop showing a 3D sphere next to a white 3D-printed architectural model',
   },
 ];
@@ -118,7 +118,15 @@ const softwareTools = [
     <section class="hero" aria-label="Featured showcase">
       {heroSlides.map((slide, i) => (
         <div class={`hero-bg${i === 0 ? ' is-active' : ''}`} data-hero-bg={slide.id}>
-          <img src={slide.image} alt={slide.alt} fetchpriority={i === 0 ? 'high' : 'auto'} />
+          <img
+            src={slide.image}
+            alt={slide.alt}
+            width="1344"
+            height="756"
+            fetchpriority={i === 0 ? 'high' : undefined}
+            loading={i === 0 ? undefined : 'lazy'}
+            decoding={i === 0 ? 'sync' : 'async'}
+          />
           <div class="hero-atmosphere" aria-hidden="true"></div>
         </div>
       ))}
@@ -162,7 +170,7 @@ const softwareTools = [
         <div class="bento-showcase" data-reveal>
           <!-- Tall left card (spans 2 rows) -->
           <a class="bento-tile bento-tall" href="#services">
-            <img src={balancedServices[0].image} alt={balancedServices[0].alt} loading="lazy" decoding="async" />
+            <img src={balancedServices[0].image} alt={balancedServices[0].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-kicker">{balancedServices[0].tag}</span>
@@ -173,7 +181,7 @@ const softwareTools = [
 
           <!-- Top-right wide card -->
           <a class="bento-tile bento-wide" href={balancedServices[2].href}>
-            <img src={balancedServices[2].image} alt={balancedServices[2].alt} loading="lazy" decoding="async" />
+            <img src={balancedServices[2].image} alt={balancedServices[2].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-kicker">{balancedServices[2].tag}</span>
@@ -184,7 +192,7 @@ const softwareTools = [
 
           <!-- Bottom-right card 1 -->
           <a class="bento-tile" href={balancedServices[3].href}>
-            <img src={balancedServices[3].image} alt={balancedServices[3].alt} loading="lazy" decoding="async" />
+            <img src={balancedServices[3].image} alt={balancedServices[3].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-kicker">{balancedServices[3].tag}</span>
@@ -195,7 +203,7 @@ const softwareTools = [
 
           <!-- Bottom-right card 2 -->
           <a class="bento-tile" href={balancedServices[4].href}>
-            <img src={balancedServices[4].image} alt={balancedServices[4].alt} loading="lazy" decoding="async" />
+            <img src={balancedServices[4].image} alt={balancedServices[4].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-kicker">{balancedServices[4].tag}</span>
@@ -208,7 +216,7 @@ const softwareTools = [
         <!-- Balanced 2-card bottom bento row -->
         <div class="bento-row-two" data-reveal>
           <a class="bento-tile" href={balancedServices[1].href}>
-            <img src={balancedServices[1].image} alt={balancedServices[1].alt} loading="lazy" decoding="async" />
+            <img src={balancedServices[1].image} alt={balancedServices[1].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-kicker">{balancedServices[1].tag}</span>
@@ -218,7 +226,7 @@ const softwareTools = [
           </a>
 
           <a class="bento-tile" href={balancedServices[5].href}>
-            <img src={balancedServices[5].image} alt={balancedServices[5].alt} loading="lazy" decoding="async" />
+            <img src={balancedServices[5].image} alt={balancedServices[5].alt} width="1000" height="562" loading="lazy" decoding="async" />
             <div class="bento-scrim" aria-hidden="true"></div>
             <div class="bento-content">
               <span class="bento-kicker">{balancedServices[5].tag}</span>
@@ -280,6 +288,8 @@ const softwareTools = [
           <img
             src="/assets/facility-digital-twin.webp"
             alt="Client CAD layout turned into a real-time facility walkthrough"
+            width="901"
+            height="414"
             loading="lazy"
             decoding="async"
           />
@@ -309,8 +319,10 @@ const softwareTools = [
 
           <figure class="editorial-media">
             <img
-              src="/assets/spatial-glass-bright.jpg"
+              src="/assets/spatial-glass-bright.webp"
               alt="Sunlit architectural atrium showing clean floating live telemetry panels"
+              width="1344"
+              height="756"
               loading="lazy"
               decoding="async"
             />
@@ -345,6 +357,8 @@ const softwareTools = [
             <img
               src="/assets/ak-racing-ue5.webp"
               alt="Real-time vehicle lighting and interactive 3D world in Unreal Engine 5"
+              width="1280"
+              height="633"
               loading="lazy"
               decoding="async"
             />
@@ -408,8 +422,10 @@ const softwareTools = [
 
           <figure class="editorial-media">
             <img
-              src="/assets/ehs-spatial-bright.jpg"
+              src="/assets/ehs-spatial-bright.webp"
               alt="Engineer practicing safety steps with a standalone white VR headset"
+              width="1344"
+              height="756"
               loading="lazy"
               decoding="async"
             />
@@ -440,6 +456,8 @@ const softwareTools = [
             <img
               src="/assets/quest-live-demo.webp"
               alt="Live standalone VR demo review session"
+              width="901"
+              height="593"
               loading="lazy"
               decoding="async"
             />
@@ -516,7 +534,7 @@ const softwareTools = [
                 target={item.youtubeId ? '_blank' : undefined}
                 rel={item.youtubeId ? 'noopener noreferrer' : undefined}
               >
-                <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                <img src={item.image} alt={item.alt} width={item.imageWidth} height={item.imageHeight} loading="lazy" decoding="async" />
               </a>
               <div class="work-body">
                 <span class="card-code">{item.sector}</span>
@@ -539,7 +557,6 @@ const softwareTools = [
             </article>
           ))}
         </div>
-
 
         <div class="reel-wrap" data-reveal>
           <ShowreelFacade />
