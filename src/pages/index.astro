@@ -325,36 +325,19 @@ const tools = [
       </div>
     </section>
 
-    <!-- 8. TRUST & PRIVACY (Moved near Contact / Decision area) -->
-    <section class="section" id="trust" aria-labelledby="trust-heading">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <p class="eyebrow">Trust &amp; Privacy</p>
-            <h2 class="section-title" id="trust-heading">Pilot scope first. Full privacy always.</h2>
-            <p class="section-sub">Pilot scope and fixed quote shared after a short call.</p>
-          </div>
-        </div>
-
-        <div class="four-col-grid" data-reveal>
-          {siteConfig.trustPoints.map((t) => (
-            <article class="card">
-              <h3>{t.title}</h3>
-              <p>{t.desc}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- 10. SIMPLE CONTACT CTA (No copy-paste template) -->
-    <section class="section section-mist contact-sec" id="contact" aria-labelledby="contact-heading">
+    <!-- 8. SIMPLE CONTACT CTA + SUBTLE TRUST PILL BAR -->
+    <section class="section contact-sec" id="contact" aria-labelledby="contact-heading">
       <div class="container contact-simple" data-reveal>
         <h2 class="section-title" id="contact-heading">Ready to start a pilot?</h2>
         <p class="section-sub">Email your idea, drawing or SOP — we reply with a simple plan.</p>
         <a class="btn btn-primary contact-btn" href={siteConfig.cta.href}>
           {siteConfig.email} →
         </a>
+        <div class="trust-inline" id="trust" aria-label="Trust and privacy">
+          {siteConfig.trustPoints.map((t) => (
+            <span title={t.desc}>{t.title}</span>
+          ))}
+        </div>
       </div>
     </section>
   </main>
@@ -510,9 +493,28 @@ const tools = [
   .card p { margin: 0; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.48; }
 
   .contact-sec { padding-block: clamp(3rem, 6vw, 4.75rem); }
-  .contact-simple { text-align: center; max-width: 560px; margin-inline: auto; }
+  .contact-simple { text-align: center; max-width: 640px; margin-inline: auto; }
   .contact-simple .section-sub { margin-inline: auto; }
   .contact-btn { margin-top: 1.35rem; }
+  .trust-inline {
+    margin-top: 1.65rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .trust-inline span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.34rem 0.82rem;
+    border-radius: 999px;
+  }
 
   /* ================= RESPONSIVE ================= */
   @media (max-width: 1024px) {
