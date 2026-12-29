@@ -707,11 +707,11 @@ const softwareTools = [
   }
 
   .hero-content { position: relative; z-index: 2; padding-block: 6rem; }
-  .hero-copy { display: none; max-width: 720px; margin-inline: auto; }
-  .hero-copy.is-active { display: block; animation: heroFade 520ms var(--ease); }
+  .hero-copy { display: none; max-width: 600px; margin: 0; text-align: left; }
+  .hero-copy.is-active { display: block; animation: heroFade 650ms var(--ease); }
 
   @keyframes heroFade {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -756,6 +756,17 @@ const softwareTools = [
     height: 2px;
     background: #ffffff;
     border-radius: 2px;
+    transform-origin: left center;
+    animation: tabProgress 5.5s linear forwards;
+  }
+
+  .hero.is-paused .hero-tab.is-active::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes tabProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
 
   /* ================= PICO-STYLE BENTO SHOWCASE (Hover Text Pop-up) ================= */
@@ -1438,18 +1449,62 @@ const softwareTools = [
 </style>
 
 <script>
-  const heroTabs = document.querySelectorAll<HTMLButtonElement>('[data-hero-tab]');
-  const heroBgs = document.querySelectorAll<HTMLElement>('[data-hero-bg]');
-  const heroCopies = document.querySelectorAll<HTMLElement>('[data-hero-copy]');
+  // Hero bottom tabs + smooth auto-looping animation
+  const heroEl = document.querySelector<HTMLElement>('.hero');
+  const heroTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-tab]'));
+  const heroBgs = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-bg]'));
+  const heroCopies = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-copy]'));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SLIDE_MS = 5500;
+  let currentIdx = 0;
+  let slideTimer: number | undefined;
 
-  heroTabs.forEach((tab) => {
+  const showHeroSlide = (index: number) => {
+    if (!heroTabs.length) return;
+    currentIdx = ((index % heroTabs.length) + heroTabs.length) % heroTabs.length;
+    const id = heroTabs[currentIdx].dataset.heroTab;
+    heroTabs.forEach((t, i) => {
+      t.classList.remove('is-active');
+      if (i === currentIdx) {
+        void t.offsetWidth;
+        t.classList.add('is-active');
+      }
+    });
+    heroBgs.forEach((bg) => bg.classList.toggle('is-active', bg.dataset.heroBg === id));
+    heroCopies.forEach((c) => c.classList.toggle('is-active', c.dataset.heroCopy === id));
+  };
+
+  const stopLoop = () => {
+    if (slideTimer) {
+      window.clearInterval(slideTimer);
+      slideTimer = undefined;
+    }
+  };
+
+  const startLoop = () => {
+    if (reduceMotion || heroTabs.length < 2) return;
+    stopLoop();
+    slideTimer = window.setInterval(() => showHeroSlide(currentIdx + 1), SLIDE_MS);
+  };
+
+  heroTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
-      const id = tab.dataset.heroTab;
-      heroTabs.forEach((t) => t.classList.toggle('is-active', t === tab));
-      heroBgs.forEach((bg) => bg.classList.toggle('is-active', bg.dataset.heroBg === id));
-      heroCopies.forEach((c) => c.classList.toggle('is-active', c.dataset.heroCopy === id));
+      showHeroSlide(idx);
+      startLoop();
     });
   });
+
+  if (heroEl && !reduceMotion) {
+    heroEl.addEventListener('mouseenter', () => {
+      heroEl.classList.add('is-paused');
+      stopLoop();
+    });
+    heroEl.addEventListener('mouseleave', () => {
+      heroEl.classList.remove('is-paused');
+      startLoop();
+    });
+    startLoop();
+  }
 
   const modeTabs = document.querySelectorAll<HTMLButtonElement>('[data-mode-tab]');
   const modePanes = document.querySelectorAll<HTMLElement>('[data-mode-pane]');
