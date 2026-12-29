@@ -527,23 +527,23 @@
       };
 
       await Promise.all([
-        // Refined helmet scale/height so brim clears eyebrows cleanly
+        // Helmet seated down snugly over forehead & side hair
         attachToHead('helmet', '/assets/models/ppe-helmet.glb', {
           useNativePivot: true,
-          localScaleVec: [0.89, 0.92, 0.92],
-          worldOffset: [0, 0.136, 0.008],
+          localScaleVec: [1.06, 1.04, 1.06],
+          worldOffset: [0, 0.098, 0.012],
         }),
-        // Goggles leveled with head rest pitch (-12.5 deg) at eye line
+        // Goggles pulled flush onto eyes / nose bridge
         attachToHead('goggles', '/assets/models/ppe-goggles.glb', {
-          targetHeight: 0.052,
-          worldOffset: [0, 0.074, 0.106],
-          euler: [0.22, 0, 0],
+          targetHeight: 0.05,
+          worldOffset: [0, 0.07, 0.078],
+          euler: [0.18, 0, 0],
         }),
-        // N95 mask raised flush across nose bridge & chin
+        // N95 mask pulled back flush against nose/chin & centered
         attachToHead('mask', '/assets/models/ppe-mask.glb', {
-          targetHeight: 0.092,
-          worldOffset: [0, 0.038, 0.108],
-          euler: [0.16, 0, 0],
+          targetHeight: 0.08,
+          worldOffset: [-0.006, 0.022, 0.056],
+          euler: [0.1, 0, 0],
         }),
       ]);
 
