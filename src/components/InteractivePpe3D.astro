@@ -533,11 +533,11 @@
           localScaleVec: [1.06, 1.04, 1.06],
           worldOffset: [0, 0.098, 0.012],
         }),
-        // Goggles pulled flush onto eyes / nose bridge
+        // Goggles lens faces +X in GLB -> rotate -90 deg around Y to face +Z forward!
         attachToHead('goggles', '/assets/models/ppe-goggles.glb', {
-          targetHeight: 0.05,
-          worldOffset: [0, 0.07, 0.078],
-          euler: [0.18, 0, 0],
+          targetHeight: 0.054,
+          worldOffset: [0, 0.068, 0.068],
+          euler: [0, -Math.PI / 2, -0.14],
         }),
         // N95 mask pulled back flush against nose/chin & centered
         attachToHead('mask', '/assets/models/ppe-mask.glb', {
