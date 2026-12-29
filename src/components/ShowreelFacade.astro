@@ -13,9 +13,15 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     decoding="async"
     class="reel-poster"
   />
-  <div class="reel-layer" aria-hidden="true">
-    <div id="isro-yt-target"></div>
-  </div>
+  <iframe
+    class="reel-bg-iframe"
+    tabindex="-1"
+    aria-hidden="true"
+    title="PrettyForge Interactive Showreel Loop"
+    src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&end=106`}
+    allow="autoplay; encrypted-media; picture-in-picture"
+    loading="lazy"
+  ></iframe>
   <!-- Blocks YouTube hover/focus controls so prev/pause/next icons never appear -->
   <div class="reel-shield" aria-hidden="true"></div>
 </section>
@@ -39,31 +45,19 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     z-index: 0;
   }
 
-  .reel-layer {
+  /* True 16:9 cover math — fills ultra-wide banners edge-to-edge with zero black bars */
+  .reel-bg-iframe {
     position: absolute;
-    inset: 0;
-    z-index: 1;
-    opacity: 0;
-    transition: opacity 400ms ease;
+    top: 50%;
+    left: 50%;
+    width: max(100vw, 177.78vh);
+    height: max(56.25vw, 100%);
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%) scale(1.06);
+    border: 0;
     pointer-events: none;
-  }
-
-  .reel-full.is-playing .reel-layer {
-    opacity: 1;
-  }
-
-  /* True 16:9 cover math — zero black bars on ultra-wide banners */
-  .reel-layer :global(iframe) {
-    position: absolute !important;
-    top: 50% !important;
-    left: 50% !important;
-    width: max(100vw, 177.78vh) !important;
-    height: max(56.25vw, 100%) !important;
-    min-width: 100% !important;
-    min-height: 100% !important;
-    transform: translate(-50%, -50%) scale(1.06) !important;
-    border: 0 !important;
-    pointer-events: none !important;
+    z-index: 1;
   }
 
   .reel-shield {
@@ -73,125 +67,10 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     background: transparent;
     pointer-events: auto;
   }
-</style>
 
-<script>
-  const START_SEC = 5;
-  const END_SEC = 106; // 110s total - 4s end cut
-
-  const section = document.querySelector<HTMLElement>('.reel-full[data-reel-yt]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  const slowNet = Boolean(conn?.saveData || conn?.effectiveType === 'slow-2g' || conn?.effectiveType === '2g');
-
-  if (section && !reduce && !slowNet && 'IntersectionObserver' in window) {
-    const videoId = section.dataset.reelYt || '';
-    let player: any = null;
-    let pollId: number | undefined;
-    let inView = false;
-
-    const startTrimWatcher = () => {
-      if (pollId) window.clearInterval(pollId);
-      pollId = window.setInterval(() => {
-        if (!player || !inView) return;
-        try {
-          const state = player.getPlayerState?.();
-          const t = player.getCurrentTime?.() ?? 0;
-          if (t >= END_SEC) {
-            player.seekTo(START_SEC, true);
-            player.playVideo();
-          } else if (state === 1 && t >= START_SEC - 0.5) {
-            section.classList.add('is-playing');
-          }
-        } catch {}
-      }, 300);
-    };
-
-    const initPlayer = () => {
-      if (player || !videoId) return;
-      const YT = (window as any).YT;
-      if (!YT || !YT.Player) return;
-
-      player = new YT.Player('isro-yt-target', {
-        videoId,
-        playerVars: {
-          autoplay: 1,
-          mute: 1,
-          controls: 0,
-          rel: 0,
-          modestbranding: 1,
-          iv_load_policy: 3,
-          disablekb: 1,
-          fs: 0,
-          playsinline: 1,
-          start: START_SEC,
-          end: END_SEC,
-          origin: window.location.origin,
-        },
-        events: {
-          onReady: (e: any) => {
-            e.target.mute();
-            e.target.seekTo(START_SEC, true);
-            if (inView) e.target.playVideo();
-            startTrimWatcher();
-          },
-          onStateChange: (e: any) => {
-            if (e.data === 0) {
-              e.target.seekTo(START_SEC, true);
-              e.target.playVideo();
-            } else if (e.data === 1) {
-              const t = e.target.getCurrentTime?.() ?? 0;
-              if (t >= START_SEC - 0.5) {
-                section.classList.add('is-playing');
-              }
-            }
-          },
-          onError: () => {
-            section.classList.remove('is-playing');
-          },
-        },
-      });
-    };
-
-    const loadApi = () => {
-      if (player) return;
-      if ((window as any).YT?.Player) {
-        initPlayer();
-        return;
-      }
-      const prev = (window as any).onYouTubeIframeAPIReady;
-      (window as any).onYouTubeIframeAPIReady = () => {
-        if (typeof prev === 'function') prev();
-        initPlayer();
-      };
-      if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
-        const s = document.createElement('script');
-        s.src = 'https://www.youtube.com/iframe_api';
-        s.async = true;
-        document.head.appendChild(s);
-      }
-    };
-
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          inView = entry.isIntersecting;
-          if (inView) {
-            if (!player) {
-              loadApi();
-            } else {
-              try {
-                player.mute();
-                player.playVideo();
-              } catch {}
-            }
-          } else if (player) {
-            try { player.pauseVideo(); } catch {}
-          }
-        }
-      },
-      { threshold: 0.05, rootMargin: '200px 0px' }
-    );
-    obs.observe(section);
+  @media (prefers-reduced-motion: reduce) {
+    .reel-bg-iframe {
+      display: none;
+    }
   }
-</script>
+</style>
