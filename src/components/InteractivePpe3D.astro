@@ -365,11 +365,18 @@
       worker.updateMatrixWorld(true);
       scene.add(worker);
 
-      // Play looping idle animation (skip stray T-pose keyframe at t=0.017)
+      // Play seamless looping idle animation:
+      // 1) Skip stray T-pose keyframe at t=0.017
+      // 2) Smoothstep-blend the tail (0.55s) back into frame 0 so loop repeat never snaps
       let mixer: any = null;
       if (workerGltf.animations && workerGltf.animations.length > 0) {
         const rawClip = workerGltf.animations[0];
         const trimStart = 0.033;
+        const blendSec = 0.55;
+        const qCur = new THREE.Quaternion();
+        const qStart = new THREE.Quaternion();
+        const qOut = new THREE.Quaternion();
+
         for (const tr of rawClip.tracks) {
           const times = tr.times;
           const stride = tr.getValueSize();
@@ -381,6 +388,35 @@
             const t0 = times[startIdx];
             tr.times = times.slice(startIdx).map((t: number) => Math.max(0, t - t0));
             tr.values = tr.values.slice(startIdx * stride);
+          }
+
+          const n = tr.times.length;
+          if (n > 2) {
+            const dur = tr.times[n - 1];
+            const blendStart = Math.max(0, dur - blendSec);
+            const isQuat = stride === 4 && tr.name.endsWith('.quaternion');
+            for (let i = 0; i < n; i++) {
+              const ti = tr.times[i];
+              if (ti >= blendStart && dur > blendStart) {
+                const u = (ti - blendStart) / (dur - blendStart);
+                // Smoothstep (ease in-out) for zero velocity jump at seam
+                const alpha = u * u * (3 - 2 * u);
+                const off = i * stride;
+                if (isQuat) {
+                  qCur.set(tr.values[off], tr.values[off + 1], tr.values[off + 2], tr.values[off + 3]);
+                  qStart.set(tr.values[0], tr.values[1], tr.values[2], tr.values[3]);
+                  qOut.slerpQuaternions(qCur, qStart, alpha);
+                  tr.values[off] = qOut.x;
+                  tr.values[off + 1] = qOut.y;
+                  tr.values[off + 2] = qOut.z;
+                  tr.values[off + 3] = qOut.w;
+                } else {
+                  for (let c = 0; c < stride; c++) {
+                    tr.values[off + c] = tr.values[off + c] * (1 - alpha) + tr.values[c] * alpha;
+                  }
+                }
+              }
+            }
           }
         }
         rawClip.resetDuration();
