@@ -313,7 +313,6 @@
     try {
       const THREE = await import('three');
       const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-      const { DRACOLoader } = await import('three/examples/jsm/loaders/DRACOLoader.js');
       const { OrbitControls } = await import('three/examples/jsm/controls/OrbitControls.js');
 
       const scene = new THREE.Scene();
@@ -400,11 +399,8 @@
         scene.add(seam);
       }
 
-      // Setup Draco GLTF loader (local decoder — zero external CDN!)
-      const draco = new DRACOLoader();
-      draco.setDecoderPath('/draco/');
+      // Standard GLTF loader (zero Draco WASM dependency!)
       const loader = new GLTFLoader();
-      loader.setDRACOLoader(draco);
 
       const loadGlb = (url: string) =>
         new Promise<any>((resolve, reject) => loader.load(url, resolve, undefined, reject));
