@@ -111,7 +111,6 @@ const tools = [
           {siteConfig.proofStrip.map((item) => (
             <div class="proof-pill">
               <strong>{item.stat}</strong>
-              <span>{item.label}</span>
             </div>
           ))}
         </div>
@@ -432,9 +431,8 @@ const tools = [
   .proof-strip-sec { background: var(--surface); border-bottom: 1px solid var(--border); padding-block: 1.35rem 1.5rem; }
   .proof-intro { margin: 0 0 0.85rem; text-align: center; font-size: 0.84rem; color: var(--ink-muted); }
   .proof-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; }
-  .proof-pill { padding: 0.85rem 0.95rem; border-radius: var(--radius); background: #ffffff; border: 1px solid var(--border); }
+  .proof-pill { padding: 0.9rem 1rem; border-radius: var(--radius); background: #ffffff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; text-align: center; }
   .proof-pill strong { display: block; font-size: 0.92rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
-  .proof-pill span { display: block; font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.22rem; line-height: 1.35; }
 
   /* ================= BENTO SHOWCASE ================= */
   .bento-showcase { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 260px 245px; gap: 1.05rem; }
