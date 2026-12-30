@@ -32,29 +32,39 @@
 
         <div class="ppe-btn-list">
           <button type="button" class="ppe-btn" data-ppe="helmet" aria-pressed="false">
-            <span class="ppe-dot" style="--c:#eab308"></span>
-            <span>Safety Helmet</span>
-            <span class="ppe-state">Off</span>
+            <span class="ppe-thumb">
+              <img src="/assets/ppe/helmet.webp" alt="Safety Helmet" width="260" height="260" loading="lazy" decoding="async" />
+              <span class="ppe-state">Off</span>
+            </span>
+            <span class="ppe-label">Safety Helmet</span>
           </button>
           <button type="button" class="ppe-btn" data-ppe="goggles" aria-pressed="false">
-            <span class="ppe-dot" style="--c:#334155"></span>
-            <span>Safety Goggles</span>
-            <span class="ppe-state">Off</span>
+            <span class="ppe-thumb">
+              <img src="/assets/ppe/goggles.webp" alt="Safety Goggles" width="260" height="260" loading="lazy" decoding="async" />
+              <span class="ppe-state">Off</span>
+            </span>
+            <span class="ppe-label">Safety Goggles</span>
           </button>
           <button type="button" class="ppe-btn" data-ppe="mask" aria-pressed="false">
-            <span class="ppe-dot" style="--c:#94a3b8"></span>
-            <span>Respirator Mask</span>
-            <span class="ppe-state">Off</span>
+            <span class="ppe-thumb">
+              <img src="/assets/ppe/mask.webp" alt="Respirator Mask" width="260" height="260" loading="lazy" decoding="async" />
+              <span class="ppe-state">Off</span>
+            </span>
+            <span class="ppe-label">Respirator Mask</span>
           </button>
           <button type="button" class="ppe-btn" data-ppe="vest" aria-pressed="false">
-            <span class="ppe-dot" style="--c:#84cc16"></span>
-            <span>Hi-Vis Vest</span>
-            <span class="ppe-state">Off</span>
+            <span class="ppe-thumb">
+              <img src="/assets/ppe/vest.webp" alt="Hi-Vis Vest" width="260" height="260" loading="lazy" decoding="async" />
+              <span class="ppe-state">Off</span>
+            </span>
+            <span class="ppe-label">Hi-Vis Vest</span>
           </button>
-          <button type="button" class="ppe-btn" data-ppe="gloves" aria-pressed="false">
-            <span class="ppe-dot" style="--c:#1e293b"></span>
-            <span>Work Gloves</span>
-            <span class="ppe-state">Off</span>
+          <button type="button" class="ppe-btn ppe-btn-wide" data-ppe="gloves" aria-pressed="false">
+            <span class="ppe-thumb">
+              <img src="/assets/ppe/gloves.webp" alt="Work Gloves" width="260" height="260" loading="lazy" decoding="async" />
+              <span class="ppe-state">Off</span>
+            </span>
+            <span class="ppe-label">Work Gloves</span>
           </button>
         </div>
 
@@ -100,22 +110,27 @@
 
   .ppe-hint { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--ink-secondary); background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(8px); padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid var(--border); pointer-events: none; }
 
-  .ppe-controls { padding: 1.5rem; border-radius: var(--radius-xl); background: #ffffff; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 18px 44px rgba(15, 23, 42, 0.05); }
-  .ppe-panel-label { margin: 0 0 0.9rem; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
-  .ppe-btn-list { display: grid; gap: 0.55rem; margin-bottom: 1.15rem; }
+  .ppe-controls { padding: 1.25rem; border-radius: var(--radius-xl); background: #ffffff; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; box-shadow: 0 18px 44px rgba(15, 23, 42, 0.05); }
+  .ppe-panel-label { margin: 0 0 0.75rem; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
+  .ppe-btn-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 1rem; }
 
-  .ppe-btn { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 48px; padding: 0.65rem 0.95rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); font-size: 0.92rem; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; transition: border-color 180ms ease, background-color 180ms ease; }
-  .ppe-btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
+  .ppe-btn { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; width: 100%; padding: 0.45rem 0.45rem 0.6rem; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--border); color: var(--ink); cursor: pointer; text-align: center; transition: border-color 180ms ease, background-color 180ms ease, transform 160ms ease; }
+  .ppe-btn:hover { border-color: var(--border-strong); background: var(--surface-2); transform: translateY(-1px); }
   .ppe-btn.is-on { background: #eef3fb; border-color: var(--accent); color: var(--accent-hover); }
-  .ppe-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex-shrink: 0; box-shadow: 0 0 0 2px rgba(255,255,255,0.9); }
-  .ppe-state { margin-left: auto; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: rgba(15, 23, 42, 0.06); color: var(--ink-muted); }
+  .ppe-btn-wide { grid-column: span 2; }
+  .ppe-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: #f1f4f9; }
+  .ppe-btn-wide .ppe-thumb { aspect-ratio: 22 / 9; }
+  .ppe-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ppe-btn-wide .ppe-thumb img { object-fit: contain; padding: 0.25rem; background: #f1f4f9; }
+  .ppe-label { font-size: 0.8rem; font-weight: 700; line-height: 1.2; color: inherit; }
+  .ppe-state { position: absolute; top: 0.35rem; right: 0.35rem; font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; padding: 0.14rem 0.44rem; border-radius: 999px; background: rgba(15, 23, 42, 0.08); color: var(--ink-secondary); backdrop-filter: blur(4px); }
   .ppe-btn.is-on .ppe-state { background: #16a34a; color: #ffffff; }
 
-  .ppe-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem; }
+  .ppe-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.85rem; }
   .ppe-quick .btn { width: 100%; min-height: 44px; }
-  .ppe-progress-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-bottom: 0.65rem; }
+  .ppe-progress-bar { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-bottom: 0.6rem; }
   #ppe-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #35548a, #16a34a); transition: width 320ms var(--ease); }
-  .ppe-note { margin: 0; font-size: 0.82rem; color: var(--ink-muted); }
+  .ppe-note { margin: 0; font-size: 0.8rem; color: var(--ink-muted); }
 
   @media (max-width: 960px) {
     .ppe-shell { grid-template-columns: 1fr; }
@@ -125,16 +140,18 @@
   @media (max-width: 680px) {
     .ppe-shell { gap: 0.75rem; }
     .ppe-canvas-wrap { min-height: 320px; border-radius: 18px; }
-    .ppe-controls { padding: 1rem; border-radius: 18px; }
-    .ppe-panel-label { margin-bottom: 0.6rem; font-size: 0.66rem; }
-    .ppe-btn-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.75rem; }
-    .ppe-btn { min-height: 44px; padding: 0.5rem 0.65rem; gap: 0.45rem; font-size: 0.79rem; }
-    .ppe-btn:last-child { grid-column: span 2; }
-    .ppe-dot { width: 9px; height: 9px; }
-    .ppe-state { font-size: 0.6rem; padding: 0.14rem 0.42rem; }
-    .ppe-quick { gap: 0.45rem; margin-bottom: 0.65rem; }
+    .ppe-controls { padding: 0.85rem; border-radius: 18px; }
+    .ppe-panel-label { margin-bottom: 0.55rem; font-size: 0.65rem; }
+    .ppe-btn-list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.42rem; margin-bottom: 0.7rem; }
+    .ppe-btn { grid-column: span 2; padding: 0.32rem 0.32rem 0.45rem; border-radius: 12px; gap: 0.28rem; }
+    .ppe-btn:nth-child(4), .ppe-btn:nth-child(5) { grid-column: span 3; }
+    .ppe-thumb, .ppe-btn-wide .ppe-thumb { aspect-ratio: 4 / 3; border-radius: 8px; }
+    .ppe-btn-wide .ppe-thumb img { object-fit: cover; padding: 0; }
+    .ppe-label { font-size: 0.68rem; }
+    .ppe-state { top: 0.25rem; right: 0.25rem; font-size: 0.52rem; padding: 0.1rem 0.32rem; }
+    .ppe-quick { gap: 0.45rem; margin-bottom: 0.6rem; }
     .ppe-quick .btn { min-height: 42px; font-size: 0.84rem; }
-    .ppe-note { font-size: 0.76rem; }
+    .ppe-note { font-size: 0.75rem; }
   }
 </style>
 
