@@ -119,7 +119,22 @@
 
   @media (max-width: 960px) {
     .ppe-shell { grid-template-columns: 1fr; }
-    .ppe-canvas-wrap { min-height: 410px; }
+    .ppe-canvas-wrap { min-height: 360px; }
+  }
+
+  @media (max-width: 680px) {
+    .ppe-shell { gap: 0.75rem; }
+    .ppe-canvas-wrap { min-height: 320px; border-radius: 18px; }
+    .ppe-controls { padding: 1rem; border-radius: 18px; }
+    .ppe-panel-label { margin-bottom: 0.6rem; font-size: 0.66rem; }
+    .ppe-btn-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.75rem; }
+    .ppe-btn { min-height: 44px; padding: 0.5rem 0.65rem; gap: 0.45rem; font-size: 0.79rem; }
+    .ppe-btn:last-child { grid-column: span 2; }
+    .ppe-dot { width: 9px; height: 9px; }
+    .ppe-state { font-size: 0.6rem; padding: 0.14rem 0.42rem; }
+    .ppe-quick { gap: 0.45rem; margin-bottom: 0.65rem; }
+    .ppe-quick .btn { min-height: 42px; font-size: 0.84rem; }
+    .ppe-note { font-size: 0.76rem; }
   }
 </style>
 
@@ -231,10 +246,22 @@
       renderer.toneMappingExposure = 1.08;
       wrap.appendChild(renderer.domElement);
 
+      renderer.domElement.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        if (loadingEl) {
+          loadingEl.classList.remove('is-hidden');
+          loadingEl.innerHTML = '<span>Restoring 3D preview…</span>';
+        }
+      });
+      renderer.domElement.addEventListener('webglcontextrestored', () => {
+        if (loadingEl) loadingEl.classList.add('is-hidden');
+      });
+
       const controls = new OrbitControls(camera, renderer.domElement);
       controls.target.set(0, 1.05, 0);
       controls.enableDamping = true;
       controls.dampingFactor = 0.08;
+      controls.rotateSpeed = isMobile ? 0.65 : 0.85;
       controls.enableZoom = false;
       controls.enablePan = false;
       controls.minAzimuthAngle = -Math.PI * 0.36;
@@ -243,11 +270,11 @@
       controls.maxPolarAngle = Math.PI * 0.52;
       controls.update();
 
-      // Studio lighting
+      // Studio lighting (skip shadow map pass on mobile for smooth 60fps)
       scene.add(new THREE.HemisphereLight('#f8fbff', '#b8c4d6', 1.45));
       const key = new THREE.DirectionalLight('#ffffff', 1.85);
       key.position.set(2.4, 4.2, 3.0);
-      key.castShadow = true;
+      key.castShadow = !isMobile;
       key.shadow.mapSize.set(1024, 1024);
       key.shadow.bias = -0.0005;
       scene.add(key);
