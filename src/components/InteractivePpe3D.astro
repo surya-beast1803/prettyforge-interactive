@@ -221,10 +221,11 @@
       const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
       camera.position.set(0, 1.38, 3.05);
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      const isMobile = window.innerWidth < 700;
+      const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.35 : 2));
       renderer.setSize(width, height);
-      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.enabled = !isMobile;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.08;
