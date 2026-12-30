@@ -138,20 +138,21 @@
   }
 
   @media (max-width: 680px) {
-    .ppe-shell { gap: 0.75rem; }
+    .ppe-shell { gap: 0.7rem; }
     .ppe-canvas-wrap { min-height: 320px; border-radius: 18px; }
-    .ppe-controls { padding: 0.85rem; border-radius: 18px; }
-    .ppe-panel-label { margin-bottom: 0.55rem; font-size: 0.65rem; }
-    .ppe-btn-list { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.42rem; margin-bottom: 0.7rem; }
-    .ppe-btn { grid-column: span 2; padding: 0.32rem 0.32rem 0.45rem; border-radius: 12px; gap: 0.28rem; }
-    .ppe-btn:nth-child(4), .ppe-btn:nth-child(5) { grid-column: span 3; }
-    .ppe-thumb, .ppe-btn-wide .ppe-thumb { aspect-ratio: 4 / 3; border-radius: 8px; }
-    .ppe-btn-wide .ppe-thumb img { object-fit: cover; padding: 0; }
-    .ppe-label { font-size: 0.68rem; }
-    .ppe-state { top: 0.25rem; right: 0.25rem; font-size: 0.52rem; padding: 0.1rem 0.32rem; }
-    .ppe-quick { gap: 0.45rem; margin-bottom: 0.6rem; }
-    .ppe-quick .btn { min-height: 42px; font-size: 0.84rem; }
-    .ppe-note { font-size: 0.75rem; }
+    .ppe-controls { padding: 0.72rem; border-radius: 18px; }
+    .ppe-panel-label { margin-bottom: 0.5rem; font-size: 0.62rem; }
+    /* Single horizontal row of all 5 PPE cards on mobile */
+    .ppe-btn-list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.32rem; margin-bottom: 0.65rem; }
+    .ppe-btn, .ppe-btn-wide { grid-column: auto; padding: 0.24rem 0.2rem 0.36rem; border-radius: 10px; gap: 0.22rem; }
+    .ppe-btn:nth-child(4), .ppe-btn:nth-child(5) { grid-column: auto; }
+    .ppe-thumb, .ppe-btn-wide .ppe-thumb { aspect-ratio: 1 / 1; border-radius: 7px; }
+    .ppe-thumb img, .ppe-btn-wide .ppe-thumb img { object-fit: contain; padding: 0.1rem; background: #f1f4f9; }
+    .ppe-label { font-size: 0.54rem; line-height: 1.15; }
+    .ppe-state { top: 0.16rem; right: 0.16rem; font-size: 0.44rem; padding: 0.08rem 0.24rem; }
+    .ppe-quick { gap: 0.45rem; margin-bottom: 0.55rem; }
+    .ppe-quick .btn { min-height: 40px; font-size: 0.82rem; }
+    .ppe-note { font-size: 0.72rem; }
   }
 </style>
 
