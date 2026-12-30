@@ -19,8 +19,8 @@ const { youtubeId, poster, alt } = siteConfig.showreel;
     aria-hidden="true"
     title="PrettyForge Interactive Showreel Loop"
     src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&end=106`}
-    allow="autoplay; encrypted-media; picture-in-picture"
-    loading="lazy"
+    allow="autoplay; encrypted-media; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
   ></iframe>
   <!-- Blocks YouTube hover/focus controls so prev/pause/next icons never appear -->
   <div class="reel-shield" aria-hidden="true"></div>
